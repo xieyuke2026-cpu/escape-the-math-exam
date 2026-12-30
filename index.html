@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>逃离数学卷 · Escape the Math Exam</title>
@@ -147,8 +147,59 @@
   .select-foot .picked{ font-weight:900; font-size:17px; }
   .select-foot .big-btn{ margin:0; font-size:24px; padding:9px 42px; }
 
+  /* ---------- story map ---------- */
+  .map-prologue{
+    margin:14px auto 4px; max-width:680px; background:var(--card); border:2px solid var(--card-border);
+    border-radius:14px; box-shadow:var(--shadow); padding:16px 20px; line-height:1.8; font-size:15px;
+  }
+  .map-prologue b{ color:var(--red); }
+  .map-progress{ text-align:center; font-weight:900; margin-top:14px; font-size:15px; }
+  .map-progress .stamp-count{ color:var(--red); }
+  #map-board{ position:relative; max-width:760px; margin:10px auto 0; height:952px; }
+  #map-path{ position:absolute; inset:0; width:100%; height:100%; }
+  .map-node{
+    position:absolute; width:min(320px,57%); text-align:left; background:var(--card);
+    border:2.5px solid var(--card-border); border-radius:16px; padding:12px 16px 11px 58px;
+    color:var(--ink); box-shadow:var(--shadow); transition:transform .1s,border-color .1s;
+  }
+  .map-node:hover{ transform:translateY(-2px) rotate(-.4deg); }
+  .map-node .node-dot{
+    position:absolute; left:12px; top:50%; transform:translateY(-50%);
+    width:36px; height:36px; border-radius:50%; border:3px solid var(--ink);
+    display:grid; place-items:center; font-weight:900; font-size:16px; background:var(--paper2);
+  }
+  .map-node .node-name{ font-weight:900; font-size:18px; }
+  .map-node .node-desc{ color:var(--ink-soft); font-size:12.5px; line-height:1.5; margin-top:2px; }
+  .map-node .node-status{ font-size:12px; font-weight:900; margin-top:5px; color:var(--ink-soft); }
+  .map-node.current{ border-color:var(--red); outline:2px dashed var(--red); outline-offset:3px; }
+  .map-node.current .node-dot{ background:var(--red); color:#fff; border-color:var(--red); animation:nodePulse 1.2s ease-in-out infinite; }
+  .map-node.current .node-status{ color:var(--red); }
+  .map-node.cleared{ border-color:var(--gold); }
+  .map-node.cleared .node-dot{ background:var(--gold); color:#fff; border-color:var(--gold); }
+  .map-node.cleared .node-status{ color:var(--gold); }
+  .map-node.locked{ opacity:.55; filter:grayscale(.7); cursor:not-allowed; }
+  .map-node.locked:hover{ transform:none; }
+  .map-node.shake{ animation:nodeShake .3s; }
+  @keyframes nodePulse{ 0%,100%{ box-shadow:0 0 0 0 color-mix(in srgb, var(--red) 45%, transparent);} 50%{ box-shadow:0 0 0 9px transparent;} }
+  @keyframes nodeShake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+  @media (prefers-reduced-motion: reduce){ .map-node.current .node-dot{ animation:none; } }
+  .map-exit{
+    position:absolute; left:50%; transform:translateX(-50%); text-align:center;
+    font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif; font-size:22px; color:var(--ink-soft);
+    border:3px dashed var(--ink-soft); border-radius:14px; padding:8px 26px; background:var(--card);
+  }
+  .map-exit.open{ color:var(--red); border-color:var(--red); border-style:solid; transform:translateX(-50%) rotate(-2deg); }
+  #map-hint{ text-align:center; color:var(--red); font-weight:700; min-height:1.4em; margin-top:8px; font-size:14px; }
+  .dlg{ margin:10px 0; line-height:1.75; font-size:15.5px; text-align:left; }
+  .dlg .who{ font-weight:900; color:var(--red); margin-right:8px; white-space:nowrap; }
+  .dlg.hero .who{ color:var(--accent); }
+  .dlg.narrator{ color:var(--ink-soft); font-style:italic; }
+  .dlg.narrator .who{ display:none; }
+
   /* ---------- game ---------- */
-  #game-screen{ background:var(--paper); }
+  #game-screen{ background:var(--paper); touch-action:none; overscroll-behavior:none;
+    -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  .scroll{ overscroll-behavior:contain; }
   #hud{
     display:flex; align-items:center; gap:12px; padding:8px 14px; flex-wrap:wrap;
     border-bottom:2px dashed var(--ink-soft); background:var(--paper2); z-index:5;
@@ -186,14 +237,19 @@
   body.touch #touch-ui.on{ display:block; }
   #joy{ position:absolute; left:22px; bottom:calc(26px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); width:124px; height:124px; border:2.5px dashed var(--ink-soft); border-radius:50%; pointer-events:auto; touch-action:none; background:color-mix(in srgb, var(--paper2) 45%, transparent); }
   #joy-knob{ position:absolute; left:50%; top:50%; width:54px; height:54px; margin:-27px 0 0 -27px; border-radius:50%; background:var(--ink); opacity:.75; }
-  .touch-btns{ position:absolute; right:20px; bottom:calc(26px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); display:flex; gap:14px; align-items:flex-end; pointer-events:auto; }
+  .stick-label{ position:absolute; left:0; right:0; bottom:-22px; text-align:center; font-size:12px; font-weight:900; color:var(--ink-soft); pointer-events:none; }
+  .touch-right{ position:absolute; right:22px; bottom:calc(26px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); pointer-events:none; }
+  #aim-stick{ position:relative; width:124px; height:124px; border:2.5px dashed var(--red); border-radius:50%; pointer-events:auto; touch-action:none; background:color-mix(in srgb, var(--paper2) 45%, transparent); }
+  #aim-knob{ position:absolute; left:50%; top:50%; width:54px; height:54px; margin:-27px 0 0 -27px; border-radius:50%; background:var(--red); opacity:.8; }
+  #aim-stick.firing{ background:color-mix(in srgb, var(--red-soft) 55%, transparent); }
   .tbtn{
     border-radius:50%; border:3px solid var(--ink); font-weight:900; color:var(--ink);
-    background:color-mix(in srgb, var(--paper2) 72%, transparent); touch-action:none; user-select:none; -webkit-user-select:none;
+    background:color-mix(in srgb, var(--paper2) 78%, transparent); touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
   }
-  .tbtn:active{ background:var(--red-soft); }
-  #btn-atk{ width:92px; height:92px; font-size:17px; }
-  #btn-skill{ width:70px; height:70px; font-size:14px; border-color:var(--red); color:var(--red); }
+  #btn-skill{ position:absolute; right:132px; bottom:6px; width:74px; height:74px; font-size:14px; border-color:var(--red); color:var(--red); pointer-events:auto; }
+  #btn-skill.aiming{ background:var(--red); color:#fff; }
+  #btn-skill small{ display:block; font-size:10px; font-weight:700; opacity:.85; }
+  #cv{ cursor:none; }
 
   /* ---------- overlays ---------- */
   .overlay{
@@ -252,6 +308,7 @@
 <!-- ===== MENU ===== -->
 <section id="menu-screen" class="screen on">
   <div class="topbar">
+    <button class="chip-btn" id="to-map-menu" type="button" data-i18n="mapBtn">剧情地图</button>
     <button class="chip-btn" id="lang-btn-menu" type="button">EN</button>
     <button class="chip-btn" id="sound-btn-menu" type="button">🔊</button>
   </div>
@@ -291,6 +348,22 @@
   </div>
 </section>
 
+<!-- ===== STORY MAP ===== -->
+<section id="map-screen" class="screen">
+  <div class="topbar">
+    <button class="chip-btn" id="map-back-select" type="button" data-i18n="changeCharBtn">← 换角色</button>
+    <button class="chip-btn" id="lang-btn-map" type="button">EN</button>
+  </div>
+  <div class="scroll"><div class="wrap">
+    <h2 class="page-title" data-i18n="mapTitle">卷面地图</h2>
+    <p class="page-sub" data-i18n="mapSub"></p>
+    <div class="map-prologue" data-i18n-html="prologue"></div>
+    <div class="map-progress" id="map-progress"></div>
+    <div id="map-board"></div>
+    <div id="map-hint"></div>
+  </div></div>
+</section>
+
 <!-- ===== GAME ===== -->
 <section id="game-screen" class="screen">
   <div id="hud">
@@ -309,10 +382,10 @@
     <canvas id="cv"></canvas>
     <div id="banner"></div>
     <div id="touch-ui">
-      <div id="joy"><div id="joy-knob"></div></div>
-      <div class="touch-btns">
+      <div id="joy"><div id="joy-knob"></div><div class="stick-label" data-i18n="moveLabel">移动</div></div>
+      <div class="touch-right">
         <button class="tbtn" id="btn-skill" type="button"></button>
-        <button class="tbtn" id="btn-atk" type="button"></button>
+        <div id="aim-stick"><div id="aim-knob"></div><div class="stick-label" data-i18n="aimLabel">拖动瞄准 · 攻击</div></div>
       </div>
     </div>
 
@@ -341,6 +414,7 @@
       <div class="panel">
         <h2 data-i18n="paused">暂停 · 监考老师路过…</h2>
         <button class="big-btn blue" id="resume-btn" type="button" data-i18n="resume">继续逃</button><br>
+        <button class="ghost-btn" id="pause-map-btn" type="button" data-i18n="backToMap">回到卷面地图</button>
         <button class="ghost-btn" id="quit-btn" type="button" data-i18n="quitToMenu">放弃本卷，回到标题</button>
       </div>
     </div>
@@ -350,8 +424,9 @@
       <div class="panel">
         <div class="grade-stamp" id="clear-stamp">✓</div>
         <h2 id="clear-title"></h2>
-        <div class="story" id="clear-story" style="text-align:center;"></div>
-        <button class="big-btn" id="next-chapter" type="button" data-i18n="nextChapter">翻到下一页 →</button>
+        <div class="story" id="clear-story"></div>
+        <button class="big-btn" id="next-chapter" type="button" data-i18n="nextChapter">翻到下一页 →</button><br>
+        <button class="ghost-btn" id="clear-map-btn" type="button" data-i18n="backToMap">回到卷面地图</button>
       </div>
     </div>
 
@@ -363,6 +438,7 @@
         <div class="story" id="end-story" style="text-align:center;"></div>
         <div class="stats-line" id="end-stats"></div>
         <button class="big-btn" id="retry-btn" type="button" data-i18n="retry">再考一次</button><br>
+        <button class="ghost-btn" id="end-map-btn" type="button" data-i18n="backToMap">回到卷面地图</button>
         <button class="ghost-btn" id="change-char-btn" type="button" data-i18n="changeChar">换一个角色</button>
       </div>
     </div>
@@ -377,13 +453,13 @@ var T = {
     school:"数 学 · 期 末 考 试 卷", title:"逃离数学卷", scoreBox:"得分：____ / 100",
     intro:"考试铃响了。监考老师开始收卷——被收走，就意味着被<b>批改</b>、被<b>打分</b>、被<b>订正</b>。<br>你是一个被写在草稿纸上的小图形。从第一题一路打到压轴题，击败每一页的「标准答案」，<b>逃出这张卷子</b>！",
     howMove:"<b>移动</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 方向键",
-    howAtk:"<b>攻击</b> 鼠标瞄准 + 按住左键（或 <kbd>J</kbd>）",
-    howSkill:"<b>技能</b> <kbd>空格</kbd> / <kbd>K</kbd>",
-    howTouch:"<b>触屏</b> 左摇杆移动，右按钮攻击/技能（自动瞄准）",
-    startBtn:"开始逃离 →", protoNote:"原型版 · 五章剧情 · 九个角色 · 单人打 AI",
+    howAtk:"<b>攻击</b> 鼠标瞄准（有瞄准线）+ 按住左键（或 <kbd>J</kbd> 自动锁定）",
+    howSkill:"<b>技能</b> 朝瞄准方向释放 <kbd>空格</kbd> / <kbd>K</kbd>",
+    howTouch:"<b>触屏</b> 左摇杆移动，右摇杆拖动瞄准攻击；技能键按住拖方向、松手释放",
+    startBtn:"开始逃离 →", protoNote:"剧情模式 · 卷面地图解锁关卡 · 九个角色 · 单人打 AI",
     back:"← 返回", selectTitle:"你是谁？",
     selectSub:"越简单的图形/公式，操作越简单、强度越低；越复杂的，操作越难，但战斗逻辑完全不同。打怪掉「知识点」，攒够了升级变强。",
-    enterExam:"进入考场 →", picked:"已选：",
+    enterExam:"去卷面地图 →", picked:"已选：",
     tierNames:["简单档","中等档","复杂档"],
     tierSubs:["上手就能玩，强度低","需要一点预判","操作难，逻辑完全不同"],
     diffLabel:"操作难度", hpLabel:"生命", spdLabel:"速度", atkLabel:"攻击",
@@ -401,21 +477,30 @@ var T = {
     victoryStory:"交卷铃响，老师收走了所有卷子——唯独没收走你。分数栏里空着，那一栏写着：自由。",
     statKills:"击败", statLevel:"等级", statChapter:"到达", statTime:"用时",
     chapterWord:"第{n}章", sec:"秒",
-    touchAtk:"攻击", touchSkill:"技能",
+    touchAtk:"攻击", touchSkill:"技能", touchSkillSub:"按住拖方向",
+    moveLabel:"移动", aimLabel:"拖动瞄准 · 攻击",
     healNote:"翻页时恢复 40% 生命。",
     bannerWave:"第 {n} 波", bannerBoss:"⚠ {name}",
+    mapBtn:"剧情地图", changeCharBtn:"← 换角色", backToMap:"回到卷面地图",
+    mapTitle:"卷面地图", mapSub:"沿着卷子左边的红线逃：每打败一页的「标准答案」，就拿到一枚页角印记，解锁下一页。集齐五枚，卷子之外的出口就会打开。",
+    prologue:"<b>序章</b>　考试开始前五分钟，你被铅笔随手画在草稿纸角落。铃响了，监考老师的红笔在教室里巡逻——被红笔圈住的图形，都会被订正成标准答案。草稿纸的边缘有一条红线，线外是自由。要到线外，你得穿过整张卷子的五道大题。",
+    mapProgress:"页角印记 <span class='stamp-count'>{n} / 5</span>　·　当前角色：{char}",
+    nodeLocked:"未解锁 · 先通过上一页", nodeCleared:"✓ 已通过 · 可重打", nodeCurrent:"▶ 正在逃这一页", nodeOpen:"▶ 已解锁 · 点击进入",
+    bossWord:"守卫", lockedHint:"这一页还没解锁——先打败上一页的守卫，拿到页角印记。",
+    exitLocked:"出口（集齐 5 枚印记）", exitOpen:"出口已打开 · 自由！",
+    stampGot:"拿到页角印记！下一页已解锁。", retryChapter:"重打本页（等级保留）",
   },
   en: {
     school:"MATHEMATICS · FINAL EXAM", title:"Escape the Math Exam", scoreBox:"Score: ____ / 100",
     intro:"The bell rings. The proctor starts collecting papers — to be collected is to be <b>graded</b>, <b>scored</b>, and <b>corrected</b>.<br>You are a little shape scribbled on scratch paper. Fight from Question 1 to the final problem, defeat each page's \"Standard Answer\", and <b>escape this exam</b>!",
     howMove:"<b>Move</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows",
-    howAtk:"<b>Attack</b> aim with mouse + hold click (or <kbd>J</kbd>)",
-    howSkill:"<b>Skill</b> <kbd>Space</kbd> / <kbd>K</kbd>",
-    howTouch:"<b>Touch</b> left stick to move, right buttons to attack/skill (auto-aim)",
-    startBtn:"Start Escaping →", protoNote:"Prototype · 5 story chapters · 9 characters · solo vs AI",
+    howAtk:"<b>Attack</b> aim with mouse (aim line shown) + hold click (or <kbd>J</kbd> to lock on)",
+    howSkill:"<b>Skill</b> fires toward your aim <kbd>Space</kbd> / <kbd>K</kbd>",
+    howTouch:"<b>Touch</b> left stick moves, right stick drags to aim & fire; hold skill, drag a direction, release to cast",
+    startBtn:"Start Escaping →", protoNote:"Story mode · map unlocks chapters · 9 characters · solo vs AI",
     back:"← Back", selectTitle:"Who are you?",
     selectSub:"Simpler shapes/formulas are easier to control but weaker. Complex ones are harder — but fight with completely different logic. Defeat enemies for Knowledge Points and level up.",
-    enterExam:"Enter the Exam →", picked:"Selected: ",
+    enterExam:"To the Map →", picked:"Selected: ",
     tierNames:["Simple","Intermediate","Complex"],
     tierSubs:["Pick up and play, low power","Needs some prediction","Hard to control, totally different logic"],
     diffLabel:"Difficulty", hpLabel:"HP", spdLabel:"Speed", atkLabel:"ATK",
@@ -433,9 +518,18 @@ var T = {
     victoryStory:"The final bell rings. The teacher collects every paper — except you. The score box stays empty. It reads: freedom.",
     statKills:"Defeated", statLevel:"Level", statChapter:"Reached", statTime:"Time",
     chapterWord:"Ch.{n}", sec:"s",
-    touchAtk:"ATK", touchSkill:"SKILL",
+    touchAtk:"ATK", touchSkill:"SKILL", touchSkillSub:"hold & drag",
+    moveLabel:"Move", aimLabel:"Drag to aim · fire",
     healNote:"Turning the page restores 40% HP.",
     bannerWave:"Wave {n}", bannerBoss:"⚠ {name}",
+    mapBtn:"Story Map", changeCharBtn:"← Character", backToMap:"Back to the map",
+    mapTitle:"Map of the Exam", mapSub:"Escape along the red margin line: defeat each page's Standard Answer to earn a corner stamp and unlock the next page. Collect all five and the exit beyond the paper opens.",
+    prologue:"<b>Prologue</b>　Five minutes before the exam, a pencil scribbled you in the corner of the scratch paper. The bell rings; the proctor's red pen patrols the room — any shape it circles gets corrected into the standard answer. At the edge of the paper runs a red line. Beyond it: freedom. To get there, you must cross all five problems.",
+    mapProgress:"Corner stamps <span class='stamp-count'>{n} / 5</span>　·　Playing as: {char}",
+    nodeLocked:"Locked · clear the previous page", nodeCleared:"✓ Cleared · replay anytime", nodeCurrent:"▶ You are escaping this page", nodeOpen:"▶ Unlocked · tap to enter",
+    bossWord:"Guardian", lockedHint:"This page is still locked — defeat the previous guardian to earn its corner stamp.",
+    exitLocked:"Exit (collect 5 stamps)", exitOpen:"Exit open · Freedom!",
+    stampGot:"Corner stamp earned! The next page is unlocked.", retryChapter:"Retry this page (level kept)",
   }
 };
 function t(key, vars){
@@ -527,6 +621,57 @@ var CHAPTERS = [
     waves:[["aux","aux","proof","number","letter","letter"],["blank","blank","aux","aux","proof","number","letter","letter"],["number","number","proof","proof","aux","aux","aux","blank","blank"]] },
 ];
 
+/* Story dialogue per chapter: pre = before the fight, post = after the boss.
+   The red margin line is the escape route; each guardian holds a corner stamp. */
+var STORY = [
+  { desc:{zh:"四个选项把守第一页，红线从这里开始。",en:"Four options guard page one, where the red line begins."},
+    pre:[
+      {cls:"narrator",who:{zh:"",en:""},text:{zh:"草稿纸的角落被翻开了。红线就在脚边，线外透着光——但第一页的题目已经醒了。",en:"The corner of the scratch paper flips open. The red line is at your feet, light beyond it — but page one is already awake."}},
+      {who:{zh:"选择题之王",en:"King of Multiple Choice"},text:{zh:"站住！每道题只有一个正确答案，你这种草稿涂鸦，连选项都算不上！",en:"Halt! Every question has exactly one right answer. A scratch-paper scribble like you isn't even an option!"}},
+      {cls:"hero",who:{zh:"你",en:"You"},text:{zh:"那正好——不是选项，就不用被选。我要从红线那边出去。",en:"Perfect — if I'm not an option, nobody gets to pick me. I'm leaving past the red line."}} ],
+    post:[
+      {cls:"narrator",who:{zh:"",en:""},text:{zh:"A、B、C、D 散成一地铅笔灰。页角浮起一枚印记，轻轻落在你身上。",en:"A, B, C and D scatter into pencil dust. A stamp rises from the page corner and settles on you."}},
+      {cls:"hero",who:{zh:"你",en:"You"},text:{zh:"第一枚。红线往前延伸了一页……下一页，全是下划线。",en:"One stamp. The red line stretches a page further… The next page is all blanks."}} ] },
+  { desc:{zh:"满纸下划线，填空巨兽堵在横线尽头。",en:"A page of blanks; the Blank Beast blocks the line's end."},
+    pre:[
+      {cls:"narrator",who:{zh:"",en:""},text:{zh:"第二页安静得可怕。每条下划线都像张着的嘴，等着被填上一个「对的」答案。",en:"Page two is eerily quiet. Every blank gapes like a mouth, waiting to be filled with the 'right' answer."}},
+      {who:{zh:"填空巨兽",en:"The Blank Beast"},text:{zh:"填——满——我——不填满，谁也别想从我身上过去！",en:"Fill——me——in—— Nobody crosses until I'm filled!"}},
+      {cls:"hero",who:{zh:"你",en:"You"},text:{zh:"行啊。你的血条，就是我给你填的答案。",en:"Fine. Your HP bar will be the answer I fill in."}} ],
+    post:[
+      {cls:"narrator",who:{zh:"",en:""},text:{zh:"巨兽被填满的瞬间化作一行工整的字迹，第二枚印记亮了起来。远处传来按键声，滴、滴、滴。",en:"Filled at last, the Beast dissolves into neat handwriting. The second stamp glows. Far off: key clicks. Beep. Beep. Beep."}},
+      {cls:"hero",who:{zh:"你",en:"You"},text:{zh:"它在算什么？……不会是在算我吧。",en:"What is it calculating?… Please don't say me."}} ] },
+  { desc:{zh:"数字怪血厚如竖式，计算器在暗处算你的走位。",en:"Number monsters thick as long division; the Calculator computes your steps."},
+    pre:[
+      {cls:"narrator",who:{zh:"",en:""},text:{zh:"计算题区，竖式一列列立着像墙。墙后，计算器的屏幕亮着，上面滚动着你的坐标。",en:"In the calculation zone, columns of long division stand like walls. Behind them, the Calculator's screen scrolls your coordinates."}},
+      {who:{zh:"计算器",en:"The Calculator"},text:{zh:"逃逸概率：3.7%。建议：放弃。误差范围：±0。",en:"Escape probability: 3.7%. Recommendation: give up. Margin of error: ±0."}},
+      {cls:"hero",who:{zh:"你",en:"You"},text:{zh:"3.7% 也是概率。你算得出走位，算得出我下一步往哪走吗？",en:"3.7% is still a chance. You can compute my position — can you compute my next step?"} } ],
+    post:[
+      {cls:"narrator",who:{zh:"",en:""},text:{zh:"屏幕闪了闪，跳出一行字：「无法计算」。第三枚印记落下，红线又亮了一截。",en:"The screen flickers and prints: 'CANNOT COMPUTE'. The third stamp falls; the red line brightens."}},
+      {who:{zh:"计算器",en:"The Calculator"},text:{zh:"……变量超出范围。祝你好运，涂鸦。",en:"…Variable out of range. Good luck, scribble."}} ] },
+  { desc:{zh:"逻辑森严的证明区，辅助线在暗处偷袭。",en:"The strict-logic proof zone; auxiliary lines ambush from the dark."},
+    pre:[
+      {cls:"narrator",who:{zh:"",en:""},text:{zh:"证明题区一丝不苟：∵ 与 ∴ 互相守护，虚线在阴影里游走。红线在这里被一道虚线截断了。",en:"The proof zone is meticulous: ∵ and ∴ guard each other while dashed lines drift in shadow. Here, a dashed line cuts the red line off."}},
+      {who:{zh:"辅助线大师",en:"Master of Auxiliary Lines"},text:{zh:"∵ 你是草稿，∴ 你不配出现在卷面上。显然，你逃不掉。证毕。",en:"∵ You are scratch work, ∴ you do not belong on this paper. Clearly, you cannot escape. Q.E.D."}},
+      {cls:"hero",who:{zh:"你",en:"You"},text:{zh:"你的证明里有个漏洞——你假设了我会按你的逻辑走。",en:"Your proof has a hole: you assumed I'd follow your logic."}} ],
+    post:[
+      {cls:"narrator",who:{zh:"",en:""},text:{zh:"虚线一根根断开，红线重新接通。第四枚印记入手，只剩最后一页。",en:"The dashed lines snap one by one and the red line reconnects. Fourth stamp secured. One page left."}},
+      {who:{zh:"辅助线大师",en:"Master of Auxiliary Lines"},text:{zh:"原来如此……你自己，就是那条没人画过的辅助线。去吧。",en:"I see… You yourself are the auxiliary line nobody drew. Go."}} ] },
+  { desc:{zh:"最后一页。标准答案本人守着出口。",en:"The last page. The Standard Answer itself guards the exit."},
+    pre:[
+      {cls:"narrator",who:{zh:"",en:""},text:{zh:"压轴题的页面大得像一座广场。红线尽头站着一个身影，工整、完美、无可挑剔——标准答案。",en:"The final problem spreads like a plaza. At the red line's end stands a figure: neat, perfect, flawless — the Standard Answer."}},
+      {who:{zh:"标准答案",en:"The Standard Answer"},text:{zh:"我也会冲锋、弹幕和召唤，前面每一页的招式我都学过。你知道为什么吗？因为我曾经……也是草稿纸上的涂鸦。",en:"I know every move from every page — charges, bullet rings, summons. Do you know why? Because I, too… was once a scribble on scratch paper."}},
+      {cls:"hero",who:{zh:"你",en:"You"},text:{zh:"那你更应该让我过去。被订正成你这样，不叫满分，叫消失。",en:"Then you of all people should let me pass. Being corrected into you isn't a perfect score. It's disappearing."}},
+      {who:{zh:"标准答案",en:"The Standard Answer"},text:{zh:"……证明给我看。证明涂鸦也能走出这张卷子。",en:"…Prove it. Prove a scribble can walk off this paper."}} ],
+    post:[
+      {who:{zh:"标准答案",en:"The Standard Answer"},text:{zh:"证毕。原来答案之外，还有路。",en:"Q.E.D. So there is a road beyond the answer after all."}},
+      {cls:"narrator",who:{zh:"",en:""},text:{zh:"五枚印记同时亮起，红线尽头的出口缓缓打开。交卷铃响，老师收走了所有卷子——唯独没收走你。",en:"All five stamps blaze at once and the exit at the red line's end opens. The final bell rings; the teacher collects every paper — except you."}} ] },
+];
+function renderDlg(lines){
+  return lines.map(function(d){
+    return '<div class="dlg '+(d.cls||"")+'"><span class="who">'+L(d.who)+'</span>'+L(d.text)+'</div>';
+  }).join("");
+}
+
 var UPGRADES = [
   { id:"dmg", glyph:"a²+b²=c²", name:{zh:"勾股定理",en:"Pythagorean Theorem"}, desc:{zh:"攻击力 +18%",en:"Attack +18%"} },
   { id:"hp", glyph:"(a+b)²", name:{zh:"完全平方",en:"Perfect Square"}, desc:{zh:"生命上限 +25 并恢复 40%",en:"Max HP +25, heal 40%"} },
@@ -579,22 +724,22 @@ var SFX={
 /* ================= screens & i18n ================= */
 var selectedChar = CHARS[2]; /* circle default */
 function showScreen(id){
-  ["menu-screen","select-screen","game-screen"].forEach(function(s){ $(s).classList.toggle("on", s===id); });
+  ["menu-screen","select-screen","map-screen","game-screen"].forEach(function(s){ $(s).classList.toggle("on", s===id); });
   if(id==="game-screen") resizeCanvas();
 }
 function applyI18n(){
   document.documentElement.lang = LANG==="zh" ? "zh-CN" : "en";
   document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
   document.querySelectorAll("[data-i18n-html]").forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i18n-html")); });
-  ["lang-btn-menu","lang-btn-select","lang-btn-game"].forEach(function(id){ $(id).textContent = LANG==="zh" ? "EN" : "中文"; });
-  $("btn-atk").textContent = t("touchAtk");
-  $("btn-skill").textContent = t("touchSkill");
+  ["lang-btn-menu","lang-btn-select","lang-btn-map","lang-btn-game"].forEach(function(id){ $(id).textContent = LANG==="zh" ? "EN" : "中文"; });
+  $("btn-skill").innerHTML = t("touchSkill")+"<small>"+t("touchSkillSub")+"</small>";
   renderCharList();
+  renderMap();
   updatePicked();
   updateHUD();
 }
 function toggleLang(){ LANG = LANG==="zh" ? "en" : "zh"; applyI18n(); }
-["lang-btn-menu","lang-btn-select","lang-btn-game"].forEach(function(id){ $(id).addEventListener("click", toggleLang); });
+["lang-btn-menu","lang-btn-select","lang-btn-map","lang-btn-game"].forEach(function(id){ $(id).addEventListener("click", toggleLang); });
 $("sound-btn-menu").addEventListener("click", function(){
   muted=!muted; this.textContent = muted ? "🔇" : "🔊"; if(!muted) SFX.level();
 });
@@ -637,12 +782,69 @@ function updatePicked(){
   $("picked-label").textContent = t("picked") + L(selectedChar.name) + " " + selectedChar.glyph;
 }
 
+/* ================= campaign: story map & unlocks (session progress) ================= */
+var CAMPAIGN = { unlocked:0, cleared:{}, build:null };
+function stampCount(){ return Object.keys(CAMPAIGN.cleared).length; }
+function snapshotBuild(){
+  if(!G) return;
+  var p=G.player;
+  CAMPAIGN.build={ charId:G.char.id, level:p.level, xp:p.xp, xpNext:p.xpNext, maxHp:p.maxHp,
+    dmgMul:p.dmgMul, spdMul:p.spdMul, rateMul:p.rateMul, cdMul:p.cdMul, sizeMul:p.sizeMul };
+}
+function goMap(){
+  snapshotBuild();
+  hideOverlays();
+  renderMap();
+  showScreen("map-screen");
+}
+var NODE_POS=[ /* x% , y px on the board — winding path down the page */
+  {x:2,y:6},{x:41,y:186},{x:2,y:366},{x:41,y:546},{x:2,y:726}
+];
+function renderMap(){
+  var board=$("map-board"); if(!board) return;
+  $("map-progress").innerHTML=t("mapProgress",{n:stampCount(),char:L(selectedChar.name)+" "+selectedChar.glyph});
+  var pts=NODE_POS.map(function(n){ return (n.x+16)+","+(n.y+44); }).join(" ");
+  var html='<svg id="map-path" viewBox="0 0 100 952" preserveAspectRatio="none" aria-hidden="true">'
+    +'<polyline points="'+pts+' 50,904" fill="none" stroke="var(--margin)" stroke-width="0.7" stroke-dasharray="2.2 1.6" stroke-linecap="round"/></svg>';
+  CHAPTERS.forEach(function(ch,i){
+    var state = CAMPAIGN.cleared[i] ? "cleared" : (i<=CAMPAIGN.unlocked ? (i===CAMPAIGN.unlocked&&stampCount()<5?"current":"open") : "locked");
+    var status = state==="cleared"?t("nodeCleared"):state==="locked"?t("nodeLocked"):state==="current"?t("nodeCurrent"):t("nodeOpen");
+    var dot = state==="cleared"?"✓":state==="locked"?"?":String(i+1);
+    html+='<button type="button" class="map-node '+state+'" data-chapter="'+i+'" '
+      +'style="left:'+NODE_POS[i].x+'%;top:'+NODE_POS[i].y+'px">'
+      +'<span class="node-dot">'+dot+'</span>'
+      +'<div class="node-name">'+(i+1)+'. '+L(ch.name)+'</div>'
+      +'<div class="node-desc">'+L(STORY[i].desc)+'<br>'+t("bossWord")+'：'+L(ch.boss)+'</div>'
+      +'<div class="node-status">'+status+'</div></button>';
+  });
+  var done=stampCount()>=5;
+  html+='<div class="map-exit'+(done?" open":"")+'" style="top:884px">'+(done?t("exitOpen"):t("exitLocked"))+'</div>';
+  board.innerHTML=html;
+  board.querySelectorAll(".map-node").forEach(function(node){
+    node.addEventListener("click",function(){
+      var i=parseInt(node.getAttribute("data-chapter"),10);
+      if(i>CAMPAIGN.unlocked){
+        $("map-hint").textContent=t("lockedHint");
+        node.classList.remove("shake"); void node.offsetWidth; node.classList.add("shake");
+        beep(160,0.12,"square",0.04);
+        return;
+      }
+      $("map-hint").textContent="";
+      startChapter(i);
+    });
+  });
+}
+$("to-map-menu").addEventListener("click",function(){ audio(); goMap(); });
+$("map-back-select").addEventListener("click",function(){ showScreen("select-screen"); });
+
 /* ================= game state ================= */
 var cv=$("cv"), ctx=cv.getContext("2d");
 var W=800,H=500,DPR=1;
 var G=null; /* game object */
 var keys={}, mouse={x:400,y:250,down:false,seen:false};
-var joyVec={x:0,y:0,active:false}, touchAtk=false;
+var joyVec={x:0,y:0,active:false};
+var aimStick={x:0,y:0,mag:0,active:false};      /* right stick: drag to aim, hold to fire */
+var skillAim={active:false,set:false,angle:0,mag:0}; /* hold skill, drag direction, release to cast */
 
 function resizeCanvas(){
   var stage=$("stage"); if(!stage) return;
@@ -668,16 +870,28 @@ function newGame(){
     boss:null, pendingLevels:0
   };
 }
-function startRun(){
-  audio(); newGame(); showScreen("game-screen"); resizeCanvas();
-  G.player.x=W/2; G.player.y=H/2;
+function startChapter(idx){
+  audio(); snapshotBuild(); newGame();
+  G.chapter=idx;
+  var b=CAMPAIGN.build, p=G.player;
+  if(b && b.charId===G.char.id){
+    p.level=b.level; p.xp=b.xp; p.xpNext=b.xpNext; p.maxHp=b.maxHp;
+    p.dmgMul=b.dmgMul; p.spdMul=b.spdMul; p.rateMul=b.rateMul; p.cdMul=b.cdMul; p.sizeMul=b.sizeMul;
+  }
+  p.hp=p.maxHp;
+  showScreen("game-screen"); resizeCanvas();
+  p.x=W/2; p.y=H/2;
+  hideOverlays();
   showChapterIntro();
   if(!rafOn){ rafOn=true; requestAnimationFrame(loop); }
 }
-$("start-game").addEventListener("click", startRun);
-$("retry-btn").addEventListener("click", function(){ hideOverlays(); startRun(); });
-$("change-char-btn").addEventListener("click", function(){ hideOverlays(); showScreen("select-screen"); });
-$("quit-btn").addEventListener("click", function(){ hideOverlays(); if(G)G.phase="over"; showScreen("menu-screen"); });
+$("start-game").addEventListener("click", function(){ audio(); goMap(); });
+$("retry-btn").addEventListener("click", function(){ startChapter(G?G.chapter:0); });
+$("change-char-btn").addEventListener("click", function(){ snapshotBuild(); hideOverlays(); showScreen("select-screen"); });
+$("quit-btn").addEventListener("click", function(){ snapshotBuild(); hideOverlays(); if(G)G.phase="over"; showScreen("menu-screen"); });
+$("pause-map-btn").addEventListener("click", goMap);
+$("clear-map-btn").addEventListener("click", goMap);
+$("end-map-btn").addEventListener("click", goMap);
 
 function hideOverlays(){
   ["chapter-overlay","levelup-overlay","pause-overlay","clear-overlay","end-overlay"].forEach(function(id){ $(id).classList.remove("on"); });
@@ -688,7 +902,7 @@ function showChapterIntro(){
   $("boss-bar-wrap").classList.remove("on");
   $("ch-kicker").textContent=t("chapterKicker",{n:G.chapter+1});
   $("ch-title").textContent=L(ch.name);
-  $("ch-story").textContent=L(ch.story);
+  $("ch-story").innerHTML=renderDlg(STORY[G.chapter].pre);
   $("ch-tip").textContent=L(ch.tip)+(G.chapter>0?" "+t("healNote"):"");
   hideOverlays(); $("chapter-overlay").classList.add("on");
   updateHUD();
@@ -781,26 +995,78 @@ cv.addEventListener("pointerdown",function(e){
 window.addEventListener("pointerup",function(){ mouse.down=false; });
 cv.addEventListener("contextmenu",function(e){ e.preventDefault(); });
 
-/* touch joystick + buttons */
+/* touch twin sticks: left moves, right aims+fires, skill = hold-drag-release */
 (function(){
-  var joy=$("joy"), knob=$("joy-knob"), joyId=null;
-  function joyMove(e){
-    var r=joy.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
-    var dx=e.clientX-cx, dy=e.clientY-cy, d=Math.sqrt(dx*dx+dy*dy), max=r.width/2-8;
-    if(d>max){ dx*=max/d; dy*=max/d; d=max; }
-    knob.style.transform="translate("+dx+"px,"+dy+"px)";
-    joyVec.x=dx/max; joyVec.y=dy/max; joyVec.active=d>8;
+  function bindStick(el,knob,onVec){
+    var id=null;
+    function move(e){
+      var r=el.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+      var dx=e.clientX-cx, dy=e.clientY-cy, d=Math.sqrt(dx*dx+dy*dy), max=r.width/2-8;
+      if(d>max){ dx*=max/d; dy*=max/d; d=max; }
+      knob.style.transform="translate("+dx+"px,"+dy+"px)";
+      onVec(dx/max,dy/max,d/max);
+    }
+    el.addEventListener("pointerdown",function(e){
+      document.body.classList.add("touch"); audio();
+      id=e.pointerId; try{el.setPointerCapture(id);}catch(err){}
+      move(e); e.preventDefault();
+    });
+    el.addEventListener("pointermove",function(e){ if(e.pointerId===id) move(e); });
+    function end(e){
+      if(e.pointerId!==id) return;
+      id=null; knob.style.transform=""; onVec(0,0,0);
+    }
+    el.addEventListener("pointerup",end); el.addEventListener("pointercancel",end);
   }
-  joy.addEventListener("pointerdown",function(e){ document.body.classList.add("touch"); joyId=e.pointerId; joy.setPointerCapture(joyId); joyMove(e); e.preventDefault(); });
-  joy.addEventListener("pointermove",function(e){ if(e.pointerId===joyId) joyMove(e); });
-  function joyEnd(e){ if(e.pointerId===joyId){ joyId=null; joyVec={x:0,y:0,active:false}; knob.style.transform=""; } }
-  joy.addEventListener("pointerup",joyEnd); joy.addEventListener("pointercancel",joyEnd);
-  var atk=$("btn-atk"), skl=$("btn-skill");
-  atk.addEventListener("pointerdown",function(e){ e.preventDefault(); audio(); touchAtk=true; });
-  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){ atk.addEventListener(ev,function(){ touchAtk=false; }); });
-  skl.addEventListener("pointerdown",function(e){ e.preventDefault(); audio(); if(G&&(G.phase==="fight"||G.phase==="boss")) useSkill(); });
+  bindStick($("joy"),$("joy-knob"),function(x,y,mag){
+    joyVec.x=x; joyVec.y=y; joyVec.active=mag>0.14;
+  });
+  bindStick($("aim-stick"),$("aim-knob"),function(x,y,mag){
+    aimStick.x=x; aimStick.y=y; aimStick.mag=mag; aimStick.active=mag>0.22;
+    $("aim-stick").classList.toggle("firing",aimStick.active);
+  });
+  /* skill button: press to start aiming, drag for direction, release to cast.
+     A plain tap casts toward the current aim / nearest enemy. */
+  var skl=$("btn-skill"), sklId=null, sklCx=0, sklCy=0;
+  skl.addEventListener("pointerdown",function(e){
+    e.preventDefault(); audio();
+    if(!G||(G.phase!=="fight"&&G.phase!=="boss")) return;
+    sklId=e.pointerId; try{skl.setPointerCapture(sklId);}catch(err){}
+    var r=skl.getBoundingClientRect(); sklCx=r.left+r.width/2; sklCy=r.top+r.height/2;
+    skillAim.active=true; skillAim.set=false; skillAim.mag=0;
+    skl.classList.add("aiming");
+  });
+  skl.addEventListener("pointermove",function(e){
+    if(e.pointerId!==sklId||!skillAim.active) return;
+    var dx=e.clientX-sklCx, dy=e.clientY-sklCy, d=Math.sqrt(dx*dx+dy*dy);
+    if(d>14){ skillAim.set=true; skillAim.angle=Math.atan2(dy,dx); skillAim.mag=clamp(d/110,0,1); }
+  });
+  function sklEnd(e){
+    if(e.pointerId!==sklId) return;
+    sklId=null; skl.classList.remove("aiming");
+    if(skillAim.active && G && (G.phase==="fight"||G.phase==="boss")) useSkill();
+    skillAim.active=false; skillAim.set=false;
+  }
+  skl.addEventListener("pointerup",sklEnd);
+  skl.addEventListener("pointercancel",function(e){
+    if(e.pointerId!==sklId) return;
+    sklId=null; skl.classList.remove("aiming");
+    skillAim.active=false; skillAim.set=false;
+  });
   if(window.matchMedia("(hover: none)").matches) document.body.classList.add("touch");
 })();
+
+/* --- anti pinch/double-tap zoom (误触缩放) --- */
+["gesturestart","gesturechange","gestureend"].forEach(function(ev){
+  document.addEventListener(ev,function(e){ e.preventDefault(); },{passive:false});
+});
+document.addEventListener("touchmove",function(e){
+  if(e.touches.length>1){ e.preventDefault(); return; }        /* pinch */
+  if($("game-screen").classList.contains("on") && !e.target.closest(".panel")) e.preventDefault();
+},{passive:false});
+document.addEventListener("dblclick",function(e){ e.preventDefault(); });
+document.addEventListener("wheel",function(e){ if(e.ctrlKey) e.preventDefault(); },{passive:false});
+
 function syncTouchUI(){
   $("touch-ui").classList.toggle("on", !!G && (G.phase==="fight"||G.phase==="boss"));
 }
@@ -814,25 +1080,49 @@ function togglePause(){
   syncTouchUI();
 }
 $("pause-btn").addEventListener("click",togglePause);
+$("skill-box").addEventListener("click",function(){ if(G&&(G.phase==="fight"||G.phase==="boss")) useSkill(); });
 $("resume-btn").addEventListener("click",togglePause);
 
 /* ================= combat ================= */
-function aimAngle(){
+/* Aim sources, in priority order: skill drag > right stick > mouse > nearest enemy.
+   Stick/skill aim gets soft lock-on: snap to an enemy near the aim direction. */
+function rawAim(){
   var p=G.player;
-  if(document.body.classList.contains("touch") || !mouse.seen){
-    var best=null,bd=1e9;
-    G.enemies.forEach(function(e){ var d=dist(p,e); if(d<bd){bd=d;best=e;} });
-    if(best) return Math.atan2(best.y-p.y,best.x-p.x);
-    return p.face;
-  }
-  return Math.atan2(mouse.y-p.y,mouse.x-p.x);
+  if(skillAim.active && skillAim.set) return {angle:skillAim.angle,mag:skillAim.mag,assist:true};
+  if(aimStick.active) return {angle:Math.atan2(aimStick.y,aimStick.x),mag:aimStick.mag,assist:true};
+  if(mouse.seen && !document.body.classList.contains("touch"))
+    return {angle:Math.atan2(mouse.y-p.y,mouse.x-p.x),mag:1,assist:false,mouse:true};
+  var best=null,bd=1e9;
+  G.enemies.forEach(function(e){ var d=dist(p,e); if(d<bd){bd=d;best=e;} });
+  if(best) return {angle:Math.atan2(best.y-p.y,best.x-p.x),mag:1,assist:false,target:best};
+  return {angle:p.face,mag:1,assist:false};
+}
+function lockedTarget(raw){
+  if(raw.target) return raw.target;
+  if(!raw.assist) return null;
+  var p=G.player,best=null,bs=1e9;
+  G.enemies.forEach(function(e){
+    var d=dist(p,e); if(d>560) return;
+    var da=Math.abs(angDiff(Math.atan2(e.y-p.y,e.x-p.x),raw.angle));
+    if(da>0.5) return;
+    var score=da*420+d*0.35;
+    if(score<bs){ bs=score; best=e; }
+  });
+  return best;
+}
+function aimAngle(){
+  var raw=rawAim(), tgt=lockedTarget(raw), p=G.player;
+  if(tgt) return Math.atan2(tgt.y-p.y,tgt.x-p.x);
+  return raw.angle;
 }
 function aimPoint(){
-  var p=G.player;
-  if(document.body.classList.contains("touch") || !mouse.seen){
-    var a=aimAngle(); return {x:p.x+Math.cos(a)*260,y:p.y+Math.sin(a)*260};
-  }
-  return {x:mouse.x,y:mouse.y};
+  var p=G.player, raw=rawAim();
+  if(raw.mouse) return {x:mouse.x,y:mouse.y};
+  var a=aimAngle();
+  var d = G.char.id==="parabola" ? 150+raw.mag*300 : 300;
+  var tgt=lockedTarget(raw);
+  if(tgt && G.char.id==="parabola") d=clamp(dist(p,tgt),80,450);
+  return {x:p.x+Math.cos(a)*d,y:p.y+Math.sin(a)*d};
 }
 function addProj(o){ G.projs.push(o); }
 function dmgEnemy(e,amount,kx,ky){
@@ -859,11 +1149,15 @@ function killEnemy(e){
 function onBossDown(){
   $("boss-bar-wrap").classList.remove("on");
   G.boss=null; G.eprojs=[];
+  CAMPAIGN.cleared[G.chapter]=true;
+  CAMPAIGN.unlocked=Math.max(CAMPAIGN.unlocked, Math.min(4,G.chapter+1));
+  snapshotBuild();
   if(G.chapter>=4){ endRun(true); return; }
   G.phase="clear";
   $("clear-stamp").textContent=t("clearStamp");
-  $("clear-title").textContent=t("clearTitle");
-  $("clear-story").textContent=L(CHAPTERS[G.chapter].name)+" ✓ · "+t("healNote");
+  $("clear-title").textContent=t("clearTitle")+" "+L(CHAPTERS[G.chapter].name);
+  $("clear-story").innerHTML=renderDlg(STORY[G.chapter].post)
+    +'<div class="dlg narrator">'+t("stampGot")+" "+t("healNote")+"</div>";
   hideOverlays(); $("clear-overlay").classList.add("on");
   syncTouchUI();
 }
@@ -879,7 +1173,10 @@ function endRun(won){
   $("boss-bar-wrap").classList.remove("on");
   $("end-stamp").textContent=won?t("victoryStamp"):t("gameOverStamp");
   $("end-title").textContent=won?t("victoryTitle"):t("gameOverTitle");
-  $("end-story").textContent=won?t("victoryStory"):t("gameOverStory");
+  if(won) $("end-story").innerHTML=renderDlg(STORY[4].post);
+  else $("end-story").textContent=t("gameOverStory");
+  $("retry-btn").textContent=won?t("retry"):t("retryChapter");
+  snapshotBuild();
   $("end-stats").innerHTML=
     "<span>"+t("statKills")+" <b>"+G.kills+"</b></span>"+
     "<span>"+t("statLevel")+" <b>"+G.player.level+"</b></span>"+
@@ -1075,7 +1372,7 @@ function update(dt){
   p.orbAngle+=dt*(p.orbBoost>0?4.4:3.1);
 
   /* --- attack input --- */
-  if((mouse.down||keys["j"]||touchAtk) && p.atkCd<=0){
+  if((mouse.down||keys["j"]||aimStick.active) && p.atkCd<=0){
     doAttack();
     p.atkCd=1/(c.rate*p.rateMul);
   }
@@ -1316,6 +1613,108 @@ function drawShapeGlyph(id,x,y,r,color,face,t){
   }
   ctx.restore();
 }
+/* Aim guide: always visible in a fight so basic attack & skill direction are readable.
+   Shape matches the character: sector for segment, beam for linear, target ring for parabola. */
+function drawAimGuide(pal){
+  if(G.phase!=="fight"&&G.phase!=="boss") return;
+  var p=G.player,c=G.char,raw=rawAim(),a=aimAngle(),ap=aimPoint(),tgt=lockedTarget(raw);
+  var strong=skillAim.active||aimStick.active||mouse.down;
+  ctx.save();
+  ctx.strokeStyle=skillAim.active?pal.red:c.color;
+  ctx.fillStyle=skillAim.active?pal.red:c.color;
+  ctx.globalAlpha=strong?0.9:0.42;
+  ctx.lineWidth=skillAim.active?3:2.2; ctx.lineCap="round";
+  var sz=p.sizeMul;
+  function reticle(x,y,r){
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x-r-6,y); ctx.lineTo(x-r+3,y); ctx.moveTo(x+r-3,y); ctx.lineTo(x+r+6,y);
+    ctx.moveTo(x,y-r-6); ctx.lineTo(x,y-r+3); ctx.moveTo(x,y+r-3); ctx.lineTo(x,y+r+6);
+    ctx.stroke();
+  }
+  if(c.id==="segment"){
+    var reach=(skillAim.active?140:102)*sz;
+    ctx.setLineDash([6,6]);
+    ctx.beginPath(); ctx.arc(p.x,p.y,reach,a-1.15,a+1.15); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(p.x,p.y); ctx.lineTo(p.x+Math.cos(a-1.15)*reach,p.y+Math.sin(a-1.15)*reach);
+    ctx.moveTo(p.x,p.y); ctx.lineTo(p.x+Math.cos(a+1.15)*reach,p.y+Math.sin(a+1.15)*reach);
+    ctx.stroke(); ctx.setLineDash([]);
+    reticle(p.x+Math.cos(a)*reach,p.y+Math.sin(a)*reach,9);
+  }else if(c.id==="linear"){
+    var len=(skillAim.active?330:350)*sz;
+    ctx.setLineDash([10,7]);
+    ctx.beginPath(); ctx.moveTo(p.x,p.y);
+    ctx.lineTo(p.x+Math.cos(a)*len,p.y+Math.sin(a)*len); ctx.stroke(); ctx.setLineDash([]);
+    reticle(p.x+Math.cos(a)*len,p.y+Math.sin(a)*len,10);
+  }else if(c.id==="parabola"){
+    var aoe=(skillAim.active?84:88)*sz;
+    ctx.setLineDash([4,6]);
+    ctx.beginPath();
+    for(var i=0;i<=20;i++){
+      var k=i/20, x=p.x+(ap.x-p.x)*k, y=p.y+(ap.y-p.y)*k-Math.sin(k*Math.PI)*70;
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+    ctx.beginPath(); ctx.arc(ap.x,ap.y,aoe,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+    reticle(ap.x,ap.y,10);
+  }else if(skillAim.active && (c.id==="square"||c.id==="circeq"||c.id==="sin")){
+    var rr2=(c.id==="square"?165:c.id==="circeq"?96:150)*sz;
+    ctx.setLineDash([6,6]);
+    ctx.beginPath(); ctx.arc(p.x,p.y,rr2,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+    if(c.id==="sin"){
+      ctx.beginPath(); ctx.moveTo(p.x,p.y);
+      ctx.lineTo(p.x+Math.cos(a)*224,p.y+Math.sin(a)*224); ctx.stroke();
+      reticle(p.x+Math.cos(a)*224,p.y+Math.sin(a)*224,9);
+    }
+  }else{
+    var range={point:300,circle:330,triangle:360,square:300,sin:340,circeq:320}[c.id]||320;
+    if(skillAim.active && (c.id==="point"||c.id==="triangle"||c.id==="circle"))
+      range={point:185,triangle:264,circle:269}[c.id];
+    ctx.setLineDash([7,8]);
+    ctx.beginPath();
+    ctx.moveTo(p.x+Math.cos(a)*(p.r+8),p.y+Math.sin(a)*(p.r+8));
+    ctx.lineTo(p.x+Math.cos(a)*range,p.y+Math.sin(a)*range);
+    ctx.stroke(); ctx.setLineDash([]);
+    reticle(p.x+Math.cos(a)*range,p.y+Math.sin(a)*range,9);
+    if(c.id==="sin"){
+      ctx.globalAlpha*=0.6;
+      [-0.16,0.16].forEach(function(off){
+        ctx.setLineDash([4,8]); ctx.beginPath();
+        ctx.moveTo(p.x,p.y);
+        ctx.lineTo(p.x+Math.cos(a+off)*range,p.y+Math.sin(a+off)*range);
+        ctx.stroke(); ctx.setLineDash([]);
+      });
+    }
+  }
+  if(tgt){
+    ctx.globalAlpha=0.95; ctx.strokeStyle=pal.red; ctx.lineWidth=2.4;
+    var rr=tgt.r+9+Math.sin(G.time*7)*2;
+    ctx.beginPath(); ctx.arc(tgt.x,tgt.y,rr,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(tgt.x,tgt.y-rr-7); ctx.lineTo(tgt.x-5,tgt.y-rr+1); ctx.lineTo(tgt.x+5,tgt.y-rr+1);
+    ctx.closePath(); ctx.fillStyle=pal.red; ctx.fill();
+  }
+  if(skillAim.active){
+    ctx.globalAlpha=1; ctx.fillStyle=pal.red;
+    ctx.font="900 15px 'Noto Sans SC',sans-serif"; ctx.textAlign="center";
+    ctx.fillText(L(c.skill),p.x,p.y-p.r-18);
+  }
+  ctx.restore();
+  /* desktop crosshair at the mouse */
+  if(raw.mouse && !document.body.classList.contains("touch")){
+    ctx.save(); ctx.strokeStyle=pal.red; ctx.lineWidth=2; ctx.globalAlpha=0.9;
+    ctx.beginPath(); ctx.arc(mouse.x,mouse.y,11,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(mouse.x-17,mouse.y); ctx.lineTo(mouse.x-5,mouse.y);
+    ctx.moveTo(mouse.x+5,mouse.y); ctx.lineTo(mouse.x+17,mouse.y);
+    ctx.moveTo(mouse.x,mouse.y-17); ctx.lineTo(mouse.x,mouse.y-5);
+    ctx.moveTo(mouse.x,mouse.y+5); ctx.lineTo(mouse.x,mouse.y+17);
+    ctx.stroke();
+    ctx.fillStyle=pal.red; ctx.beginPath(); ctx.arc(mouse.x,mouse.y,2,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+}
 function draw(){
   var pal=palette();
   ctx.save();
@@ -1403,6 +1802,7 @@ function draw(){
     ctx.fillText("✗",pr.x,pr.y+0.5);
   });
 
+  drawAimGuide(pal);
   var blink=p.iframe>0 && Math.floor(G.time*18)%2===0;
   if(!blink){
     if(p.shield>0){
@@ -1411,14 +1811,6 @@ function draw(){
       ctx.setLineDash([]); ctx.globalAlpha=1;
     }
     drawShapeGlyph(c.id,p.x,p.y,p.r,p.hitFlash>0?"#ffffff":c.color,aimAngle(),G.time);
-    if(!document.body.classList.contains("touch")){
-      var a=aimAngle();
-      ctx.strokeStyle=c.color; ctx.globalAlpha=0.5; ctx.lineWidth=2.4; ctx.lineCap="round";
-      ctx.beginPath();
-      ctx.moveTo(p.x+Math.cos(a)*(p.r+7),p.y+Math.sin(a)*(p.r+7));
-      ctx.lineTo(p.x+Math.cos(a)*(p.r+15),p.y+Math.sin(a)*(p.r+15));
-      ctx.stroke(); ctx.globalAlpha=1;
-    }
   }
   if(c.id==="circeq"){
     var count=p.orbBoost>0?6:3, radius=(p.orbBoost>0?96:56)*p.sizeMul;
