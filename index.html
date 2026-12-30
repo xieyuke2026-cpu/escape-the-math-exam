@@ -453,9 +453,9 @@ var T = {
     school:"数 学 · 期 末 考 试 卷", title:"逃离数学卷", scoreBox:"得分：____ / 100",
     intro:"考试铃响了。监考老师开始收卷——被收走，就意味着被<b>批改</b>、被<b>打分</b>、被<b>订正</b>。<br>你是一个被写在草稿纸上的小图形。从第一题一路打到压轴题，击败每一页的「标准答案」，<b>逃出这张卷子</b>！",
     howMove:"<b>移动</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 方向键",
-    howAtk:"<b>攻击</b> 鼠标瞄准（有瞄准线）+ 按住左键（或 <kbd>J</kbd> 自动锁定）",
+    howAtk:"<b>攻击</b> 鼠标瞄准（有瞄准线）+ 按住左键（或按住 <kbd>J</kbd> 自动锁定射程内敌人）",
     howSkill:"<b>技能</b> 朝瞄准方向释放 <kbd>空格</kbd> / <kbd>K</kbd>",
-    howTouch:"<b>触屏</b> 左摇杆移动，右摇杆拖动瞄准攻击；技能键按住拖方向、松手释放",
+    howTouch:"<b>触屏</b> 左摇杆移动，右摇杆拖动瞄准攻击（自动吸附射程内敌人，轻推吸附更强）；技能键按住拖方向、松手释放",
     startBtn:"开始逃离 →", protoNote:"剧情模式 · 卷面地图解锁关卡 · 九个角色 · 单人打 AI",
     back:"← 返回", selectTitle:"你是谁？",
     selectSub:"越简单的图形/公式，操作越简单、强度越低；越复杂的，操作越难，但战斗逻辑完全不同。打怪掉「知识点」，攒够了升级变强。",
@@ -494,9 +494,9 @@ var T = {
     school:"MATHEMATICS · FINAL EXAM", title:"Escape the Math Exam", scoreBox:"Score: ____ / 100",
     intro:"The bell rings. The proctor starts collecting papers — to be collected is to be <b>graded</b>, <b>scored</b>, and <b>corrected</b>.<br>You are a little shape scribbled on scratch paper. Fight from Question 1 to the final problem, defeat each page's \"Standard Answer\", and <b>escape this exam</b>!",
     howMove:"<b>Move</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows",
-    howAtk:"<b>Attack</b> aim with mouse (aim line shown) + hold click (or <kbd>J</kbd> to lock on)",
+    howAtk:"<b>Attack</b> aim with mouse (aim line shown) + hold click (or hold <kbd>J</kbd> to auto-lock enemies in range)",
     howSkill:"<b>Skill</b> fires toward your aim <kbd>Space</kbd> / <kbd>K</kbd>",
-    howTouch:"<b>Touch</b> left stick moves, right stick drags to aim & fire; hold skill, drag a direction, release to cast",
+    howTouch:"<b>Touch</b> left stick moves, right stick drags to aim & fire (soft-locks enemies in range; a light push locks harder); hold skill, drag a direction, release to cast",
     startBtn:"Start Escaping →", protoNote:"Story mode · map unlocks chapters · 9 characters · solo vs AI",
     back:"← Back", selectTitle:"Who are you?",
     selectSub:"Simpler shapes/formulas are easier to control but weaker. Complex ones are harder — but fight with completely different logic. Defeat enemies for Knowledge Points and level up.",
@@ -867,7 +867,7 @@ function newGame(){
       atkCd:0,skillCd:0,iframe:0,shield:0,dashT:0,dashVx:0,dashVy:0,dashDmg:0,dashHit:{},
       face:0,orbAngle:0,orbBoost:0,hitFlash:0 },
     enemies:[], projs:[], eprojs:[], parts:[], texts:[], orbs:[], effects:[], spawnQueue:[], spawnT:0,
-    boss:null, pendingLevels:0
+    boss:null, pendingLevels:0, lockId:null, lockSince:0
   };
 }
 function startChapter(idx){
@@ -954,7 +954,7 @@ function spawnEnemy(type,x,y){
   var scale=1+G.chapter*0.22;
   var e={ _id:_eid++, type:type,x:pos.x,y:pos.y,vx:0,vy:0,r:base.r,
     hp:base.hp*scale,maxHp:base.hp*scale,spd:base.spd*rand(0.88,1.12),dmg:base.dmg,xp:base.xp,
-    t:rand(0,10),state:"chase",stateT:rand(1,2.2),hitFlash:0,orbCd:0,shielded:false,
+    t:rand(0,10),state:"chase",stateT:rand(1,2.2),hitFlash:0,orbCd:0,shielded:false,mvx:0,mvy:0,
     label: type==="letter" ? "ABCD"[Math.floor(rand(0,4))]
          : type==="number" ? String(Math.floor(rand(2,10)))
          : type==="proof" ? (Math.random()<0.5?"∵":"∴")
@@ -965,7 +965,7 @@ function spawnBoss(){
   var ch=CHAPTERS[G.chapter];
   var hp=520+G.chapter*330;
   var b={ _id:_eid++, type:"boss",x:W/2,y:90,vx:0,vy:0,r:42+G.chapter*3,hp:hp,maxHp:hp,
-    spd:66+G.chapter*6,dmg:20,xp:12,t:0,state:"chase",stateT:2.6,pattern:0,hitFlash:0,orbCd:0,shielded:false,
+    spd:66+G.chapter*6,dmg:20,xp:12,t:0,state:"chase",stateT:2.6,pattern:0,hitFlash:0,orbCd:0,shielded:false,mvx:0,mvy:0,
     label:ch.bossGlyph };
   G.enemies.push(b); G.boss=b; G.phase="boss";
   $("boss-name").textContent=L(ch.boss);
@@ -1084,45 +1084,135 @@ $("skill-box").addEventListener("click",function(){ if(G&&(G.phase==="fight"||G.
 $("resume-btn").addEventListener("click",togglePause);
 
 /* ================= combat ================= */
-/* Aim sources, in priority order: skill drag > right stick > mouse > nearest enemy.
-   Stick/skill aim gets soft lock-on: snap to an enemy near the aim direction. */
-function rawAim(){
+/* Aim sources, in priority order: skill drag > right stick > J auto-aim > mouse >
+   nearest enemy in range. Auto-aim judgment (判定范围):
+   - Lock-on only reaches as far as the character can actually hit (per-character
+     range, scaled by size upgrades where the attack itself scales), instead of
+     one fixed radius for everyone.
+   - Stick/skill soft lock uses a corridor around the aim ray (roughly constant
+     width) instead of a fixed angle cone: forgiving up close, and it no longer
+     grabs enemies far off-axis at long range. A light stick push widens the
+     corridor (more auto), a full push narrows it (more manual).
+   - Scoring prefers enemies near the ray and near the player; the current lock
+     gets a discount, wider exit bounds and a short hold time, so the aim does
+     not flicker between two enemies.
+   - Projectile characters lead moving targets by their tracked velocity. */
+var AIM_PROFILE={
+  point:   {range:460,speed:640,skillRange:185},
+  segment: {range:102,speed:0,  skillRange:140,scale:true},
+  circle:  {range:430,speed:450,skillRange:269},
+  triangle:{range:520,speed:720,skillRange:264},
+  square:  {range:450,speed:350,skillRange:165},
+  linear:  {range:350,speed:0,  skillRange:323,scale:true},
+  parabola:{range:440,speed:0,  skillRange:450,lob:true},
+  sin:     {range:480,speed:470,skillRange:224},
+  circeq:  {range:460,speed:520,skillRange:96}
+};
+function aimProfile(){ return AIM_PROFILE[G.char.id]; }
+function atkRange(){ var pr=aimProfile(); return pr.range*(pr.scale?G.player.sizeMul:1); }
+function skillRange(){ var pr=aimProfile(); return pr.skillRange*(G.char.id==="segment"?G.player.sizeMul:1); }
+function currentLock(){
+  if(!G||G.lockId==null) return null;
+  for(var i=0;i<G.enemies.length;i++)
+    if(G.enemies[i]._id===G.lockId && G.enemies[i].hp>0) return G.enemies[i];
+  return null;
+}
+/* Pick the best lock candidate; cands: [{e,score,entry,exit}].
+   The current lock may stay via its wider exit bounds, and a brief hold
+   prevents flickering to a marginally better target. */
+function finalizeLock(cands){
+  var cur=currentLock(), best=null, curCand=null;
+  cands.forEach(function(cd){
+    if(cur && cd.e===cur) curCand=cd;
+    if(!cd.entry && !(cur && cd.e===cur && cd.exit)) return;
+    if(!best || cd.score<best.score) best=cd;
+  });
+  if(!best){ G.lockId=null; return null; }
+  if(cur && best.e!==cur && curCand && (curCand.entry||curCand.exit)
+     && G.time-G.lockSince<0.16 && best.score>curCand.score*0.45)
+    return cur;
+  if(!cur || best.e!==cur){ G.lockId=best.e._id; G.lockSince=G.time; }
+  return best.e;
+}
+/* Full auto-aim (J key / skill tap): nearest enemy inside attack range.
+   forSkill searches wider — a dash/blink only needs the direction. */
+function autoTarget(forSkill){
+  var p=G.player, range=forSkill?640:atkRange(), cands=[];
+  G.enemies.forEach(function(e){
+    if(e.hp<=0) return;
+    var d=dist(p,e), score=d/range;
+    if(G.lockId===e._id) score*=0.78;
+    cands.push({e:e,score:score,entry:d<=range+e.r,exit:d<=range*1.1+e.r});
+  });
+  return finalizeLock(cands);
+}
+function rawAim(forSkill){
   var p=G.player;
-  if(skillAim.active && skillAim.set) return {angle:skillAim.angle,mag:skillAim.mag,assist:true};
+  if(skillAim.active && skillAim.set) return {angle:skillAim.angle,mag:skillAim.mag,assist:true,skill:true};
   if(aimStick.active) return {angle:Math.atan2(aimStick.y,aimStick.x),mag:aimStick.mag,assist:true};
+  if(keys["j"] && !mouse.down){
+    var at=autoTarget(forSkill);
+    if(at) return {angle:Math.atan2(at.y-p.y,at.x-p.x),mag:1,assist:false,target:at,auto:true};
+    return {angle:p.face,mag:1,assist:false,auto:true};
+  }
   if(mouse.seen && !document.body.classList.contains("touch"))
     return {angle:Math.atan2(mouse.y-p.y,mouse.x-p.x),mag:1,assist:false,mouse:true};
-  var best=null,bd=1e9;
-  G.enemies.forEach(function(e){ var d=dist(p,e); if(d<bd){bd=d;best=e;} });
+  var best=autoTarget(forSkill);
   if(best) return {angle:Math.atan2(best.y-p.y,best.x-p.x),mag:1,assist:false,target:best};
   return {angle:p.face,mag:1,assist:false};
 }
 function lockedTarget(raw){
-  if(raw.target) return raw.target;
+  if(raw.target) return raw.target.hp>0?raw.target:null;
   if(!raw.assist) return null;
-  var p=G.player,best=null,bs=1e9;
+  var p=G.player;
+  var range=raw.skill?Math.max(atkRange(),skillRange()):atkRange();
+  var assistScale=raw.mag<=0.45?1.45:(raw.mag>=0.85?0.75:1);
+  var cands=[];
   G.enemies.forEach(function(e){
-    var d=dist(p,e); if(d>560) return;
+    if(e.hp<=0) return;
+    var d=dist(p,e);
     var da=Math.abs(angDiff(Math.atan2(e.y-p.y,e.x-p.x),raw.angle));
-    if(da>0.5) return;
-    var score=da*420+d*0.35;
-    if(score<bs){ bs=score; best=e; }
+    var perp=d*Math.sin(da), proj=d*Math.cos(da);
+    var allowance=(78+e.r)*assistScale; /* corridor half-width around the aim ray */
+    var cone=clamp(Math.atan2(allowance,Math.max(d,1)),0.16,0.85);
+    var score=Math.pow(perp/allowance,2)*0.9+(d/range)*0.5;
+    if(G.lockId===e._id) score*=0.7;
+    cands.push({e:e,score:score,
+      entry:d<=range+e.r && da<=cone && proj>-e.r,
+      exit:d<=range*1.12+e.r && da<=cone*1.4+0.06 && proj>-e.r});
   });
-  return best;
+  return finalizeLock(cands);
 }
-function aimAngle(){
-  var raw=rawAim(), tgt=lockedTarget(raw), p=G.player;
-  if(tgt) return Math.atan2(tgt.y-p.y,tgt.x-p.x);
+/* Where to actually shoot at a locked enemy: lead moving targets so shots
+   land where the enemy will be, not where it was. */
+function targetAimPoint(e){
+  var p=G.player, pr=aimProfile(), d=dist(p,e), leadT=0, cap=110;
+  if(pr.speed>0) leadT=d/pr.speed*0.85;
+  else if(pr.lob){ leadT=(0.45+clamp(d,0,440)/900)*0.8; cap=120; }
+  if(!leadT) return {x:e.x,y:e.y};
+  var lx=(e.mvx||0)*leadT, ly=(e.mvy||0)*leadT, lm=Math.hypot(lx,ly);
+  if(lm>cap){ lx*=cap/lm; ly*=cap/lm; }
+  return {x:clamp(e.x+lx,20,W-20),y:clamp(e.y+ly,20,H-20)};
+}
+function aimAngle(forSkill){
+  var raw=rawAim(forSkill), tgt=lockedTarget(raw), p=G.player;
+  if(tgt){ var tp=targetAimPoint(tgt); return Math.atan2(tp.y-p.y,tp.x-p.x); }
   return raw.angle;
 }
-function aimPoint(){
-  var p=G.player, raw=rawAim();
+function aimPoint(forSkill){
+  var p=G.player, raw=rawAim(forSkill);
   if(raw.mouse) return {x:mouse.x,y:mouse.y};
-  var a=aimAngle();
-  var d = G.char.id==="parabola" ? 150+raw.mag*300 : 300;
   var tgt=lockedTarget(raw);
-  if(tgt && G.char.id==="parabola") d=clamp(dist(p,tgt),80,450);
-  return {x:p.x+Math.cos(a)*d,y:p.y+Math.sin(a)*d};
+  if(tgt){
+    var tp=targetAimPoint(tgt);
+    if(G.char.id==="parabola"){
+      var dd=Math.hypot(tp.x-p.x,tp.y-p.y);
+      if(dd>450) tp={x:p.x+(tp.x-p.x)/dd*450,y:p.y+(tp.y-p.y)/dd*450};
+    }
+    return tp;
+  }
+  var d=G.char.id==="parabola"?150+raw.mag*300:300;
+  return {x:p.x+Math.cos(raw.angle)*d,y:p.y+Math.sin(raw.angle)*d};
 }
 function addProj(o){ G.projs.push(o); }
 function dmgEnemy(e,amount,kx,ky){
@@ -1235,7 +1325,7 @@ function startDash(vx,vy,dur,dmg){
 function useSkill(){
   var p=G.player,c=G.char;
   if(p.skillCd>0) return;
-  var a=aimAngle(), dmg=c.dmg*p.dmgMul, sz=p.sizeMul;
+  var a=aimAngle(true), dmg=c.dmg*p.dmgMul, sz=p.sizeMul;
   p.skillCd=c.skillCd*p.cdMul; p.face=a;
   SFX.skill();
   switch(c.id){
@@ -1273,7 +1363,7 @@ function useSkill(){
       p.iframe=Math.max(p.iframe,0.45);
       startDash(Math.cos(a)*950,Math.sin(a)*950,0.34,dmg*1.8); break;
     case "parabola": {
-      var tp=aimPoint();
+      var tp=aimPoint(true);
       for(var i=0;i<7;i++){
         var tx=clamp(tp.x+rand(-120,120),30,W-30), ty=clamp(tp.y+rand(-120,120),30,H-30);
         addProj({kind:"lob",x:p.x,y:p.y,sx:p.x,sy:p.y,tx:tx,ty:ty,t:-i*0.09,dur:0.7,r:9,dmg:dmg*1.15,aoe:84*sz,life:3,color:c.color});
@@ -1371,10 +1461,19 @@ function update(dt){
   p.atkCd-=dt; p.skillCd-=dt; p.iframe-=dt; p.shield-=dt; p.hitFlash-=dt; p.orbBoost-=dt;
   p.orbAngle+=dt*(p.orbBoost>0?4.4:3.1);
 
-  /* --- attack input --- */
-  if((mouse.down||keys["j"]||aimStick.active) && p.atkCd<=0){
-    doAttack();
-    p.atkCd=1/(c.rate*p.rateMul);
+  /* --- attack input: manual fire always shoots; J auto-fire only when a
+         target is inside attack range (no wasting shots at empty air) --- */
+  var manualFire=mouse.down||aimStick.active;
+  if((manualFire||keys["j"]) && p.atkCd<=0){
+    var canFire=manualFire;
+    if(!canFire){
+      var at=autoTarget();
+      canFire=!!at && dist(p,at)<=atkRange()+at.r;
+    }
+    if(canFire){
+      doAttack();
+      p.atkCd=1/(c.rate*p.rateMul);
+    }
   }
 
   /* --- circeq orbiters --- */
@@ -1410,6 +1509,7 @@ function update(dt){
   /* --- enemies AI --- */
   G.enemies.forEach(function(e){
     e.t+=dt; e.hitFlash-=dt; e.orbCd-=dt;
+    var _px=e.x,_py=e.y;
     var a=Math.atan2(p.y-e.y,p.x-e.x), vx=0, vy=0;
     if(e.type==="boss") bossAI(e,dt,a);
     else if(e.type==="blank"){
@@ -1437,6 +1537,10 @@ function update(dt){
     e.x+=(vx+e.vx)*dt; e.y+=(vy+e.vy)*dt;
     e.vx*=0.86; e.vy*=0.86;
     e.x=clamp(e.x,e.r,W-e.r); e.y=clamp(e.y,e.r,H-e.r);
+    /* smoothed velocity, used by auto-aim to lead moving targets */
+    var _va=clamp(dt*12,0,1), _dt=Math.max(dt,1/240);
+    e.mvx=(e.mvx||0)+((e.x-_px)/_dt-(e.mvx||0))*_va;
+    e.mvy=(e.mvy||0)+((e.y-_py)/_dt-(e.mvy||0))*_va;
     /* contact damage */
     if(dist(e,p)<e.r+p.r-2) hurtPlayer(e.dmg);
   });
@@ -1618,13 +1722,18 @@ function drawShapeGlyph(id,x,y,r,color,face,t){
 function drawAimGuide(pal){
   if(G.phase!=="fight"&&G.phase!=="boss") return;
   var p=G.player,c=G.char,raw=rawAim(),a=aimAngle(),ap=aimPoint(),tgt=lockedTarget(raw);
-  var strong=skillAim.active||aimStick.active||mouse.down;
+  var strong=skillAim.active||aimStick.active||mouse.down||keys["j"];
   ctx.save();
   ctx.strokeStyle=skillAim.active?pal.red:c.color;
   ctx.fillStyle=skillAim.active?pal.red:c.color;
   ctx.globalAlpha=strong?0.9:0.42;
   ctx.lineWidth=skillAim.active?3:2.2; ctx.lineCap="round";
   var sz=p.sizeMul;
+  if(raw.auto){ /* J auto-aim: show the actual judgment range */
+    ctx.save(); ctx.globalAlpha=0.16; ctx.setLineDash([5,9]); ctx.lineWidth=1.6;
+    ctx.beginPath(); ctx.arc(p.x,p.y,atkRange(),0,Math.PI*2); ctx.stroke();
+    ctx.restore();
+  }
   function reticle(x,y,r){
     ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.stroke();
     ctx.beginPath();
@@ -1633,7 +1742,7 @@ function drawAimGuide(pal){
     ctx.stroke();
   }
   if(c.id==="segment"){
-    var reach=(skillAim.active?140:102)*sz;
+    var reach=skillAim.active?skillRange():atkRange();
     ctx.setLineDash([6,6]);
     ctx.beginPath(); ctx.arc(p.x,p.y,reach,a-1.15,a+1.15); ctx.stroke();
     ctx.beginPath();
@@ -1642,7 +1751,7 @@ function drawAimGuide(pal){
     ctx.stroke(); ctx.setLineDash([]);
     reticle(p.x+Math.cos(a)*reach,p.y+Math.sin(a)*reach,9);
   }else if(c.id==="linear"){
-    var len=(skillAim.active?330:350)*sz;
+    var len=skillAim.active?skillRange():atkRange();
     ctx.setLineDash([10,7]);
     ctx.beginPath(); ctx.moveTo(p.x,p.y);
     ctx.lineTo(p.x+Math.cos(a)*len,p.y+Math.sin(a)*len); ctx.stroke(); ctx.setLineDash([]);
@@ -1668,21 +1777,22 @@ function drawAimGuide(pal){
       reticle(p.x+Math.cos(a)*224,p.y+Math.sin(a)*224,9);
     }
   }else{
-    var range={point:300,circle:330,triangle:360,square:300,sin:340,circeq:320}[c.id]||320;
-    if(skillAim.active && (c.id==="point"||c.id==="triangle"||c.id==="circle"))
-      range={point:185,triangle:264,circle:269}[c.id];
+    var range=skillAim.active?skillRange():atkRange();
+    if(!tgt && !strong) range=Math.min(range,180); /* idle: direction hint only */
+    var end=tgt?targetAimPoint(tgt):{x:p.x+Math.cos(a)*range,y:p.y+Math.sin(a)*range};
     ctx.setLineDash([7,8]);
     ctx.beginPath();
     ctx.moveTo(p.x+Math.cos(a)*(p.r+8),p.y+Math.sin(a)*(p.r+8));
-    ctx.lineTo(p.x+Math.cos(a)*range,p.y+Math.sin(a)*range);
+    ctx.lineTo(end.x,end.y);
     ctx.stroke(); ctx.setLineDash([]);
-    reticle(p.x+Math.cos(a)*range,p.y+Math.sin(a)*range,9);
+    reticle(end.x,end.y,9);
     if(c.id==="sin"){
       ctx.globalAlpha*=0.6;
+      var sideR=tgt?dist(p,tgt):range;
       [-0.16,0.16].forEach(function(off){
         ctx.setLineDash([4,8]); ctx.beginPath();
         ctx.moveTo(p.x,p.y);
-        ctx.lineTo(p.x+Math.cos(a+off)*range,p.y+Math.sin(a+off)*range);
+        ctx.lineTo(p.x+Math.cos(a+off)*sideR,p.y+Math.sin(a+off)*sideR);
         ctx.stroke(); ctx.setLineDash([]);
       });
     }
@@ -1694,6 +1804,13 @@ function drawAimGuide(pal){
     ctx.beginPath();
     ctx.moveTo(tgt.x,tgt.y-rr-7); ctx.lineTo(tgt.x-5,tgt.y-rr+1); ctx.lineTo(tgt.x+5,tgt.y-rr+1);
     ctx.closePath(); ctx.fillStyle=pal.red; ctx.fill();
+    var leadPt=targetAimPoint(tgt);
+    if(Math.hypot(leadPt.x-tgt.x,leadPt.y-tgt.y)>14){ /* predicted hit point */
+      ctx.lineWidth=2; ctx.beginPath();
+      ctx.moveTo(leadPt.x-6,leadPt.y); ctx.lineTo(leadPt.x+6,leadPt.y);
+      ctx.moveTo(leadPt.x,leadPt.y-6); ctx.lineTo(leadPt.x,leadPt.y+6);
+      ctx.stroke();
+    }
   }
   if(skillAim.active){
     ctx.globalAlpha=1; ctx.fillStyle=pal.red;
