@@ -164,7 +164,7 @@
   .map-progress{ text-align:center; font-weight:900; margin-top:14px; font-size:15px; }
   .map-progress .stamp-count{ color:var(--red); }
   #map-board{
-    position:relative; max-width:760px; margin:14px auto 0; height:952px;
+    position:relative; max-width:760px; margin:14px auto 0; height:1132px;
     background:
       repeating-linear-gradient(180deg, var(--margin) 0 9px, transparent 9px 18px) 30px 0 / 2px 100% no-repeat,
       var(--paper2);
@@ -519,7 +519,7 @@ var T = {
     howAtk:"<b>自动瞄准</b> 按住普攻（<kbd>J</kbd>）就攻击，系统自动锁定射程内最合适的敌人并打提前量，你只管走位；拖动普攻键/按住鼠标才手动瞄准，<kbd>F</kbd> 可开全自动（不用按）",
     howSkill:"<b>技能</b> <kbd>空格</kbd>/<kbd>K</kbd>（自动瞄准释放）· <b>大招</b> <kbd>E</kbd>（能量满）· 12 连击后技能变强化版 · 贴身躲开红叉弹（擦弹）攒大招能量",
     howTouch:"<b>触屏</b> 左摇杆移动；<b>普攻键按住=自动瞄准开火</b>，拖出方向=手动瞄准。技能键点按自动瞄准、拖动指定方向；想托管点 HUD 的「全自动瞄准」",
-    startBtn:"开始逃离 →", protoNote:"剧情模式 · 自动瞄准 · 13 位角色 · 章节专属规则 · 角色专属强化 · 存档码同步",
+    startBtn:"开始逃离 →", protoNote:"剧情模式 · 自动瞄准 · 13 位角色 · 六章剧情 · 章节专属规则 · 角色专属强化 · 存档码同步",
     back:"← 返回", selectTitle:"你是谁？",
     selectSub:"越简单的图形/公式，操作越简单、强度越低；越复杂的，操作越难，但战斗逻辑完全不同。升级三选一里有一张是这个角色的专属强化，越养越像它自己。",
     enterExam:"去卷面地图 →", picked:"已选：",
@@ -529,7 +529,7 @@ var T = {
     skillWord:"技能", weakWord:"弱点",
     xpLabel:"知识点", skillLabel:"技能", wave:"第 {n} 波", bossWave:"⚠ 标准答案出现！",
     enemiesLeft:"剩余敌人 {n}", lv:"Lv.{n}",
-    beginChapter:"开始答题（逃）", chapterKicker:"第 {n} 章 / 共 5 章",
+    beginChapter:"开始答题（逃）", chapterKicker:"第 {n} 章 / 共 6 章",
     levelUpKicker:"学会了新知识点！", levelUpTitle:"升到 Lv.{n}，选一个强化",
     paused:"暂停 · 监考老师路过…", resume:"继续逃", quitToMenu:"放弃本卷，回到标题",
     nextChapter:"翻到下一页 →", clearTitle:"本页通过！", clearStamp:"✓ 过",
@@ -545,12 +545,12 @@ var T = {
     healNote:"翻页时恢复 50% 生命。",
     bannerWave:"第 {n} 波", bannerBoss:"⚠ {name}",
     mapBtn:"剧情地图", changeCharBtn:"← 换角色", backToMap:"回到卷面地图",
-    mapTitle:"卷面地图", mapSub:"沿着卷子左边的红线逃：每打败一页的「标准答案」，就拿到一枚页角印记，解锁下一页。集齐五枚，卷子之外的出口就会打开。",
-    prologue:"<b>序章</b>　考试开始前五分钟，你被铅笔随手画在草稿纸角落。铃响了，监考老师的红笔在教室里巡逻——被红笔圈住的图形，都会被订正成标准答案。草稿纸的边缘有一条红线，线外是自由。要到线外，你得穿过整张卷子的五道大题。",
-    mapProgress:"页角印记 <span class='stamp-count'>{n} / 5</span>　·　当前角色：{char}",
+    mapTitle:"卷面地图", mapSub:"沿着卷子左边的红线逃：每打败一页的「标准答案」，就拿到一枚页角印记，解锁下一页。集齐六枚，卷子之外的出口就会打开。",
+    prologue:"<b>序章</b>　考试开始前五分钟，你被铅笔随手画在草稿纸角落。铃响了，监考老师的红笔在教室里巡逻——被红笔圈住的图形，都会被订正成标准答案。草稿纸的边缘有一条红线，线外是自由。要到线外，你得穿过整张卷子的六道大题。",
+    mapProgress:"页角印记 <span class='stamp-count'>{n} / 6</span>　·　当前角色：{char}",
     nodeLocked:"未解锁 · 先通过上一页", nodeCleared:"✓ 已通过 · 可重打", nodeCurrent:"▶ 正在逃这一页", nodeOpen:"▶ 已解锁 · 点击进入",
     bossWord:"守卫", lockedHint:"这一页还没解锁——先打败上一页的守卫，拿到页角印记。",
-    exitLocked:"出口（集齐 5 枚印记）", exitOpen:"出口已打开 · 自由！",
+    exitLocked:"出口（集齐 6 枚印记）", exitOpen:"出口已打开 · 自由！",
     stampGot:"拿到页角印记！下一页已解锁。", retryChapter:"重打本页（等级保留）",
     energyLabel:"大招", autoOn:"全自动瞄准 开", autoOff:"全自动瞄准 关",
     comboWord:"连击 ×{n}", ultReady:"大招就绪！按 E / 点大招键", ultName:"大招", passiveName:"被动",
@@ -568,7 +568,7 @@ var T = {
     statusDraft:"草稿纸 攻击↑", statusEraser:"橡皮擦 回血", statusRedline:"红线 加速",
     statusCorrection:"涂改液 减速", statusRedpen:"红笔区 快躲开", statusRhythm:"正弦峰值 攻击↑", statusStationary:"站桩蓄势",
     ruleWord:"本章规则", charUpWord:"专属强化", correctHit:"✓ 正确答案！回血+能量", dodged:"躲开了！破绽",
-    carryBoom:"进位爆炸！", proofShield:"∴ 护盾转移",
+    carryBoom:"进位爆炸！", proofShield:"∴ 护盾转移", meetMiss:"扑空了！相遇失败",
   },
   en: {
     school:"MATHEMATICS · FINAL EXAM", title:"Escape the Math Exam", scoreBox:"Score: ____ / 100",
@@ -577,7 +577,7 @@ var T = {
     howAtk:"<b>Auto-aim</b> hold ATK (<kbd>J</kbd>) to attack — the game locks onto the best target in range and leads moving enemies, you just move. Drag ATK / hold mouse for manual aim; <kbd>F</kbd> enables optional full-auto (hands-free)",
     howSkill:"<b>Skill</b> <kbd>Space</kbd>/<kbd>K</kbd> (auto-aimed) · <b>Ult</b> <kbd>E</kbd> when energy is full · at 12 combo your skill is empowered · graze red-cross bullets to charge your ult",
     howTouch:"<b>Touch</b> left stick moves; <b>hold ATK = auto-aim fire</b>, drag it = manual aim. Tap SKILL to auto-aim it, drag to aim manually; full-auto is an optional HUD toggle",
-    startBtn:"Start Escaping →", protoNote:"Story mode · auto-aim · 13 characters · chapter rules · signature upgrades · save-code sync",
+    startBtn:"Start Escaping →", protoNote:"Story mode · auto-aim · 13 characters · six chapters · chapter rules · signature upgrades · save-code sync",
     back:"← Back", selectTitle:"Who are you?",
     selectSub:"Simpler shapes/formulas are easier to control but weaker. Complex ones are harder — but fight with completely different logic. One of every level-up trio is your character's signature upgrade.",
     enterExam:"To the Map →", picked:"Selected: ",
@@ -587,7 +587,7 @@ var T = {
     skillWord:"Skill", weakWord:"Weakness",
     xpLabel:"Knowledge", skillLabel:"Skill", wave:"Wave {n}", bossWave:"⚠ The Standard Answer appears!",
     enemiesLeft:"Enemies left: {n}", lv:"Lv.{n}",
-    beginChapter:"Begin (and run)", chapterKicker:"Chapter {n} / 5",
+    beginChapter:"Begin (and run)", chapterKicker:"Chapter {n} / 6",
     levelUpKicker:"New knowledge learned!", levelUpTitle:"Level {n}! Pick an upgrade",
     paused:"Paused · the proctor walks by…", resume:"Keep running", quitToMenu:"Give up this paper, back to title",
     nextChapter:"Turn the page →", clearTitle:"Page cleared!", clearStamp:"✓ PASS",
@@ -603,12 +603,12 @@ var T = {
     healNote:"Turning the page restores 50% HP.",
     bannerWave:"Wave {n}", bannerBoss:"⚠ {name}",
     mapBtn:"Story Map", changeCharBtn:"← Character", backToMap:"Back to the map",
-    mapTitle:"Map of the Exam", mapSub:"Escape along the red margin line: defeat each page's Standard Answer to earn a corner stamp and unlock the next page. Collect all five and the exit beyond the paper opens.",
-    prologue:"<b>Prologue</b>　Five minutes before the exam, a pencil scribbled you in the corner of the scratch paper. The bell rings; the proctor's red pen patrols the room — any shape it circles gets corrected into the standard answer. At the edge of the paper runs a red line. Beyond it: freedom. To get there, you must cross all five problems.",
-    mapProgress:"Corner stamps <span class='stamp-count'>{n} / 5</span>　·　Playing as: {char}",
+    mapTitle:"Map of the Exam", mapSub:"Escape along the red margin line: defeat each page's Standard Answer to earn a corner stamp and unlock the next page. Collect all six and the exit beyond the paper opens.",
+    prologue:"<b>Prologue</b>　Five minutes before the exam, a pencil scribbled you in the corner of the scratch paper. The bell rings; the proctor's red pen patrols the room — any shape it circles gets corrected into the standard answer. At the edge of the paper runs a red line. Beyond it: freedom. To get there, you must cross all six problems.",
+    mapProgress:"Corner stamps <span class='stamp-count'>{n} / 6</span>　·　Playing as: {char}",
     nodeLocked:"Locked · clear the previous page", nodeCleared:"✓ Cleared · replay anytime", nodeCurrent:"▶ You are escaping this page", nodeOpen:"▶ Unlocked · tap to enter",
     bossWord:"Guardian", lockedHint:"This page is still locked — defeat the previous guardian to earn its corner stamp.",
-    exitLocked:"Exit (collect 5 stamps)", exitOpen:"Exit open · Freedom!",
+    exitLocked:"Exit (collect 6 stamps)", exitOpen:"Exit open · Freedom!",
     stampGot:"Corner stamp earned! The next page is unlocked.", retryChapter:"Retry this page (level kept)",
     energyLabel:"ULT", autoOn:"Full Auto-Aim ON", autoOff:"Full Auto-Aim OFF",
     comboWord:"Combo ×{n}", ultReady:"ULT READY! Press E / tap ULT", ultName:"Ult", passiveName:"Passive",
@@ -626,7 +626,7 @@ var T = {
     statusDraft:"Draft ATK↑", statusEraser:"Eraser healing", statusRedline:"Red Line speed↑",
     statusCorrection:"Correction Fluid slow", statusRedpen:"Red-Pen zone — move!", statusRhythm:"Sine peak ATK↑", statusStationary:"Holding ground",
     ruleWord:"Chapter rule", charUpWord:"Signature", correctHit:"✓ Correct! HP + energy", dodged:"Dodged! Exposed",
-    carryBoom:"Carry blast!", proofShield:"∴ Shield transferred",
+    carryBoom:"Carry blast!", proofShield:"∴ Shield transferred", meetMiss:"Whiffed! No meeting point",
   }
 };
 function t(key, vars){
@@ -730,7 +730,13 @@ var CHAPTERS = [
            en:"The proof zone is strict logic: ∵ and ∴ shield each other while auxiliary lines ambush from stealth. The Master says: \"Clearly, you cannot escape.\""},
     tip:{zh:"提示：先打掉给队友加盾的 ∵∴ 符号怪。",en:"Tip: Kill the ∵∴ shielders first — they protect their allies."},
     waves:[["proof","letter","letter","aux"],["proof","proof","aux","aux","letter","letter"],["proof","proof","number","aux","aux","aux","blank","blank"]] },
-  { name:{zh:"压轴题",en:"The Final Problem"}, head:{zh:"五、压轴题（本题 14 分）",en:"V. Final Problem (14 pts)"},
+  { name:{zh:"应用题",en:"Word Problems"}, head:{zh:"五、应用题（每小题 12 分）",en:"V. Word Problems (12 pts each)"},
+    boss:{zh:"小明",en:"Xiao Ming"}, bossGlyph:"小明",
+    story:{zh:"第五页全是文字：甲乙相向而行，鸡兔同笼，水池一边进水一边排水。守卫是传说中的小明——他从小学跑到初中，还没跑到学校。",
+           en:"Page five is all words: A and B travel toward each other, chickens and rabbits share a cage, a pool fills and drains at once. The guardian is the legendary Xiao Ming — running since primary school, still not at school."},
+    tip:{zh:"提示：情境怪会锁定你「相向而行」冲过来，横移躲开让它扑空。",en:"Tip: Scenario monsters lock on and charge straight at you. Sidestep to make them whiff."},
+    waves:[["word","word","letter","letter","blank"],["word","word","word","aux","aux","number","letter"],["word","word","word","word","proof","number","aux","blank"]] },
+  { name:{zh:"压轴题",en:"The Final Problem"}, head:{zh:"六、压轴题（本题 14 分）",en:"VI. Final Problem (14 pts)"},
     boss:{zh:"标准答案",en:"The Standard Answer"}, bossGlyph:"答：",
     story:{zh:"最后一页。压轴题的守卫是「标准答案」本人——它会用前面所有题目的招式。打败它，卷子之外就是自由。",
            en:"The last page. The final problem is guarded by the Standard Answer itself — it knows every move from every question before. Beat it, and freedom is outside the paper."},
@@ -771,8 +777,16 @@ var STORY = [
       {who:{zh:"辅助线大师",en:"Master of Auxiliary Lines"},text:{zh:"∵ 你是草稿，∴ 你不配出现在卷面上。显然，你逃不掉。证毕。",en:"∵ You are scratch work, ∴ you do not belong on this paper. Clearly, you cannot escape. Q.E.D."}},
       {cls:"hero",who:{zh:"你",en:"You"},text:{zh:"你的证明里有个漏洞——你假设了我会按你的逻辑走。",en:"Your proof has a hole: you assumed I'd follow your logic."}} ],
     post:[
-      {cls:"narrator",who:{zh:"",en:""},text:{zh:"虚线一根根断开，红线重新接通。第四枚印记入手，只剩最后一页。",en:"The dashed lines snap one by one and the red line reconnects. Fourth stamp secured. One page left."}},
+      {cls:"narrator",who:{zh:"",en:""},text:{zh:"虚线一根根断开，红线重新接通。第四枚印记入手。还剩两页：应用题，和压轴题。",en:"The dashed lines snap one by one and the red line reconnects. Fourth stamp secured. Two pages left: word problems, and the final problem."}},
       {who:{zh:"辅助线大师",en:"Master of Auxiliary Lines"},text:{zh:"原来如此……你自己，就是那条没人画过的辅助线。去吧。",en:"I see… You yourself are the auxiliary line nobody drew. Go."}} ] },
+  { desc:{zh:"甲乙相向而行，鸡兔同笼——小明在这一页等你。",en:"A and B travel toward each other; chickens share a cage with rabbits — Xiao Ming waits on this page."},
+    pre:[
+      {cls:"narrator",who:{zh:"",en:""},text:{zh:"第五页没有图形，只有密密麻麻的文字。甲和乙从两端出发，鸡和兔挤在同一个笼子里，水池一边进水一边排水——所有人都在忙，只有你想出去。",en:"Page five has no figures, only dense words. A and B set off from opposite ends, chickens and rabbits squeeze into one cage, a pool fills and drains at once — everyone is busy except you, who just want out."}},
+      {who:{zh:"小明",en:"Xiao Ming"},text:{zh:"等等！先帮我算完这道题：我以每小时 5 千米的速度从家出发，妈妈以每小时……哎，你跑什么？",en:"Wait! Help me finish this problem first: I leave home at 5 km/h, Mom leaves at… hey, why are you running?"}},
+      {cls:"hero",who:{zh:"你",en:"You"},text:{zh:"小明，你已经在卷子上跑了十几年了。这次换我跑，你歇会儿吧。",en:"Xiao Ming, you've been running on exam papers for over a decade. This time I run. You rest."}} ],
+    post:[
+      {cls:"narrator",who:{zh:"",en:""},text:{zh:"小明停下脚步，第一次认真看了看卷子外面。第五枚印记亮起——只剩压轴题那一页。",en:"Xiao Ming stops and, for the first time, really looks beyond the paper. The fifth stamp glows — only the final problem remains."}},
+      {who:{zh:"小明",en:"Xiao Ming"},text:{zh:"原来我也可以不出发……去吧，最后一页，标准答案在等你。它比我难算多了。",en:"So I don't have to set off after all… Go. On the last page, the Standard Answer waits. It's much harder to compute than me."}} ] },
   { desc:{zh:"最后一页。标准答案本人守着出口。",en:"The last page. The Standard Answer itself guards the exit."},
     pre:[
       {cls:"narrator",who:{zh:"",en:""},text:{zh:"压轴题的页面大得像一座广场。红线尽头站着一个身影，工整、完美、无可挑剔——标准答案。",en:"The final problem spreads like a plaza. At the red line's end stands a figure: neat, perfect, flawless — the Standard Answer."}},
@@ -781,7 +795,7 @@ var STORY = [
       {who:{zh:"标准答案",en:"The Standard Answer"},text:{zh:"……证明给我看。证明涂鸦也能走出这张卷子。",en:"…Prove it. Prove a scribble can walk off this paper."}} ],
     post:[
       {who:{zh:"标准答案",en:"The Standard Answer"},text:{zh:"证毕。原来答案之外，还有路。",en:"Q.E.D. So there is a road beyond the answer after all."}},
-      {cls:"narrator",who:{zh:"",en:""},text:{zh:"五枚印记同时亮起，红线尽头的出口缓缓打开。交卷铃响，老师收走了所有卷子——唯独没收走你。",en:"All five stamps blaze at once and the exit at the red line's end opens. The final bell rings; the teacher collects every paper — except you."}} ] },
+      {cls:"narrator",who:{zh:"",en:""},text:{zh:"六枚印记同时亮起，红线尽头的出口缓缓打开。交卷铃响，老师收走了所有卷子——唯独没收走你。",en:"All six stamps blaze at once and the exit at the red line's end opens. The final bell rings; the teacher collects every paper — except you."}} ] },
 ];
 function renderDlg(lines){
   return lines.map(function(d){
@@ -875,6 +889,8 @@ var CHAPTER_RULES=[
    en:"Breaking a Number's armor with your skill triggers a Carry Blast that splashes nearby foes."},
   {zh:"打掉 ∵∴ 加盾怪，它的护盾会转移到你身上。",
    en:"Kill a ∵∴ shielder and its shield transfers to you."},
+  {zh:"情境怪会「相向而行」冲向你：贴身躲开让它扑空，它会撞晕露出大破绽，你还能攒大招能量。",
+   en:"Scenario monsters charge straight at you — sidestep up close and they whiff, stun themselves and expose a weak point while charging your ult."},
   {zh:"每枚页角印记让你对「标准答案」的伤害 +5%。",
    en:"Each corner stamp gives +5% damage against the Standard Answer."}
 ];
@@ -1031,17 +1047,17 @@ function gainInk(n,x,y){
 /* ---------- save code （存档码跨设备同步） ---------- */
 function exportSave(){
   snapshotBuild();
-  var data={v:2,lang:LANG,char:selectedChar.id,autoFire:SETTINGS.autoFire,
+  var data={v:3,lang:LANG,char:selectedChar.id,autoFire:SETTINGS.autoFire,
     campaign:{unlocked:CAMPAIGN.unlocked,cleared:CAMPAIGN.cleared,build:CAMPAIGN.build},
     meta:META};
   var json=JSON.stringify(data), sum=0;
   for(var i=0;i<json.length;i++) sum=(sum*31+json.charCodeAt(i))>>>0;
-  return "ETME2."+btoa(unescape(encodeURIComponent(json)))+"."+sum.toString(36);
+  return "ETME3."+btoa(unescape(encodeURIComponent(json)))+"."+sum.toString(36);
 }
 function importSave(code){
   code=(code||"").trim();
   var parts=code.split(".");
-  if(parts.length!==3||parts[0]!=="ETME2") return false;
+  if(parts.length!==3||(parts[0]!=="ETME3"&&parts[0]!=="ETME2")) return false;
   var json;
   try{ json=decodeURIComponent(escape(atob(parts[1]))); }catch(e){ return false; }
   var sum=0;
@@ -1049,9 +1065,13 @@ function importSave(code){
   if(sum.toString(36)!==parts[2]) return false;
   var data;
   try{ data=JSON.parse(json); }catch(e){ return false; }
-  if(!data||data.v!==2||!data.campaign||!data.meta) return false;
-  CAMPAIGN.unlocked=clamp(data.campaign.unlocked|0,0,4);
+  if(!data||(data.v!==3&&data.v!==2)||!data.campaign||!data.meta) return false;
+  CAMPAIGN.unlocked=clamp(data.campaign.unlocked|0,0,5);
   CAMPAIGN.cleared=data.campaign.cleared||{};
+  if(data.v===2&&CAMPAIGN.cleared[4]){ /* 旧版五章存档：压轴题从第 5 章挪到第 6 章 */
+    CAMPAIGN.cleared[5]=true; delete CAMPAIGN.cleared[4];
+    CAMPAIGN.unlocked=Math.max(CAMPAIGN.unlocked,5);
+  }
   CAMPAIGN.build=data.campaign.build||null;
   META.ink=Math.max(0,data.meta.ink|0);
   META.chars=data.meta.chars||{};
@@ -1137,16 +1157,16 @@ function goMap(){
   showScreen("map-screen");
 }
 var NODE_POS=[ /* x% , y px on the board — winding path down the page, clear of the seal line */
-  {x:8,y:6},{x:43,y:186},{x:8,y:366},{x:43,y:546},{x:8,y:726}
+  {x:8,y:6},{x:43,y:186},{x:8,y:366},{x:43,y:546},{x:8,y:726},{x:43,y:906}
 ];
 function renderMap(){
   var board=$("map-board"); if(!board) return;
   $("map-progress").innerHTML=t("mapProgress",{n:stampCount(),char:L(selectedChar.name)+" "+selectedChar.glyph});
   var pts=NODE_POS.map(function(n){ return (n.x+14)+","+(n.y+44); }).join(" ");
-  var html='<svg id="map-path" viewBox="0 0 100 952" preserveAspectRatio="none" aria-hidden="true">'
-    +'<polyline points="'+pts+' 50,904" fill="none" stroke="var(--margin)" stroke-width="0.7" stroke-dasharray="2.2 1.6" stroke-linecap="round"/></svg>';
+  var html='<svg id="map-path" viewBox="0 0 100 1132" preserveAspectRatio="none" aria-hidden="true">'
+    +'<polyline points="'+pts+' 50,1084" fill="none" stroke="var(--margin)" stroke-width="0.7" stroke-dasharray="2.2 1.6" stroke-linecap="round"/></svg>';
   CHAPTERS.forEach(function(ch,i){
-    var state = CAMPAIGN.cleared[i] ? "cleared" : (i<=CAMPAIGN.unlocked ? (i===CAMPAIGN.unlocked&&stampCount()<5?"current":"open") : "locked");
+    var state = CAMPAIGN.cleared[i] ? "cleared" : (i<=CAMPAIGN.unlocked ? (i===CAMPAIGN.unlocked&&stampCount()<6?"current":"open") : "locked");
     var status = state==="cleared"?t("nodeCleared"):state==="locked"?t("nodeLocked"):state==="current"?t("nodeCurrent"):t("nodeOpen");
     var dot = state==="cleared"?"✓":state==="locked"?"?":String(i+1);
     html+='<button type="button" class="map-node '+state+'" data-chapter="'+i+'" '
@@ -1156,8 +1176,8 @@ function renderMap(){
       +'<div class="node-desc">'+L(STORY[i].desc)+'<br>'+t("bossWord")+'：'+L(ch.boss)+'</div>'
       +'<div class="node-status">'+status+'</div></button>';
   });
-  var done=stampCount()>=5;
-  html+='<div class="map-exit'+(done?" open":"")+'" style="top:884px">'+(done?t("exitOpen"):t("exitLocked"))+'</div>';
+  var done=stampCount()>=6;
+  html+='<div class="map-exit'+(done?" open":"")+'" style="top:1064px">'+(done?t("exitOpen"):t("exitLocked"))+'</div>';
   board.innerHTML=html;
   board.querySelectorAll(".map-node").forEach(function(node){
     node.addEventListener("click",function(){
@@ -1351,7 +1371,8 @@ var ETYPES={
   blank:{hp:38,spd:74,dmg:12,r:20,xp:2},
   number:{hp:88,spd:56,dmg:16,r:25,xp:3},
   proof:{hp:50,spd:78,dmg:10,r:19,xp:3},
-  aux:{hp:34,spd:128,dmg:14,r:15,xp:2}
+  aux:{hp:34,spd:128,dmg:14,r:15,xp:2},
+  word:{hp:56,spd:92,dmg:14,r:20,xp:3}
 };
 function spawnPos(){
   var side=Math.floor(rand(0,4)), m=44;
@@ -1373,7 +1394,8 @@ function spawnEnemy(type,x,y){
     label: type==="letter" ? "ABCD"[Math.floor(rand(0,4))]
          : type==="number" ? String(Math.floor(rand(2,10)))
          : type==="proof" ? (Math.random()<0.5?"∵":"∴")
-         : type==="blank" ? "___" : "╱" };
+         : type==="blank" ? "___"
+         : type==="word" ? "甲乙鸡兔池车"[Math.floor(rand(0,6))] : "╱" };
   if(G.chapter===0&&type==="letter"&&G.phase==="fight"&&!G._correctMarked&&!elite){
     e.correct=true; G._correctMarked=true; /* 本波的金色正确答案 */
   }
@@ -1381,7 +1403,7 @@ function spawnEnemy(type,x,y){
 }
 function spawnBoss(){
   var ch=CHAPTERS[G.chapter];
-  var hp=470+G.chapter*295;
+  var hp=470+G.chapter*260;
   var b={ _id:_eid++, type:"boss",x:W/2,y:Math.max(185,H*0.3),vx:0,vy:0,r:42+G.chapter*3,hp:hp,maxHp:hp,
     spd:66+G.chapter*6,dmg:20,xp:12,t:0,state:"chase",stateT:2.6,pattern:0,hitFlash:0,orbCd:0,shielded:false,mvx:0,mvy:0,
     elite:false,affix:null,armorBroken:0,vulnT:0,slowT:0,stunT:0,revealed:true,healT:0,enraged:false,
@@ -1722,7 +1744,7 @@ function dmgEnemy(e,amount,kx,ky,opts){
   if(e.type==="number"&&e.armorBroken<=0&&!opts.pierceArmor&&G._src!=="skill"&&G._src!=="ult")
     amt*=0.62;                                                /* number armor: skills/ults break it */
   if(e.vulnT>0) amt*=1.5;                                     /* blank/aux exposed window */
-  if(e.type==="boss"&&G.chapter===4) amt*=1+stampCount()*0.05; /* 印记对标准答案加伤 */
+  if(e.type==="boss"&&G.chapter===5) amt*=1+stampCount()*0.05; /* 印记对标准答案加伤 */
   var breakingArmor=e.type==="number"&&e.armorBroken<=0&&(G._src==="skill"||G._src==="ult"||opts.pierceArmor);
   var crit=!!opts.crit;
   if(p.nextCrit&&!opts.noCrit){ crit=true; p.nextCrit=false; }
@@ -1785,9 +1807,9 @@ function onBossDown(){
   if(firstClear) metaChar(G.char.id).mastery++;
   renderCult();
   CAMPAIGN.cleared[G.chapter]=true;
-  CAMPAIGN.unlocked=Math.max(CAMPAIGN.unlocked, Math.min(4,G.chapter+1));
+  CAMPAIGN.unlocked=Math.max(CAMPAIGN.unlocked, Math.min(5,G.chapter+1));
   snapshotBuild();
-  if(G.chapter>=4){ endRun(true); return; }
+  if(G.chapter>=5){ endRun(true); return; }
   G.phase="clear";
   $("clear-stamp").textContent=t("clearStamp");
   $("clear-title").textContent=t("clearTitle")+" "+L(CHAPTERS[G.chapter].name);
@@ -1808,7 +1830,7 @@ function endRun(won){
   $("boss-bar-wrap").classList.remove("on");
   $("end-stamp").textContent=won?t("victoryStamp"):t("gameOverStamp");
   $("end-title").textContent=won?t("victoryTitle"):t("gameOverTitle");
-  if(won) $("end-story").innerHTML=renderDlg(STORY[4].post);
+  if(won) $("end-story").innerHTML=renderDlg(STORY[5].post);
   else $("end-story").textContent=t("gameOverStory");
   $("retry-btn").textContent=won?t("retry"):t("retryChapter");
   snapshotBuild();
@@ -2278,6 +2300,33 @@ function update(dt){
         }
       }
     }
+    else if(e.type==="word"){
+      /* 情境怪「相向而行」：锁定方向冲锋，扑空就撞晕露破绽 */
+      e.stateT-=dt;
+      if(e.state==="chase"){
+        vx=Math.cos(a)*e.spd; vy=Math.sin(a)*e.spd;
+        if(e.stateT<=0&&dist(e,p)<430&&dist(e,p)>95){ e.state="windup"; e.stateT=0.5; }
+        else if(e.stateT<=0) e.stateT=0.4;
+      }else if(e.state==="windup"){
+        vx=Math.cos(a)*e.spd*0.18; vy=Math.sin(a)*e.spd*0.18;
+        e.dashA=a; /* 预警线跟着你，最后一刻锁定 */
+        if(e.stateT<=0){ e.state="dash"; e.stateT=0.5; e._dashHit=false; }
+      }else{
+        vx=Math.cos(e.dashA)*475; vy=Math.sin(e.dashA)*475;
+        if(dist(e,p)<e.r+p.r+8) e._dashHit=true;
+        if(e.stateT<=0){
+          e.state="chase"; e.stateT=rand(1.6,2.6);
+          if(!e._dashHit){
+            e.stunT=1.1; e.vulnT=1.6;
+            if(G.chapter===4&&dist(e,p)<320){ /* 贴身躲开：相遇失败 */
+              gainEnergy(6);
+              G.texts.push({x:e.x,y:e.y-e.r-14,vy:-34,t:0.9,str:t("meetMiss"),color:palette().gold,big:true});
+            }
+          }
+          e._dashHit=false;
+        }
+      }
+    }
     else if(e.type==="aux"){
       var wob=Math.sin(e.t*5)*0.55;
       vx=Math.cos(a+wob)*e.spd; vy=Math.sin(a+wob)*e.spd;
@@ -2455,7 +2504,7 @@ function bossAI(e,dt,aToPlayer){
   }
   else if(e.state==="summon"){
     if(e.stateT<=0){
-      var types=["letter","letter","blank","aux","number"];
+      var types=["letter","letter","blank","aux","number","word"];
       for(var j=0;j<3;j++){
         var m=spawnEnemy(types[Math.floor(rand(0,Math.min(types.length,2+G.chapter)))],
           clamp(e.x+rand(-90,90),40,W-40), clamp(e.y+rand(-90,90),40,H-40));
@@ -2543,7 +2592,20 @@ var EXAM_PRINT=[
    ],
    marks:[{fx:.70,fy:.18,type:"comment",text:{zh:"∵ 呢？",en:"Where's ∵?"}},
           {fx:.26,fy:.62,type:"check"},{fx:.84,fy:.84,type:"circle"}]},
- { head:{zh:"五、压轴题（本题 14 分）",en:"V. Final Problem (14 pts)"},
+ { head:{zh:"五、应用题（本大题共 6 小题，每小题 12 分，共 72 分）",en:"V. Word Problems (6 questions, 12 pts each, 72 pts)"},
+   note:{zh:"解答应写出文字说明、演算步骤，并写出答句。",en:"Show your working and write an answer sentence."},
+   blocks:[
+    {stem:{zh:"甲、乙两地相距 240 千米，甲车每小时行 60 千米，乙车每小时行 40 千米。两车同时相向出发，几小时后相遇？",en:"A and B are 240 km apart. One car travels 60 km/h, the other 40 km/h. They set off toward each other at the same time. In how many hours do they meet?"},fig:"numberline",lines:3},
+    {stem:{zh:"鸡兔同笼，共有 35 个头，94 只脚。鸡和兔各有多少只？",en:"Chickens and rabbits share a cage: 35 heads and 94 feet in total. How many of each?"},lines:3},
+    {stem:{zh:"一个水池，单开进水管 6 小时注满，单开排水管 8 小时放完。两管同时打开，几小时注满？",en:"A pool fills in 6 hours with the inlet alone and drains in 8 hours with the outlet alone. With both open, how long to fill it?"},lines:3},
+    {stem:{zh:"小明买 3 支铅笔和 2 本笔记本共花 19 元。已知每支铅笔 2 元，每本笔记本多少元？",en:"Xiao Ming buys 3 pencils and 2 notebooks for 19 yuan. Each pencil costs 2 yuan. How much is each notebook?"},lines:3},
+    {stem:{zh:"一项工程，甲队单独做 10 天完成，乙队单独做 15 天完成。两队合作，几天完成？",en:"Team A alone finishes a job in 10 days; team B alone in 15 days. Working together, how many days?"},lines:3},
+    {stem:{zh:"小明骑车去学校，每小时行 12 千米，0.5 小时到达。放学原路返回用了 0.6 小时，返回时每小时行多少千米？",en:"Xiao Ming cycles to school at 12 km/h and arrives in 0.5 hours. The return trip takes 0.6 hours. What is his return speed?"},lines:3}
+   ],
+   marks:[{fx:.34,fy:.18,type:"comment",text:{zh:"设未知数了吗？",en:"Let x be…?"}},
+          {fx:.80,fy:.52,type:"comment",text:{zh:"单位！",en:"Units!"}},
+          {fx:.24,fy:.84,type:"comment",text:{zh:"答句呢？",en:"Answer sentence?"}}]},
+ { head:{zh:"六、压轴题（本题 14 分）",en:"VI. Final Problem (14 pts)"},
    note:{zh:"本题为选拔性试题，合理选做，量力而行。",en:"This is the hardest problem on the paper. Pace yourself."},
    blocks:[
     {stem:{zh:"已知抛物线 y=ax²+bx+c 经过 A(-1，0)，B(3，0)，C(0，-3) 三点。（1）求抛物线的解析式；（2）点 P 是抛物线上的动点，当 △PAB 的面积为 6 时，求点 P 的坐标；（3）是否存在点 Q，使 △ABQ 为等腰三角形？若存在，请求出点 Q 的坐标；若不存在，请说明理由。",
@@ -2687,8 +2749,8 @@ function drawExamSheet(g,pal,ch){
     g.textAlign="left"; g.font="10.5px "+SERIF;
     g.fillText(LANG==="zh"?"注意事项：1. 答题前填写姓名、班级、考号。":"Notes: 1. Fill in name, class and number first.",x0,py+26);
     g.fillText(LANG==="zh"?"　　　　　2. 答案写在答题区域内，超出无效。":"2. Answers outside the answer area are void.",x0,py+42);
-    var tw=196,th=40,tx=x1-tw,ty=py+12,colW=[40,26,26,26,26,26,26];
-    var heads=LANG==="zh"?["题号","一","二","三","四","五","总分"]:["Q","I","II","III","IV","V","Total"];
+    var tw=204,th=40,tx=x1-tw,ty=py+12,colW=[36,23,23,23,23,23,23,30];
+    var heads=LANG==="zh"?["题号","一","二","三","四","五","六","总分"]:["Q","I","II","III","IV","V","VI","Total"];
     g.strokeStyle=pal.printSoft; g.lineWidth=1;
     g.strokeRect(tx,ty,tw,th);
     g.beginPath(); g.moveTo(tx,ty+th/2); g.lineTo(tx+tw,ty+th/2);
@@ -2726,7 +2788,7 @@ function drawExamSheet(g,pal,ch){
   g.fillText(L(exam.note),x0,py+131);
   var top=py+146, bottom=py+ph-32;
   g.textAlign="center"; g.font="11px "+SERIF;
-  g.fillText(LANG==="zh"?("数学试卷　第 "+(ch+1)+" 页（共 5 页）"):("Mathematics · Page "+(ch+1)+" of 5"),cx,py+ph-13);
+  g.fillText(LANG==="zh"?("数学试卷　第 "+(ch+1)+" 页（共 6 页）"):("Mathematics · Page "+(ch+1)+" of 6"),cx,py+ph-13);
   /* printed questions in two columns (one on narrow screens) */
   var twoCol=(x1-x0)>720, gap=36;
   var colW=twoCol?(x1-x0-gap)/2:(x1-x0);
@@ -3157,6 +3219,13 @@ function draw(){
       ctx.fillStyle=pal.gold; ctx.font="900 13px 'Noto Sans SC',sans-serif";
       ctx.textAlign="center"; ctx.fillText("破绽",0,-e.r-14);
     }
+    if(e.type==="word"&&e.state==="windup"){
+      ctx.save(); ctx.globalAlpha=0.35+0.3*Math.sin(G.time*20); ctx.strokeStyle=pal.red;
+      ctx.lineWidth=2.4; ctx.setLineDash([7,6]);
+      ctx.beginPath(); ctx.moveTo(0,0);
+      ctx.lineTo(Math.cos(e.dashA||0)*260,Math.sin(e.dashA||0)*260); ctx.stroke();
+      ctx.setLineDash([]); ctx.restore(); ctx.globalAlpha=alpha;
+    }
     if(e.type==="blank"&&e.state==="windup"){
       ctx.save(); ctx.globalAlpha=0.4+0.3*Math.sin(G.time*20); ctx.fillStyle=pal.red;
       var dir=e.dashDir||1;
@@ -3177,6 +3246,9 @@ function draw(){
       ctx.beginPath(); ctx.moveTo(-e.r*1.3,e.r*0.55); ctx.lineTo(e.r*1.3,e.r*0.55); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(-e.r*1.3,e.r*0.55); ctx.lineTo(-e.r*1.3,e.r*0.1);
       ctx.moveTo(e.r*1.3,e.r*0.55); ctx.lineTo(e.r*1.3,e.r*0.1); ctx.stroke();
+    }else if(e.type==="word"){
+      ctx.strokeRect(-e.r*1.05,-e.r*0.8,e.r*2.1,e.r*1.6);
+      ctx.beginPath(); ctx.arc(0,-e.r*0.8,3.2,0,Math.PI*2); ctx.stroke();
     }else if(e.type==="aux"){
       ctx.setLineDash([6,5]); ctx.beginPath(); ctx.moveTo(-e.r,-e.r); ctx.lineTo(e.r,e.r); ctx.stroke(); ctx.setLineDash([]);
     }else if(e.type==="boss"){
