@@ -249,6 +249,30 @@
   #btn-skill{ position:absolute; right:132px; bottom:6px; width:74px; height:74px; font-size:14px; border-color:var(--red); color:var(--red); pointer-events:auto; }
   #btn-skill.aiming{ background:var(--red); color:#fff; }
   #btn-skill small{ display:block; font-size:10px; font-weight:700; opacity:.85; }
+  #btn-ult{ position:absolute; right:140px; bottom:92px; width:68px; height:68px; font-size:13px; border-color:var(--gold); color:var(--gold); pointer-events:auto; }
+  #btn-ult small{ display:block; font-size:10px; font-weight:700; }
+  #btn-ult.ready{ background:var(--gold); color:#fff; animation:nodePulse 1s ease-in-out infinite; }
+  #energy-fill{ background:#8e44ad; }
+  .bar.energy{ width:96px; height:11px; }
+  #combo-label{ color:var(--red); min-width:64px; }
+  #status-label{ color:var(--accent); font-size:12px; }
+  #auto-btn{ border:2px solid var(--ink); background:var(--paper); color:var(--ink); border-radius:999px; padding:3px 12px; font-weight:900; font-size:12.5px; min-height:38px; }
+  #auto-btn.on{ background:var(--red); color:#fff; border-color:var(--red); }
+  .cult-panel,.save-panel{ margin:22px auto 0; max-width:760px; background:var(--card); border:2px solid var(--card-border); border-radius:16px; box-shadow:var(--shadow); padding:18px 20px; text-align:left; }
+  .cult-panel h3,.save-panel h3{ margin:0 0 4px; font-size:19px; }
+  .cult-panel .sub,.save-panel .sub{ color:var(--ink-soft); font-size:13px; line-height:1.6; }
+  .cult-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px; }
+  @media (max-width:640px){ .cult-grid{ grid-template-columns:1fr; } .bar.energy{ width:58px; } #combo-label{ min-width:0; } }
+  .cult-track{ border:2px dashed var(--card-border); border-radius:12px; padding:12px; }
+  .cult-track b{ font-size:15px; } .cult-track .pips{ color:var(--gold); letter-spacing:2px; margin:4px 0; }
+  .cult-track .desc{ color:var(--ink-soft); font-size:12.5px; line-height:1.5; min-height:36px; }
+  .cult-buy{ margin-top:8px; width:100%; border:2px solid var(--ink); background:var(--paper2); color:var(--ink); border-radius:10px; font-weight:900; padding:6px 8px; box-shadow:2px 2px 0 var(--ink); }
+  .cult-buy:disabled{ opacity:.45; box-shadow:none; cursor:not-allowed; }
+  .save-panel textarea{ width:100%; min-height:64px; margin-top:10px; border:2px dashed var(--ink-soft); border-radius:10px; background:var(--paper); color:var(--ink); padding:9px; font:12px monospace; resize:vertical; }
+  .save-row{ display:flex; gap:9px; flex-wrap:wrap; margin-top:10px; }
+  .save-msg{ margin-top:8px; font-size:13px; font-weight:700; color:var(--red); min-height:1.3em; }
+  .passive-line{ font-size:12.5px; margin-top:7px; line-height:1.5; } .passive-line b{ color:var(--accent); }
+  .ult-line{ font-size:12.5px; margin-top:3px; line-height:1.5; } .ult-line b{ color:var(--gold); }
   #cv{ cursor:none; }
 
   /* ---------- overlays ---------- */
@@ -328,6 +352,17 @@
     </div>
     <button class="big-btn" id="to-select" type="button" data-i18n="startBtn">开始逃离 →</button>
     <div class="proto-note" data-i18n="protoNote"></div>
+    <div class="save-panel">
+      <h3 data-i18n="saveTitle">存档码 · 跨设备同步</h3>
+      <div class="sub" data-i18n="saveSub"></div>
+      <textarea id="save-code" data-i18n-ph="savePh" placeholder=""></textarea>
+      <div class="save-row">
+        <button class="chip-btn" id="save-export" type="button" data-i18n="saveExport">导出存档码</button>
+        <button class="chip-btn" id="save-import" type="button" data-i18n="saveImport">导入存档码</button>
+        <button class="chip-btn" id="save-download" type="button" data-i18n="saveDownload">下载存档文件</button>
+      </div>
+      <div class="save-msg" id="save-msg"></div>
+    </div>
   </div></div>
 </section>
 
@@ -341,6 +376,7 @@
     <h2 class="page-title" data-i18n="selectTitle">你是谁？</h2>
     <p class="page-sub" data-i18n="selectSub"></p>
     <div id="char-list"></div>
+    <div class="cult-panel" data-cult></div>
   </div></div>
   <div class="select-foot">
     <span class="picked" id="picked-label"></span>
@@ -361,6 +397,7 @@
     <div class="map-progress" id="map-progress"></div>
     <div id="map-board"></div>
     <div id="map-hint"></div>
+    <div class="cult-panel" data-cult></div>
   </div></div>
 </section>
 
@@ -372,7 +409,11 @@
     <div class="hud-group"><span data-i18n="xpLabel">知识点</span><div class="bar xp"><i id="xp-fill"></i></div></div>
     <div class="hud-group" id="chapter-label"></div>
     <div class="spacer"></div>
+    <div class="hud-group"><span data-i18n="energyLabel">大招</span><div class="bar energy"><i id="energy-fill"></i></div><span id="energy-num"></span></div>
+    <div class="hud-group" id="combo-label"></div>
+    <div class="hud-group" id="status-label"></div>
     <div class="hud-group" id="enemies-label"></div>
+    <button id="auto-btn" type="button"></button>
     <div id="skill-box"><div id="skill-cd"></div><span data-i18n="skillLabel">技能</span></div>
     <button class="icon-btn" id="pause-btn" type="button" aria-label="Pause">⏸</button>
     <button class="icon-btn" id="lang-btn-game" type="button" style="width:auto;padding:0 12px;font-size:14px;">EN</button>
@@ -384,6 +425,7 @@
     <div id="touch-ui">
       <div id="joy"><div id="joy-knob"></div><div class="stick-label" data-i18n="moveLabel">移动</div></div>
       <div class="touch-right">
+        <button class="tbtn" id="btn-ult" type="button"></button>
         <button class="tbtn" id="btn-skill" type="button"></button>
         <div id="aim-stick"><div id="aim-knob"></div><div class="stick-label" data-i18n="aimLabel">拖动瞄准 · 攻击</div></div>
       </div>
@@ -453,10 +495,10 @@ var T = {
     school:"数 学 · 期 末 考 试 卷", title:"逃离数学卷", scoreBox:"得分：____ / 100",
     intro:"考试铃响了。监考老师开始收卷——被收走，就意味着被<b>批改</b>、被<b>打分</b>、被<b>订正</b>。<br>你是一个被写在草稿纸上的小图形。从第一题一路打到压轴题，击败每一页的「标准答案」，<b>逃出这张卷子</b>！",
     howMove:"<b>移动</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 方向键",
-    howAtk:"<b>攻击</b> 鼠标瞄准（有瞄准线）+ 按住左键（或按住 <kbd>J</kbd> 自动锁定射程内敌人）",
-    howSkill:"<b>技能</b> 朝瞄准方向释放 <kbd>空格</kbd> / <kbd>K</kbd>",
-    howTouch:"<b>触屏</b> 左摇杆移动，右摇杆拖动瞄准攻击（自动吸附射程内敌人，轻推吸附更强）；技能键按住拖方向、松手释放",
-    startBtn:"开始逃离 →", protoNote:"剧情模式 · 卷面地图解锁关卡 · 九个角色 · 单人打 AI",
+    howAtk:"<b>自动开火（默认开）</b> 射程内有敌人就自动打，不用瞄；按住左键/推到底右摇杆才手动瞄准，<kbd>F</kbd> 开关自动",
+    howSkill:"<b>技能</b> <kbd>空格</kbd>/<kbd>K</kbd> · <b>大招</b> <kbd>E</kbd>（能量满）· 普攻攒连击，15 连击后技能变强化版",
+    howTouch:"<b>触屏</b> 左摇杆移动就会自动开火；右摇杆轻推=自动锁定辅助，推到底=手动瞄准；技能键按住拖方向松手释放，大招键能量满点按",
+    startBtn:"开始逃离 →", protoNote:"剧情模式 · 敌人机制/关卡机关 · 连招大招 · 角色养成 · 存档码跨设备同步",
     back:"← 返回", selectTitle:"你是谁？",
     selectSub:"越简单的图形/公式，操作越简单、强度越低；越复杂的，操作越难，但战斗逻辑完全不同。打怪掉「知识点」，攒够了升级变强。",
     enterExam:"去卷面地图 →", picked:"已选：",
@@ -478,7 +520,7 @@ var T = {
     statKills:"击败", statLevel:"等级", statChapter:"到达", statTime:"用时",
     chapterWord:"第{n}章", sec:"秒",
     touchAtk:"攻击", touchSkill:"技能", touchSkillSub:"按住拖方向",
-    moveLabel:"移动", aimLabel:"拖动瞄准 · 攻击",
+    moveLabel:"移动 · 自动开火", aimLabel:"轻推自动锁定 · 推到底手动瞄准",
     healNote:"翻页时恢复 40% 生命。",
     bannerWave:"第 {n} 波", bannerBoss:"⚠ {name}",
     mapBtn:"剧情地图", changeCharBtn:"← 换角色", backToMap:"回到卷面地图",
@@ -489,15 +531,30 @@ var T = {
     bossWord:"守卫", lockedHint:"这一页还没解锁——先打败上一页的守卫，拿到页角印记。",
     exitLocked:"出口（集齐 5 枚印记）", exitOpen:"出口已打开 · 自由！",
     stampGot:"拿到页角印记！下一页已解锁。", retryChapter:"重打本页（等级保留）",
+    energyLabel:"大招", autoOn:"自动开火 开", autoOff:"自动开火 关",
+    comboWord:"连击 ×{n}", ultReady:"大招就绪！按 E / 点大招键", ultName:"大招", passiveName:"被动",
+    touchUlt:"大招", empowered:"连招强化！", critWord:"暴击", eliteWord:"精英", inkGot:"+{n} 墨水点",
+    zoneTip:"机关：草稿纸区攻击↑、橡皮擦区回血、红线带加速；涂改液区减速（敌我都慢），红笔区会周期落笔打人（也能引怪进去挨打）。",
+    saveTitle:"存档码 · 跨设备同步", saveSub:"进度、养成和解锁都在存档码里。导出后复制到另一台设备粘贴导入，就能接着玩——这是静态页的同步方式，没有账号服务器。",
+    savePh:"点「导出」生成存档码，或把另一台设备的存档码粘贴到这里再点「导入」",
+    saveExport:"导出存档码", saveImport:"导入存档码", saveDownload:"下载存档文件",
+    saveExported:"存档码已生成并复制（复制失败就手动全选复制）。", saveImported:"导入成功！进度和养成已恢复。",
+    saveBad:"存档码不对，检查有没有复制完整。", saveEmpty:"先粘贴存档码再导入。",
+    cultTitle:"角色养成 · {char}", cultSub:"墨水点 {ink}（打 Boss、精英怪、升级获得）。养成对这个角色永久生效（存档码里一起带走），每个角色分开养。当前熟练度 Lv.{mastery}（通关提升，攻防各 +2%/级）。",
+    cultAtk:"锋芒", cultAtkDesc:"攻击 +4% / 级", cultHp:"韧性", cultHpDesc:"生命上限 +6% / 级",
+    cultSkill:"灵感", cultSkillDesc:"技能冷却 -4%、大招充能 +8% / 级",
+    cultBuy:"升级 · {cost} 墨水点", cultMax:"已满级", cultPoor:"墨水点不够",
+    statusDraft:"草稿纸 攻击↑", statusEraser:"橡皮擦 回血", statusRedline:"红线 加速",
+    statusCorrection:"涂改液 减速", statusRedpen:"红笔区 快躲开", statusRhythm:"正弦峰值 攻击↑", statusStationary:"站桩蓄势",
   },
   en: {
     school:"MATHEMATICS · FINAL EXAM", title:"Escape the Math Exam", scoreBox:"Score: ____ / 100",
     intro:"The bell rings. The proctor starts collecting papers — to be collected is to be <b>graded</b>, <b>scored</b>, and <b>corrected</b>.<br>You are a little shape scribbled on scratch paper. Fight from Question 1 to the final problem, defeat each page's \"Standard Answer\", and <b>escape this exam</b>!",
     howMove:"<b>Move</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows",
-    howAtk:"<b>Attack</b> aim with mouse (aim line shown) + hold click (or hold <kbd>J</kbd> to auto-lock enemies in range)",
-    howSkill:"<b>Skill</b> fires toward your aim <kbd>Space</kbd> / <kbd>K</kbd>",
-    howTouch:"<b>Touch</b> left stick moves, right stick drags to aim & fire (soft-locks enemies in range; a light push locks harder); hold skill, drag a direction, release to cast",
-    startBtn:"Start Escaping →", protoNote:"Story mode · map unlocks chapters · 9 characters · solo vs AI",
+    howAtk:"<b>Auto-fire (on by default)</b> shoots enemies in range for you; hold click / push the right stick fully for manual aim, <kbd>F</kbd> toggles auto",
+    howSkill:"<b>Skill</b> <kbd>Space</kbd>/<kbd>K</kbd> · <b>Ult</b> <kbd>E</kbd> when energy is full · hits build combo; at 15 combo your skill is empowered",
+    howTouch:"<b>Touch</b> just move with the left stick and auto-fire does the rest; light right-stick push = auto-lock assist, full push = manual aim; hold skill & drag to aim it, tap ULT when full",
+    startBtn:"Start Escaping →", protoNote:"Story mode · enemy mechanics & arena traps · combos & ults · character growth · save-code sync",
     back:"← Back", selectTitle:"Who are you?",
     selectSub:"Simpler shapes/formulas are easier to control but weaker. Complex ones are harder — but fight with completely different logic. Defeat enemies for Knowledge Points and level up.",
     enterExam:"To the Map →", picked:"Selected: ",
@@ -519,7 +576,7 @@ var T = {
     statKills:"Defeated", statLevel:"Level", statChapter:"Reached", statTime:"Time",
     chapterWord:"Ch.{n}", sec:"s",
     touchAtk:"ATK", touchSkill:"SKILL", touchSkillSub:"hold & drag",
-    moveLabel:"Move", aimLabel:"Drag to aim · fire",
+    moveLabel:"Move · auto-fire", aimLabel:"Light push: auto-lock · Full push: manual",
     healNote:"Turning the page restores 40% HP.",
     bannerWave:"Wave {n}", bannerBoss:"⚠ {name}",
     mapBtn:"Story Map", changeCharBtn:"← Character", backToMap:"Back to the map",
@@ -530,6 +587,21 @@ var T = {
     bossWord:"Guardian", lockedHint:"This page is still locked — defeat the previous guardian to earn its corner stamp.",
     exitLocked:"Exit (collect 5 stamps)", exitOpen:"Exit open · Freedom!",
     stampGot:"Corner stamp earned! The next page is unlocked.", retryChapter:"Retry this page (level kept)",
+    energyLabel:"ULT", autoOn:"Auto-fire ON", autoOff:"Auto-fire OFF",
+    comboWord:"Combo ×{n}", ultReady:"ULT READY! Press E / tap ULT", ultName:"Ult", passiveName:"Passive",
+    touchUlt:"ULT", empowered:"Combo-empowered!", critWord:"CRIT", eliteWord:"Elite", inkGot:"+{n} Ink",
+    zoneTip:"Arena traps: Draft zone boosts attack, Eraser heals, Red Line speeds you up; Correction Fluid slows everyone, and the Red-Pen zone strikes periodically (lure enemies in!).",
+    saveTitle:"Save Code · Cross-device Sync", saveSub:"Progress, growth and unlocks live in this code. Export it, paste it on another device, import — and keep playing. This static page has no account server, so the code is the sync.",
+    savePh:"Tap Export to make a code, or paste a code from another device and tap Import",
+    saveExport:"Export code", saveImport:"Import code", saveDownload:"Download save file",
+    saveExported:"Save code generated and copied (if copy failed, select-all and copy manually).", saveImported:"Imported! Progress and growth restored.",
+    saveBad:"That code doesn't look right — check it copied completely.", saveEmpty:"Paste a save code first.",
+    cultTitle:"Character Growth · {char}", cultSub:"Ink: {ink} (from bosses, elites, level-ups). Growth is permanent for this character and travels in your save code; each character grows separately. Mastery Lv.{mastery} (rises on clears, +2% ATK/HP per level).",
+    cultAtk:"Edge", cultAtkDesc:"+4% attack / level", cultHp:"Toughness", cultHpDesc:"+6% max HP / level",
+    cultSkill:"Inspiration", cultSkillDesc:"-4% skill cooldown, +8% ult charge / level",
+    cultBuy:"Upgrade · {cost} Ink", cultMax:"Maxed", cultPoor:"Not enough Ink",
+    statusDraft:"Draft ATK↑", statusEraser:"Eraser healing", statusRedline:"Red Line speed↑",
+    statusCorrection:"Correction Fluid slow", statusRedpen:"Red-Pen zone — move!", statusRhythm:"Sine peak ATK↑", statusStationary:"Holding ground",
   }
 };
 function t(key, vars){
@@ -679,7 +751,32 @@ var UPGRADES = [
   { id:"rate", glyph:"f'(x)", name:{zh:"求导",en:"Derivative"}, desc:{zh:"攻击速度 +15%",en:"Attack speed +15%"} },
   { id:"cd", glyph:"lim→0", name:{zh:"极限",en:"Limit"}, desc:{zh:"技能冷却 -20%",en:"Skill cooldown -20%"} },
   { id:"size", glyph:"π r²", name:{zh:"圆的面积",en:"Area of a Circle"}, desc:{zh:"攻击范围/弹体 +25%",en:"Attack size/range +25%"} },
+  { id:"crit", glyph:"Δ>0", name:{zh:"判别式",en:"Discriminant"}, desc:{zh:"暴击率 +14%（暴击 1.8 倍）",en:"Crit chance +14% (1.8× crits)"} },
+  { id:"energy", glyph:"E=mc²", name:{zh:"能量守恒",en:"Conservation of Energy"}, desc:{zh:"大招充能 +35%",en:"Ult charge +35%"} },
+  { id:"combo", glyph:"n!", name:{zh:"阶乘连锁",en:"Factorial Chain"}, desc:{zh:"连击保持时间 +1.2 秒，连击加成翻倍",en:"Combo lasts +1.2s, combo bonus doubled"} },
 ];
+
+/* Per-character passive （角色机制） + ultimate （大招） */
+var CHAR_EXTRA={
+  point:{ passive:{zh:"闪烁后下一次普攻必暴击且穿透",en:"After Blink, your next shot always crits and pierces"},
+          ult:{zh:"无穷小连斩",en:"Infinitesimal Flurry"}, ultDesc:{zh:"瞬移连斩场上最多 8 个敌人",en:"Blink-strike up to 8 enemies in a row"} },
+  segment:{ passive:{zh:"技能命中 3 个以上敌人时返还冷却并获得护盾",en:"Skill hitting 3+ enemies refunds cooldown and grants a shield"},
+          ult:{zh:"圆规画圆",en:"Compass Circle"}, ultDesc:{zh:"把敌人吸到身边再大旋转击飞",en:"Pull enemies in, then spin them away"} },
+  circle:{ passive:{zh:"子弹每弹射一次伤害 +25%",en:"Shots gain +25% damage per bounce"},
+          ult:{zh:"圆周弹幕",en:"Circumference Barrage"}, ultDesc:{zh:"向四周射出弹射圆弹并获得护盾",en:"Ring of bouncing orbs plus a shield"} },
+  triangle:{ passive:{zh:"命中叠攻速（最多 +20%），停手衰减",en:"Hits stack attack speed (up to +20%)"},
+          ult:{zh:"三边突袭",en:"Three-Side Assault"}, ultDesc:{zh:"沿三角形三边连续突刺穿场",en:"Dash along all three sides of a triangle"} },
+  square:{ passive:{zh:"站着不动叠伤害（最多 +30%），移动衰减",en:"Standing still stacks damage (up to +30%)"},
+          ult:{zh:"绝对值领域",en:"Absolute Value Domain"}, ultDesc:{zh:"无敌 + 全屏反击爆发并回血",en:"Invincible, screen-wide counter blast, heal"} },
+  linear:{ passive:{zh:"斜着移动后光束变宽变强（k 的方向感）",en:"Moving diagonally empowers your beam"},
+          ult:{zh:"坐标轴十字光束",en:"Coordinate Cross"}, ultDesc:{zh:"横竖两道全屏光束",en:"Full-screen horizontal + vertical beams"} },
+  parabola:{ passive:{zh:"炮弹落点中心命中暴击，距离越远伤害越高",en:"Center hits crit; longer shots hit harder"},
+          ult:{zh:"顶点式天降",en:"Vertex Rain"}, ultDesc:{zh:"全场倾泻抛物线炮弹雨",en:"Rain arcing shells across the arena"} },
+  sin:{ passive:{zh:"每 5 秒进入正弦峰值，1.2 秒内攻击 +40%",en:"Every 5s a sine peak: +40% attack for 1.2s"},
+          ult:{zh:"正弦共振",en:"Sine Resonance"}, ultDesc:{zh:"三圈波形弹幕并减速全场敌人",en:"Three wave rings; all enemies slowed"} },
+  circeq:{ passive:{zh:"环绕圆命中额外充大招能量",en:"Orbiter hits charge your ult extra fast"},
+          ult:{zh:"r → ∞",en:"r → ∞"}, ultDesc:{zh:"环绕圆扩到全场，持续 6 秒",en:"Orbiters expand to cover the arena for 6s"} }
+};
 
 /* ================= helpers ================= */
 function $(id){ return document.getElementById(id); }
@@ -733,6 +830,8 @@ function applyI18n(){
   document.querySelectorAll("[data-i18n-html]").forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i18n-html")); });
   ["lang-btn-menu","lang-btn-select","lang-btn-map","lang-btn-game"].forEach(function(id){ $(id).textContent = LANG==="zh" ? "EN" : "中文"; });
   $("btn-skill").innerHTML = t("touchSkill")+"<small>"+t("touchSkillSub")+"</small>";
+  $("save-code").placeholder = t("savePh");
+  renderCult(); updateAutoBtn(); updateUltBtn(true);
   renderCharList();
   renderMap();
   updatePicked();
@@ -765,6 +864,8 @@ function renderCharList(){
         + '<div class="diff">'+t("diffLabel")+' <span class="dots">'+dots+'</span></div>'
         + '<div class="skill-line"><b>'+t("skillWord")+' · '+L(c.skill)+'</b><br>'+L(c.skillDesc)+'</div>'
         + '<div class="weak-line">'+t("weakWord")+'：'+L(c.weak)+'</div>'
+        + '<div class="passive-line"><b>'+t("passiveName")+'</b> '+L(CHAR_EXTRA[c.id].passive)+'</div>'
+        + '<div class="ult-line"><b>'+t("ultName")+' · '+L(CHAR_EXTRA[c.id].ult)+'</b> '+L(CHAR_EXTRA[c.id].ultDesc)+'</div>'
         + '</button>';
     });
     html += "</div>";
@@ -780,16 +881,146 @@ function renderCharList(){
 }
 function updatePicked(){
   $("picked-label").textContent = t("picked") + L(selectedChar.name) + " " + selectedChar.glyph;
+  renderCult();
 }
+/* ---------- character growth UI ---------- */
+var CULT_TRACKS=[
+  {key:"atk",name:"cultAtk",desc:"cultAtkDesc"},
+  {key:"hp",name:"cultHp",desc:"cultHpDesc"},
+  {key:"skill",name:"cultSkill",desc:"cultSkillDesc"}
+];
+function cultCost(lv){ return lv+1; }
+function renderCult(){
+  document.querySelectorAll("[data-cult]").forEach(function(panel){
+    var m=metaChar(selectedChar.id);
+    var html='<h3>'+t("cultTitle",{char:L(selectedChar.name)+" "+selectedChar.glyph})+'</h3>'
+      +'<div class="sub">'+t("cultSub",{ink:META.ink,mastery:m.mastery})+'</div><div class="cult-grid">';
+    CULT_TRACKS.forEach(function(tr){
+      var lv=m[tr.key], pips="";
+      for(var i=0;i<5;i++) pips+=i<lv?"●":"○";
+      var maxed=lv>=5, cost=cultCost(lv), poor=META.ink<cost;
+      html+='<div class="cult-track"><b>'+t(tr.name)+'</b><div class="pips">'+pips+'</div>'
+        +'<div class="desc">'+t(tr.desc)+'</div>'
+        +'<button type="button" class="cult-buy" data-cult-buy="'+tr.key+'"'+((maxed||poor)?" disabled":"")+'>'
+        +(maxed?t("cultMax"):poor?t("cultPoor")+" · "+cost:t("cultBuy",{cost:cost}))+'</button></div>';
+    });
+    panel.innerHTML=html+"</div>";
+    panel.querySelectorAll("[data-cult-buy]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var key=btn.getAttribute("data-cult-buy"), mm=metaChar(selectedChar.id);
+        var cost=cultCost(mm[key]);
+        if(mm[key]>=5||META.ink<cost) return;
+        META.ink-=cost; mm[key]++;
+        beep(880,0.1,"sine",0.05,220); renderCult(); renderMap();
+      });
+    });
+  });
+}
+function gainInk(n,x,y){
+  META.ink+=n;
+  if(G&&x!==undefined) G.texts.push({x:x,y:y,vy:-40,t:1.1,str:t("inkGot",{n:n}),color:palette().gold});
+  renderCult();
+}
+/* ---------- save code （存档码跨设备同步） ---------- */
+function exportSave(){
+  snapshotBuild();
+  var data={v:2,lang:LANG,char:selectedChar.id,autoFire:SETTINGS.autoFire,
+    campaign:{unlocked:CAMPAIGN.unlocked,cleared:CAMPAIGN.cleared,build:CAMPAIGN.build},
+    meta:META};
+  var json=JSON.stringify(data), sum=0;
+  for(var i=0;i<json.length;i++) sum=(sum*31+json.charCodeAt(i))>>>0;
+  return "ETME2."+btoa(unescape(encodeURIComponent(json)))+"."+sum.toString(36);
+}
+function importSave(code){
+  code=(code||"").trim();
+  var parts=code.split(".");
+  if(parts.length!==3||parts[0]!=="ETME2") return false;
+  var json;
+  try{ json=decodeURIComponent(escape(atob(parts[1]))); }catch(e){ return false; }
+  var sum=0;
+  for(var i=0;i<json.length;i++) sum=(sum*31+json.charCodeAt(i))>>>0;
+  if(sum.toString(36)!==parts[2]) return false;
+  var data;
+  try{ data=JSON.parse(json); }catch(e){ return false; }
+  if(!data||data.v!==2||!data.campaign||!data.meta) return false;
+  CAMPAIGN.unlocked=clamp(data.campaign.unlocked|0,0,4);
+  CAMPAIGN.cleared=data.campaign.cleared||{};
+  CAMPAIGN.build=data.campaign.build||null;
+  META.ink=Math.max(0,data.meta.ink|0);
+  META.chars=data.meta.chars||{};
+  SETTINGS.autoFire=data.autoFire!==false;
+  var found=CHARS.filter(function(c){return c.id===data.char;})[0];
+  if(found) selectedChar=found;
+  if(data.lang==="en"||data.lang==="zh") LANG=data.lang;
+  applyI18n();
+  return true;
+}
+$("save-export").addEventListener("click",function(){
+  var code=exportSave(), ta=$("save-code");
+  ta.value=code; ta.select();
+  var done=function(){ $("save-msg").textContent=t("saveExported"); };
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(code).then(done,done);
+  else { try{document.execCommand("copy");}catch(e){} done(); }
+});
+$("save-import").addEventListener("click",function(){
+  var v=$("save-code").value.trim();
+  if(!v){ $("save-msg").textContent=t("saveEmpty"); return; }
+  $("save-msg").textContent=importSave(v)?t("saveImported"):t("saveBad");
+});
+$("save-download").addEventListener("click",function(){
+  var blob=new Blob([exportSave()],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="escape-math-exam-save.txt";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
+  $("save-msg").textContent=t("saveExported");
+});
+/* ---------- auto-fire toggle + ult button ---------- */
+function updateAutoBtn(){
+  var b=$("auto-btn"); if(!b) return;
+  b.textContent=t(SETTINGS.autoFire?"autoOn":"autoOff");
+  b.classList.toggle("on",SETTINGS.autoFire);
+}
+function toggleAutoFire(){ SETTINGS.autoFire=!SETTINGS.autoFire; updateAutoBtn(); beep(SETTINGS.autoFire?880:440,0.07,"sine",0.04); }
+$("auto-btn").addEventListener("click",toggleAutoFire);
+var _ultShown=-1;
+function updateUltBtn(force){
+  var b=$("btn-ult"); if(!b) return;
+  var pct=G?Math.floor(clamp(G.player.energy,0,100)):0;
+  if(!force&&pct===_ultShown) return;
+  _ultShown=pct;
+  b.innerHTML=t("touchUlt")+"<small>"+(pct>=100?"MAX":pct+"%")+"</small>";
+  b.classList.toggle("ready",pct>=100);
+}
+$("btn-ult").addEventListener("pointerdown",function(e){
+  e.preventDefault(); audio();
+  if(G&&(G.phase==="fight"||G.phase==="boss")) useUlt();
+});
 
 /* ================= campaign: story map & unlocks (session progress) ================= */
 var CAMPAIGN = { unlocked:0, cleared:{}, build:null };
+/* Character growth （角色养成）: ink currency + per-character tracks + mastery.
+   Kept in memory and carried between devices by the save code (static page,
+   no account server — the code IS the sync). */
+var META = { ink:3, chars:{} };
+function metaChar(id){
+  if(!META.chars[id]) META.chars[id]={atk:0,hp:0,skill:0,mastery:0};
+  return META.chars[id];
+}
+function cultAtkMul(){ var m=metaChar(G.char.id); return (1+m.atk*0.04)*(1+m.mastery*0.02); }
+function cultHpMul(id){ var m=metaChar(id||G.char.id); return (1+m.hp*0.06)*(1+m.mastery*0.02); }
+function cultCdMul(){ return 1-metaChar(G.char.id).skill*0.04; }
+function cultEnergyMul(){ return 1+metaChar(G.char.id).skill*0.08; }
+var SETTINGS = { autoFire:true }; /* 默认自动开火；手动瞄准只在推到底/按住左键时接管 */
 function stampCount(){ return Object.keys(CAMPAIGN.cleared).length; }
 function snapshotBuild(){
   if(!G) return;
   var p=G.player;
   CAMPAIGN.build={ charId:G.char.id, level:p.level, xp:p.xp, xpNext:p.xpNext, maxHp:p.maxHp,
-    dmgMul:p.dmgMul, spdMul:p.spdMul, rateMul:p.rateMul, cdMul:p.cdMul, sizeMul:p.sizeMul };
+    cultHpLv:metaChar(G.char.id).hp, cultMastery:metaChar(G.char.id).mastery,
+    dmgMul:p.dmgMul, spdMul:p.spdMul, rateMul:p.rateMul, cdMul:p.cdMul, sizeMul:p.sizeMul,
+    crit:p.crit, energyMul:p.energyMul, comboBonusMul:p.comboBonusMul, comboWindow:p.comboWindow, energy:p.energy };
 }
 function goMap(){
   snapshotBuild();
@@ -862,11 +1093,15 @@ function newGame(){
   G={
     char:c, chapter:0, wave:0, phase:"intro", /* intro|fight|boss|clear|over|win|levelup|paused */
     prevPhase:null, time:0, kills:0, shake:0,
-    player:{ x:W/2,y:H/2,vx:0,vy:0,r:c.r,hp:c.hp,maxHp:c.hp,level:1,xp:0,xpNext:6,
+    player:{ x:W/2,y:H/2,vx:0,vy:0,r:c.r,hp:Math.round(c.hp*cultHpMul(c.id)),maxHp:Math.round(c.hp*cultHpMul(c.id)),level:1,xp:0,xpNext:6,
       dmgMul:1,spdMul:1,rateMul:1,cdMul:1,sizeMul:1,
+      crit:0.05,energyMul:1,comboBonusMul:1,comboWindow:2.5,energy:35,
       atkCd:0,skillCd:0,iframe:0,shield:0,dashT:0,dashVx:0,dashVy:0,dashDmg:0,dashHit:{},
-      face:0,orbAngle:0,orbBoost:0,hitFlash:0 },
+      face:0,orbAngle:0,orbBoost:0,hitFlash:0,
+      nextCrit:false,triStacks:0,triT:0,stillT:0,linBoost:0,rhythmT:0,ultT:0 },
     enemies:[], projs:[], eprojs:[], parts:[], texts:[], orbs:[], effects:[], spawnQueue:[], spawnT:0,
+    zones:[], zoneBuff:{dmg:1,rate:1,spd:1,labels:[]},
+    combo:0,comboT:0,
     boss:null, pendingLevels:0, lockId:null, lockSince:0
   };
 }
@@ -876,7 +1111,12 @@ function startChapter(idx){
   var b=CAMPAIGN.build, p=G.player;
   if(b && b.charId===G.char.id){
     p.level=b.level; p.xp=b.xp; p.xpNext=b.xpNext; p.maxHp=b.maxHp;
+    /* growth bought since the snapshot still counts */
+    var mNow=metaChar(G.char.id);
+    p.maxHp+=Math.round(G.char.hp*(0.06*(mNow.hp-(b.cultHpLv||0))+0.02*(mNow.mastery-(b.cultMastery||0))));
     p.dmgMul=b.dmgMul; p.spdMul=b.spdMul; p.rateMul=b.rateMul; p.cdMul=b.cdMul; p.sizeMul=b.sizeMul;
+    p.crit=b.crit||0.05; p.energyMul=b.energyMul||1; p.comboBonusMul=b.comboBonusMul||1;
+    p.comboWindow=b.comboWindow||2.5; p.energy=clamp(b.energy||35,0,100);
   }
   p.hp=p.maxHp;
   showScreen("game-screen"); resizeCanvas();
@@ -898,12 +1138,12 @@ function hideOverlays(){
 }
 function showChapterIntro(){
   var ch=CHAPTERS[G.chapter];
-  G.phase="intro"; G.enemies=[]; G.projs=[]; G.eprojs=[]; G.boss=null; G.wave=0;
+  G.phase="intro"; G.enemies=[]; G.projs=[]; G.eprojs=[]; G.boss=null; G.wave=0; G.zones=[]; G.combo=0;
   $("boss-bar-wrap").classList.remove("on");
   $("ch-kicker").textContent=t("chapterKicker",{n:G.chapter+1});
   $("ch-title").textContent=L(ch.name);
   $("ch-story").innerHTML=renderDlg(STORY[G.chapter].pre);
-  $("ch-tip").textContent=L(ch.tip)+(G.chapter>0?" "+t("healNote"):"");
+  $("ch-tip").textContent=L(ch.tip)+" "+t("zoneTip")+(G.chapter>0?" "+t("healNote"):"");
   hideOverlays(); $("chapter-overlay").classList.add("on");
   updateHUD();
 }
@@ -927,11 +1167,72 @@ function banner(main,sub){
 }
 function startWave(){
   var ch=CHAPTERS[G.chapter];
+  setupZones();
   if(G.wave>=ch.waves.length){ spawnBoss(); return; }
   G.spawnQueue=ch.waves[G.wave].slice();
   G.spawnT=0.4;
   banner(t("bannerWave",{n:G.wave+1}), L(ch.name));
   updateHUD();
+}
+
+/* ================= arena zones: buff & debuff traps ================= */
+var ZONE_LABEL={
+  draft:{zh:"草稿纸 攻击↑",en:"DRAFT ATK↑"}, eraser:{zh:"橡皮擦 回血",en:"ERASER +HP"},
+  redline:{zh:"红线 加速",en:"RED LINE SPD↑"}, correction:{zh:"涂改液 减速",en:"CORRECTION SLOW"},
+  redpen:{zh:"红笔批改区",en:"RED-PEN ZONE"}
+};
+function setupZones(){
+  if(!G) return;
+  var spots=[{x:0.2,y:0.3},{x:0.8,y:0.27},{x:0.24,y:0.76},{x:0.78,y:0.74},{x:0.5,y:0.2},{x:0.5,y:0.82}];
+  var rot=(G.chapter*2+G.wave)%spots.length;
+  var kinds=[["draft","correction","eraser"],["redline","redpen","draft"],
+             ["eraser","correction","redline"],["draft","redpen","correction"],
+             ["redline","correction","eraser"]][G.chapter];
+  if(G.wave%2===1) kinds=[kinds[1],kinds[2],kinds[0]];
+  G.zones=kinds.map(function(kind,i){
+    var sp=spots[(rot+i*2)%spots.length];
+    return {kind:kind,x:sp.x*W,y:sp.y*H,r:clamp(Math.min(W,H)*0.17,72,118),t:rand(0,6),strikeT:3.4};
+  });
+}
+function inZone(kind,x,y){
+  return G.zones.some(function(z){ return z.kind===kind&&Math.hypot(x-z.x,y-z.y)<z.r; });
+}
+function enemyZoneFactor(e){
+  if(inZone("correction",e.x,e.y)) return 0.55;
+  if(inZone("redline",e.x,e.y)) return 1.25;
+  if(inZone("draft",e.x,e.y)) return 1.12;
+  return 1;
+}
+function updateZones(dt){
+  var p=G.player, zb={dmg:1,rate:1,spd:1,labels:[]};
+  G.zones.forEach(function(z){
+    z.t+=dt;
+    var inside=Math.hypot(p.x-z.x,p.y-z.y)<z.r;
+    if(z.kind==="draft"&&inside){ zb.dmg*=1.3; zb.rate*=1.25; zb.labels.push(t("statusDraft")); }
+    if(z.kind==="eraser"&&inside){
+      p.hp=Math.min(p.maxHp,p.hp+p.maxHp*0.035*dt); zb.labels.push(t("statusEraser"));
+    }
+    if(z.kind==="redline"&&inside){ zb.spd*=1.35; zb.labels.push(t("statusRedline")); }
+    if(z.kind==="correction"&&inside){ zb.spd*=0.55; zb.rate*=0.8; zb.labels.push(t("statusCorrection")); }
+    if(z.kind==="redpen"){
+      z.strikeT-=dt;
+      if(inside) zb.labels.push(t("statusRedpen"));
+      if(z.strikeT<=0){
+        z.strikeT=3.4;
+        G.effects.push({kind:"ring",x:z.x,y:z.y,r:z.r,t:0.35,max:0.35,color:palette().red});
+        G.texts.push({x:z.x,y:z.y,vy:-20,t:0.8,str:"✗",color:palette().red,big:true});
+        if(inside) hurtPlayer(12);
+        G.enemies.slice().forEach(function(e){
+          if(Math.hypot(e.x-z.x,e.y-z.y)<z.r+e.r)
+            dmgEnemy(e,55,0,0,{noCombo:true,noCrit:true,pierceArmor:true});
+        });
+        SFX.boom();
+      }
+    }
+  });
+  if(G.char.id==="sin"&&(p.rhythmT%5)<1.2) zb.labels.push(t("statusRhythm"));
+  if(G.char.id==="square"&&p.stillT>0.8) zb.labels.push(t("statusStationary"));
+  G.zoneBuff=zb;
 }
 
 /* ================= enemies ================= */
@@ -952,8 +1253,12 @@ function spawnPos(){
 function spawnEnemy(type,x,y){
   var base=ETYPES[type], pos=(x!==undefined)?{x:x,y:y}:spawnPos();
   var scale=1+G.chapter*0.22;
-  var e={ _id:_eid++, type:type,x:pos.x,y:pos.y,vx:0,vy:0,r:base.r,
-    hp:base.hp*scale,maxHp:base.hp*scale,spd:base.spd*rand(0.88,1.12),dmg:base.dmg,xp:base.xp,
+  var elite=Math.random()<(G.chapter===0?0.05:0.10+G.chapter*0.02);
+  var affix=elite?["swift","tough","burst"][Math.floor(rand(0,3))]:null;
+  var e={ _id:_eid++, type:type,x:pos.x,y:pos.y,vx:0,vy:0,r:base.r*(elite?1.25:1),
+    hp:base.hp*scale*(elite?2.3:1),maxHp:base.hp*scale*(elite?2.3:1),
+    spd:base.spd*rand(0.88,1.12)*(affix==="swift"?1.45:1),dmg:base.dmg*(elite?1.3:1),xp:base.xp*(elite?3:1),
+    elite:elite,affix:affix,armorBroken:0,vulnT:0,slowT:0,stunT:0,revealed:type!=="aux",healT:rand(2,3.5),
     t:rand(0,10),state:"chase",stateT:rand(1,2.2),hitFlash:0,orbCd:0,shielded:false,mvx:0,mvy:0,
     label: type==="letter" ? "ABCD"[Math.floor(rand(0,4))]
          : type==="number" ? String(Math.floor(rand(2,10)))
@@ -966,6 +1271,7 @@ function spawnBoss(){
   var hp=520+G.chapter*330;
   var b={ _id:_eid++, type:"boss",x:W/2,y:90,vx:0,vy:0,r:42+G.chapter*3,hp:hp,maxHp:hp,
     spd:66+G.chapter*6,dmg:20,xp:12,t:0,state:"chase",stateT:2.6,pattern:0,hitFlash:0,orbCd:0,shielded:false,mvx:0,mvy:0,
+    elite:false,affix:null,armorBroken:0,vulnT:0,slowT:0,stunT:0,revealed:true,healT:0,enraged:false,
     label:ch.bossGlyph };
   G.enemies.push(b); G.boss=b; G.phase="boss";
   $("boss-name").textContent=L(ch.boss);
@@ -976,9 +1282,12 @@ function spawnBoss(){
 
 /* ================= input ================= */
 window.addEventListener("keydown",function(e){
+  if(e.target&&(e.target.tagName==="TEXTAREA"||e.target.tagName==="INPUT")) return;
   keys[e.key.toLowerCase()]=true;
   if([" ","arrowup","arrowdown","arrowleft","arrowright"].indexOf(e.key.toLowerCase())>=0) e.preventDefault();
   if((e.key===" "||e.key.toLowerCase()==="k") && G && (G.phase==="fight"||G.phase==="boss")) useSkill();
+  if((e.key.toLowerCase()==="e"||e.key.toLowerCase()==="l") && G && (G.phase==="fight"||G.phase==="boss")) useUlt();
+  if(e.key.toLowerCase()==="f") toggleAutoFire();
   if((e.key.toLowerCase()==="p"||e.key==="Escape") && G) togglePause();
 });
 window.addEventListener("keyup",function(e){ keys[e.key.toLowerCase()]=false; });
@@ -1023,7 +1332,9 @@ cv.addEventListener("contextmenu",function(e){ e.preventDefault(); });
   });
   bindStick($("aim-stick"),$("aim-knob"),function(x,y,mag){
     aimStick.x=x; aimStick.y=y; aimStick.mag=mag; aimStick.active=mag>0.22;
-    $("aim-stick").classList.toggle("firing",aimStick.active);
+    /* Only a deep push counts as manual aiming — a resting/light thumb must
+       not hijack auto-fire （一直判断成瞄准的问题就在这里）. */
+    $("aim-stick").classList.toggle("firing",mag>0.62);
   });
   /* skill button: press to start aiming, drag for direction, release to cast.
      A plain tap casts toward the current aim / nearest enemy. */
@@ -1146,15 +1457,31 @@ function autoTarget(forSkill){
   });
   return finalizeLock(cands);
 }
+function manualAimActive(){
+  /* 手动瞄准的判定：鼠标按住，或右摇杆推到底。轻推/搭着手指不算瞄准，
+     否则自动开火永远被误判成手动（玩家反馈的问题）。 */
+  return mouse.down || aimStick.mag>0.62;
+}
 function rawAim(forSkill){
   var p=G.player;
   if(skillAim.active && skillAim.set) return {angle:skillAim.angle,mag:skillAim.mag,assist:true,skill:true};
-  if(aimStick.active) return {angle:Math.atan2(aimStick.y,aimStick.x),mag:aimStick.mag,assist:true};
-  if(keys["j"] && !mouse.down){
+  if(aimStick.mag>0.62)
+    return {angle:Math.atan2(aimStick.y,aimStick.x),mag:aimStick.mag,assist:true,manual:true};
+  if(mouse.down && mouse.seen)
+    return {angle:Math.atan2(mouse.y-p.y,mouse.x-p.x),mag:1,assist:false,mouse:true,manual:true};
+  if(SETTINGS.autoFire || keys["j"]){
+    /* light right-stick push only biases which enemy auto-lock prefers */
+    if(aimStick.active){
+      var biased=lockedTarget({angle:Math.atan2(aimStick.y,aimStick.x),mag:aimStick.mag,assist:true,skill:!!forSkill});
+      if(biased) return {angle:Math.atan2(biased.y-p.y,biased.x-p.x),mag:1,assist:false,target:biased,auto:true};
+    }
     var at=autoTarget(forSkill);
     if(at) return {angle:Math.atan2(at.y-p.y,at.x-p.x),mag:1,assist:false,target:at,auto:true};
+    if(mouse.seen && !document.body.classList.contains("touch") && !mouse.down)
+      return {angle:Math.atan2(mouse.y-p.y,mouse.x-p.x),mag:1,assist:false,mouse:true,auto:true};
     return {angle:p.face,mag:1,assist:false,auto:true};
   }
+  if(aimStick.active) return {angle:Math.atan2(aimStick.y,aimStick.x),mag:aimStick.mag,assist:true,manual:true};
   if(mouse.seen && !document.body.classList.contains("touch"))
     return {angle:Math.atan2(mouse.y-p.y,mouse.x-p.x),mag:1,assist:false,mouse:true};
   var best=autoTarget(forSkill);
@@ -1215,17 +1542,58 @@ function aimPoint(forSkill){
   return {x:p.x+Math.cos(raw.angle)*d,y:p.y+Math.sin(raw.angle)*d};
 }
 function addProj(o){ G.projs.push(o); }
-function dmgEnemy(e,amount,kx,ky){
+/* Effective damage: upgrades × growth （养成） × combo × arena zone × passive */
+function comboMul(){ return 1+Math.min(G.combo,60)*0.008*G.player.comboBonusMul; }
+function baseDmg(){
+  var p=G.player,mul=G.char.dmg*p.dmgMul*cultAtkMul()*comboMul()*(G.zoneBuff?G.zoneBuff.dmg:1);
+  if(G.char.id==="square") mul*=1+Math.min(p.stillT,3)*0.10;
+  if(G.char.id==="sin" && (p.rhythmT%5)<1.2) mul*=1.4;
+  return mul;
+}
+function gainEnergy(n){
+  var p=G.player, was=p.energy;
+  p.energy=clamp(p.energy+n*p.energyMul*cultEnergyMul(),0,100);
+  if(was<100&&p.energy>=100)
+    G.texts.push({x:p.x,y:p.y-p.r-26,vy:-30,t:1.2,str:t("ultReady"),color:palette().gold,big:true});
+  updateUltBtn();
+}
+function registerHit(){
+  var p=G.player;
+  G.combo++; G.comboT=p.comboWindow;
+  gainEnergy(G._src==="ult"?0.35:0.9);
+  if(G.char.id==="triangle"){ p.triStacks=Math.min(10,p.triStacks+1); p.triT=2; }
+  if(G._src==="skill") G._skillHits=(G._skillHits||0)+1;
+}
+function dmgEnemy(e,amount,kx,ky,opts){
   if(e.hp<=0) return;
-  var amt=amount*(e.shielded?0.45:1);
+  opts=opts||{};
+  var p=G.player, amt=amount;
+  if(e.shielded) amt*=0.45;                                   /* ∵∴ shield aura */
+  if(e.type==="number"&&e.armorBroken<=0&&!opts.pierceArmor&&G._src!=="skill"&&G._src!=="ult")
+    amt*=0.62;                                                /* number armor: skills/ults break it */
+  if(e.vulnT>0) amt*=1.5;                                     /* blank/aux exposed window */
+  var crit=!!opts.crit;
+  if(p.nextCrit&&!opts.noCrit){ crit=true; p.nextCrit=false; }
+  else if(!crit&&!opts.noCrit&&Math.random()<p.crit) crit=true;
+  if(crit) amt*=1.8;
+  if(e.type==="number"&&(G._src==="skill"||G._src==="ult"||opts.pierceArmor)) e.armorBroken=4;
   e.hp-=amt; e.hitFlash=0.12;
   if(kx){ e.vx+=kx; e.vy+=ky; }
-  G.texts.push({x:e.x+rand(-8,8),y:e.y-e.r-4,vy:-46,t:0.7,str:String(Math.round(amt)),color:palette().red});
+  if(!opts.noCombo) registerHit();
+  G.texts.push({x:e.x+rand(-8,8),y:e.y-e.r-4,vy:-46,t:0.7,
+    str:(crit?t("critWord")+" ":"")+Math.round(amt),
+    color:crit?palette().gold:palette().red,big:crit});
   SFX.hit();
   if(e.hp<=0) killEnemy(e);
 }
 function killEnemy(e){
   G.kills++;
+  gainEnergy(4);
+  if(e.elite) gainInk(1,e.x,e.y-e.r-18);
+  if(e.affix==="burst"){
+    if(!G.pendingBooms) G.pendingBooms=[];
+    G.pendingBooms.push({x:e.x,y:e.y,t:0.75,r:96});
+  }
   var pal=palette();
   for(var i=0;i<14;i++){
     var a=rand(0,Math.PI*2), s=rand(40,220);
@@ -1239,6 +1607,10 @@ function killEnemy(e){
 function onBossDown(){
   $("boss-bar-wrap").classList.remove("on");
   G.boss=null; G.eprojs=[];
+  var firstClear=!CAMPAIGN.cleared[G.chapter];
+  gainInk(firstClear?3:1,G.player.x,G.player.y-G.player.r-30);
+  if(firstClear) metaChar(G.char.id).mastery++;
+  renderCult();
   CAMPAIGN.cleared[G.chapter]=true;
   CAMPAIGN.unlocked=Math.max(CAMPAIGN.unlocked, Math.min(4,G.chapter+1));
   snapshotBuild();
@@ -1278,11 +1650,11 @@ function endRun(won){
 }
 
 function doAttack(){
-  var p=G.player,c=G.char,a=aimAngle(),dmg=c.dmg*p.dmgMul,sz=p.sizeMul;
+  var p=G.player,c=G.char,a=aimAngle(),dmg=baseDmg(),sz=p.sizeMul;
   p.face=a;
   switch(c.id){
     case "point":
-      addProj({x:p.x,y:p.y,vx:Math.cos(a)*640,vy:Math.sin(a)*640,r:5*sz,dmg:dmg,life:0.8,color:c.color}); break;
+      addProj({x:p.x,y:p.y,vx:Math.cos(a)*640,vy:Math.sin(a)*640,r:5*sz,dmg:dmg,life:0.8,pierce:p.nextCrit,color:c.color}); break;
     case "segment": {
       var reach=102*sz;
       G.effects.push({kind:"arc",x:p.x,y:p.y,a:a,r:reach,t:0.18,max:0.18,color:c.color});
@@ -1298,16 +1670,17 @@ function doAttack(){
       addProj({x:p.x,y:p.y,vx:Math.cos(a)*350,vy:Math.sin(a)*350,r:15*sz,dmg:dmg,life:1.4,knock:340,color:c.color}); break;
     case "linear": {
       var len=350*sz, ex=p.x+Math.cos(a)*len, ey=p.y+Math.sin(a)*len;
+      var boosted=p.linBoost>0, beamW=(boosted?30:15)*sz, beamDmg=dmg*(boosted?1.45:1);
       G.effects.push({kind:"beam",x:p.x,y:p.y,x2:ex,y2:ey,t:0.16,max:0.16,color:c.color});
       G.enemies.slice().forEach(function(e){
         var tproj=clamp(((e.x-p.x)*Math.cos(a)+(e.y-p.y)*Math.sin(a)),0,len);
         var px=p.x+Math.cos(a)*tproj, py=p.y+Math.sin(a)*tproj;
-        if(Math.hypot(e.x-px,e.y-py)<e.r+15*sz) dmgEnemy(e,dmg,Math.cos(a)*140,Math.sin(a)*140);
+        if(Math.hypot(e.x-px,e.y-py)<e.r+beamW) dmgEnemy(e,beamDmg,Math.cos(a)*140,Math.sin(a)*140);
       }); break; }
     case "parabola": {
       var tp=aimPoint(), dd=Math.min(440,Math.hypot(tp.x-p.x,tp.y-p.y));
       var tx=p.x+Math.cos(a)*dd, ty=p.y+Math.sin(a)*dd;
-      addProj({kind:"lob",x:p.x,y:p.y,sx:p.x,sy:p.y,tx:tx,ty:ty,t:0,dur:0.45+dd/900,r:9,dmg:dmg,aoe:88*sz,life:2,color:c.color}); break; }
+      addProj({kind:"lob",x:p.x,y:p.y,sx:p.x,sy:p.y,tx:tx,ty:ty,t:0,dur:0.45+dd/900,r:9,dmg:dmg*(0.85+dd/440*0.6),aoe:88*sz,life:2,color:c.color}); break; }
     case "sin":
       [-0.16,0,0.16].forEach(function(off){
         addProj({kind:"wave",x:p.x,y:p.y,vx:Math.cos(a+off)*470,vy:Math.sin(a+off)*470,r:7*sz,dmg:dmg*0.75,life:1.5,phase:rand(0,6),baseA:a+off,color:c.color});
@@ -1325,14 +1698,20 @@ function startDash(vx,vy,dur,dmg){
 function useSkill(){
   var p=G.player,c=G.char;
   if(p.skillCd>0) return;
-  var a=aimAngle(true), dmg=c.dmg*p.dmgMul, sz=p.sizeMul;
-  p.skillCd=c.skillCd*p.cdMul; p.face=a;
+  var a=aimAngle(true), dmg=baseDmg(), sz=p.sizeMul;
+  /* 连招：15 连击消耗强化技能 */
+  if(G.combo>=15){
+    G.combo-=15; dmg*=1.6; sz*=1.15;
+    G.texts.push({x:p.x,y:p.y-p.r-24,vy:-36,t:1,str:t("empowered"),color:palette().gold,big:true});
+  }
+  p.skillCd=c.skillCd*p.cdMul*cultCdMul(); p.face=a;
+  G._src="skill"; G._skillHits=0;
   SFX.skill();
   switch(c.id){
     case "point": {
       G.effects.push({kind:"ring",x:p.x,y:p.y,r:26,t:0.3,max:0.3,color:c.color});
       p.x=clamp(p.x+Math.cos(a)*185,26,W-26); p.y=clamp(p.y+Math.sin(a)*185,26,H-26);
-      p.iframe=Math.max(p.iframe,0.55);
+      p.iframe=Math.max(p.iframe,0.55); p.nextCrit=true;
       G.effects.push({kind:"ring",x:p.x,y:p.y,r:26,t:0.3,max:0.3,color:c.color}); break; }
     case "segment": {
       var reach=140*sz;
@@ -1366,18 +1745,107 @@ function useSkill(){
       var tp=aimPoint(true);
       for(var i=0;i<7;i++){
         var tx=clamp(tp.x+rand(-120,120),30,W-30), ty=clamp(tp.y+rand(-120,120),30,H-30);
-        addProj({kind:"lob",x:p.x,y:p.y,sx:p.x,sy:p.y,tx:tx,ty:ty,t:-i*0.09,dur:0.7,r:9,dmg:dmg*1.15,aoe:84*sz,life:3,color:c.color});
+        addProj({kind:"lob",x:p.x,y:p.y,sx:p.x,sy:p.y,tx:tx,ty:ty,t:-i*0.09,dur:0.7,r:9,dmg:dmg*1.15,aoe:84*sz,life:3,pierceArmor:true,color:c.color});
       } break; }
     case "sin": {
       p.iframe=Math.max(p.iframe,0.5);
       startDash(Math.cos(a)*700,Math.sin(a)*700,0.32,0);
       for(var j=0;j<12;j++){
         var ba=j/12*Math.PI*2;
-        addProj({kind:"wave",x:p.x,y:p.y,vx:Math.cos(ba)*430,vy:Math.sin(ba)*430,r:7*sz,dmg:dmg*0.9,life:1.4,phase:rand(0,6),baseA:ba,color:c.color});
+        addProj({kind:"wave",x:p.x,y:p.y,vx:Math.cos(ba)*430,vy:Math.sin(ba)*430,r:7*sz,dmg:dmg*0.9,life:1.4,phase:rand(0,6),baseA:ba,pierceArmor:true,color:c.color});
       } break; }
     case "circeq":
       p.orbBoost=6; break;
   }
+  if(c.id==="segment"&&(G._skillHits||0)>=3){
+    p.skillCd*=0.45; p.shield=Math.max(p.shield,1.2);
+  }
+  G._src=null;
+  updateHUD();
+}
+
+/* ================= ultimate （大招） ================= */
+function useUlt(){
+  var p=G.player,c=G.char;
+  if(p.energy<100){
+    G.texts.push({x:p.x,y:p.y-p.r-22,vy:-30,t:0.9,str:t("energyLabel")+" "+Math.floor(p.energy)+"%",color:palette().gold});
+    beep(220,0.1,"square",0.04); return;
+  }
+  if(!G.enemies.length) return;
+  p.energy=0; updateUltBtn(true);
+  var dmg=baseDmg(), sz=p.sizeMul, a=aimAngle(true);
+  p.iframe=Math.max(p.iframe,0.7); p.face=a;
+  G._src="ult"; G.shake=Math.max(G.shake,5);
+  banner(L(CHAR_EXTRA[c.id].ult),L(c.name));
+  SFX.boom(); setTimeout(function(){SFX.level();},140);
+  function hitAll(mul,radius){
+    G.enemies.slice().forEach(function(e){
+      if(radius&&dist(p,e)>radius+e.r) return;
+      var ea=Math.atan2(e.y-p.y,e.x-p.x);
+      dmgEnemy(e,dmg*mul,Math.cos(ea)*380,Math.sin(ea)*380,{pierceArmor:true});
+    });
+  }
+  switch(c.id){
+    case "point": {
+      var targets=G.enemies.slice().sort(function(x,y){return dist(p,x)-dist(p,y);}).slice(0,8);
+      targets.forEach(function(e){
+        G.effects.push({kind:"ring",x:p.x,y:p.y,r:30,t:0.35,max:0.35,color:c.color});
+        p.x=clamp(e.x+rand(-30,30),26,W-26); p.y=clamp(e.y+rand(-30,30),26,H-26);
+        dmgEnemy(e,dmg*3.4,0,0,{pierceArmor:true,crit:true});
+      });
+      p.nextCrit=true; break; }
+    case "segment":
+      G.enemies.slice().forEach(function(e){
+        if(dist(p,e)<380){ var ea=Math.atan2(p.y-e.y,p.x-e.x); e.vx+=Math.cos(ea)*560; e.vy+=Math.sin(ea)*560; }
+      });
+      G.effects.push({kind:"ring",x:p.x,y:p.y,r:320*sz,t:0.45,max:0.45,color:c.color});
+      hitAll(3.6,390*sz); break;
+    case "circle":
+      p.shield=Math.max(p.shield,2.5);
+      for(var i=0;i<16;i++){ var ba=i/16*Math.PI*2;
+        addProj({x:p.x,y:p.y,vx:Math.cos(ba)*470,vy:Math.sin(ba)*470,r:13*sz,dmg:dmg*1.7,life:2.6,bounce:4,pierceArmor:true,color:c.color}); }
+      break;
+    case "triangle": {
+      var pts=[0,1,2].map(function(k){
+        var pa=a+k*Math.PI*2/3;
+        return {x:clamp(p.x+Math.cos(pa)*300,30,W-30),y:clamp(p.y+Math.sin(pa)*300,30,H-30)};
+      });
+      pts.forEach(function(pt,i){
+        var nx=pts[(i+1)%3];
+        G.effects.push({kind:"beam",x:pt.x,y:pt.y,x2:nx.x,y2:nx.y,t:0.4,max:0.4,color:c.color});
+      });
+      hitAll(3.2,460); break; }
+    case "square":
+      p.shield=Math.max(p.shield,3);
+      p.hp=Math.min(p.maxHp,p.hp+p.maxHp*0.25);
+      G.eprojs=[];
+      G.effects.push({kind:"ring",x:p.x,y:p.y,r:Math.max(W,H)*0.6,t:0.5,max:0.5,color:c.color});
+      hitAll(3.4,0); updateHUD(); break;
+    case "linear":
+      G.effects.push({kind:"beam",x:0,y:p.y,x2:W,y2:p.y,t:0.45,max:0.45,color:c.color});
+      G.effects.push({kind:"beam",x:p.x,y:0,x2:p.x,y2:H,t:0.45,max:0.45,color:c.color});
+      G.enemies.slice().forEach(function(e){
+        if(Math.abs(e.x-p.x)<62+e.r||Math.abs(e.y-p.y)<62+e.r)
+          dmgEnemy(e,dmg*3.6,0,0,{pierceArmor:true});
+      }); break;
+    case "parabola":
+      for(var j=0;j<14;j++){
+        var anchor=G.enemies[Math.floor(rand(0,G.enemies.length))];
+        var tx=clamp((anchor?anchor.x:p.x)+rand(-150,150),30,W-30);
+        var ty=clamp((anchor?anchor.y:p.y)+rand(-150,150),30,H-30);
+        addProj({kind:"lob",x:p.x,y:p.y,sx:p.x,sy:p.y,tx:tx,ty:ty,t:-j*0.07,dur:0.75,r:10,dmg:dmg*1.7,aoe:102*sz,life:3,pierceArmor:true,color:c.color});
+      } break;
+    case "sin":
+      G.enemies.forEach(function(e){ e.slowT=Math.max(e.slowT,3); });
+      for(var k2=0;k2<36;k2++){ var wa=k2/36*Math.PI*2;
+        addProj({kind:"wave",x:p.x,y:p.y,vx:Math.cos(wa)*450,vy:Math.sin(wa)*450,r:8*sz,dmg:dmg*1.15,life:1.7,phase:rand(0,6),baseA:wa,pierceArmor:true,color:c.color}); }
+      break;
+    case "circeq":
+      p.orbBoost=6; p.ultT=6;
+      G.effects.push({kind:"ring",x:p.x,y:p.y,r:Math.min(W,H)*0.42,t:0.5,max:0.5,color:c.color});
+      break;
+  }
+  G._src=null;
   updateHUD();
 }
 
@@ -1412,6 +1880,10 @@ function applyUpgrade(id){
   else if(id==="rate") p.rateMul*=1.15;
   else if(id==="cd") p.cdMul*=0.8;
   else if(id==="size") p.sizeMul*=1.25;
+  else if(id==="crit") p.crit+=0.14;
+  else if(id==="energy") p.energyMul*=1.35;
+  else if(id==="combo"){ p.comboWindow+=1.2; p.comboBonusMul*=2; }
+  gainInk(1,p.x,p.y-p.r-34);
   G.pendingLevels--;
   if(G.pendingLevels>0){ openLevelUp(); }
   else{
@@ -1433,6 +1905,20 @@ function update(dt){
   if(G.shake>0) G.shake=Math.max(0,G.shake-dt*26);
   if(G.phase!=="fight" && G.phase!=="boss") return;
   G.time+=dt;
+  if(G.comboT>0){ G.comboT-=dt; if(G.comboT<=0) G.combo=0; }
+  p.triT-=dt; if(p.triT<=0) p.triStacks=Math.max(0,p.triStacks-dt*4);
+  p.linBoost-=dt; p.rhythmT+=dt; p.ultT-=dt;
+  updateZones(dt);
+  if(G.pendingBooms) G.pendingBooms=G.pendingBooms.filter(function(b){
+    b.t-=dt;
+    if(b.t<=0){
+      G.effects.push({kind:"ring",x:b.x,y:b.y,r:b.r,t:0.35,max:0.35,color:palette().red});
+      if(Math.hypot(p.x-b.x,p.y-b.y)<b.r) hurtPlayer(16);
+      SFX.boom(); G.shake=Math.max(G.shake,4);
+      return false;
+    }
+    return true;
+  });
 
   /* --- player movement --- */
   var mx=0,my=0;
@@ -1449,22 +1935,25 @@ function update(dt){
       var key=G.enemies.indexOf(e)+":"+Math.round(e.maxHp)+":"+e.label+":"+Math.round(e.x);
       if(!p.dashHit[e._id] && dist(p,e)<p.r+e.r+8){
         p.dashHit[e._id]=1;
-        dmgEnemy(e,p.dashDmg,p.dashVx*0.35,p.dashVy*0.35);
+        dmgEnemy(e,p.dashDmg,p.dashVx*0.35,p.dashVy*0.35,{pierceArmor:true});
       }
     });
   }else{
-    var spd=c.spd*p.spdMul;
+    var spd=c.spd*p.spdMul*G.zoneBuff.spd;
     p.x+=mx*spd*dt; p.y+=my*spd*dt;
-    if(ml>0.1 && !mouse.seen) p.face=Math.atan2(my,mx);
+    if(ml>0.1 && !mouse.seen && !SETTINGS.autoFire) p.face=Math.atan2(my,mx);
+    if(ml<0.12) p.stillT+=dt; else p.stillT=Math.max(0,p.stillT-dt*2.2);
+    if(Math.abs(mx)>0.32&&Math.abs(my)>0.32) p.linBoost=1.6;
   }
   p.x=clamp(p.x,24,W-24); p.y=clamp(p.y,24,H-24);
   p.atkCd-=dt; p.skillCd-=dt; p.iframe-=dt; p.shield-=dt; p.hitFlash-=dt; p.orbBoost-=dt;
   p.orbAngle+=dt*(p.orbBoost>0?4.4:3.1);
 
-  /* --- attack input: manual fire always shoots; J auto-fire only when a
-         target is inside attack range (no wasting shots at empty air) --- */
-  var manualFire=mouse.down||aimStick.active;
-  if((manualFire||keys["j"]) && p.atkCd<=0){
+  /* --- attack: AUTO-FIRE by default. Manual aim (mouse held / right stick
+         pushed fully) overrides; a light stick push only biases auto-lock.
+         Auto-fire never wastes shots when nothing is in range. --- */
+  var manualFire=manualAimActive();
+  if(p.atkCd<=0 && (manualFire||SETTINGS.autoFire||keys["j"])){
     var canFire=manualFire;
     if(!canFire){
       var at=autoTarget();
@@ -1472,20 +1961,23 @@ function update(dt){
     }
     if(canFire){
       doAttack();
-      p.atkCd=1/(c.rate*p.rateMul);
+      var effRate=c.rate*p.rateMul*G.zoneBuff.rate*(1+p.triStacks*0.02);
+      p.atkCd=1/effRate;
     }
   }
 
   /* --- circeq orbiters --- */
   if(c.id==="circeq"){
-    var count=p.orbBoost>0?6:3, radius=(p.orbBoost>0?96:56)*p.sizeMul;
+    var count=p.ultT>0?16:(p.orbBoost>0?6:3);
+    var radius=p.ultT>0?Math.min(W,H)*0.42:(p.orbBoost>0?96:56)*p.sizeMul;
     for(var oi=0;oi<count;oi++){
       var oa=p.orbAngle+oi/count*Math.PI*2;
       var ox=p.x+Math.cos(oa)*radius, oy=p.y+Math.sin(oa)*radius;
       G.enemies.slice().forEach(function(e){
-        if(e.orbCd<=0 && Math.hypot(e.x-ox,e.y-oy)<e.r+13){
+        if(e.orbCd<=0 && Math.hypot(e.x-ox,e.y-oy)<e.r+(p.ultT>0?22:13)){
           e.orbCd=0.45;
-          dmgEnemy(e,c.dmg*p.dmgMul*0.95,Math.cos(oa)*200,Math.sin(oa)*200);
+          dmgEnemy(e,baseDmg()*0.95,Math.cos(oa)*200,Math.sin(oa)*200);
+          gainEnergy(0.8); /* passive: orbiters charge ult */
         }
       });
     }
@@ -1501,14 +1993,21 @@ function update(dt){
   G.enemies.forEach(function(e){ e.shielded=false; });
   G.enemies.forEach(function(e){
     if(e.type!=="proof") return;
+    e.healT-=dt;
+    var pulse=e.healT<=0;
+    if(pulse){ e.healT=3.2; G.effects.push({kind:"ring",x:e.x,y:e.y,r:130,t:0.4,max:0.4,color:palette().red}); }
     G.enemies.forEach(function(o){
-      if(o!==e && o.type!=="boss" && dist(e,o)<130) o.shielded=true;
+      if(o!==e && o.type!=="boss" && dist(e,o)<130){
+        o.shielded=true;
+        if(pulse) o.hp=Math.min(o.maxHp,o.hp+o.maxHp*0.06);
+      }
     });
   });
 
   /* --- enemies AI --- */
   G.enemies.forEach(function(e){
     e.t+=dt; e.hitFlash-=dt; e.orbCd-=dt;
+    e.armorBroken-=dt; e.vulnT-=dt; e.slowT-=dt; e.stunT-=dt;
     var _px=e.x,_py=e.y;
     var a=Math.atan2(p.y-e.y,p.x-e.x), vx=0, vy=0;
     if(e.type==="boss") bossAI(e,dt,a);
@@ -1516,18 +2015,36 @@ function update(dt){
       e.stateT-=dt;
       if(e.state==="chase"){
         vx=Math.cos(a)*e.spd*0.55; vy=(p.y-e.y)*1.6;
-        if(e.stateT<=0 && Math.abs(p.y-e.y)<46){ e.state="dash"; e.stateT=0.55; e.dashDir=p.x>e.x?1:-1; }
+        if(e.stateT<=0 && Math.abs(p.y-e.y)<46){ e.state="windup"; e.stateT=0.45; e.dashDir=p.x>e.x?1:-1; }
         else if(e.stateT<=0) e.stateT=0.4;
+      }else if(e.state==="windup"){ /* telegraphed dash — sidestep it */
+        vx=0; vy=0;
+        if(e.stateT<=0){ e.state="dash"; e.stateT=0.55; }
       }else{
         vx=e.dashDir*430; vy=0;
-        if(e.stateT<=0){ e.state="chase"; e.stateT=rand(1.4,2.4); }
+        if(e.stateT<=0){ e.state="chase"; e.stateT=rand(1.4,2.4); e.vulnT=1.2; /* exposed after dashing */ }
       }
     }
     else if(e.type==="aux"){
       var wob=Math.sin(e.t*5)*0.55;
       vx=Math.cos(a+wob)*e.spd; vy=Math.sin(a+wob)*e.spd;
+      if(!e.revealed&&dist(e,p)<200){ /* stealth ambush, then exposed */
+        e.revealed=true; e.vulnT=1.1;
+        e.vx+=Math.cos(a)*420; e.vy+=Math.sin(a)*420;
+        G.texts.push({x:e.x,y:e.y-e.r-10,vy:-30,t:0.8,str:"!",color:palette().red,big:true});
+      }
     }
-    else { vx=Math.cos(a)*e.spd; vy=Math.sin(a)*e.spd; }
+    else {
+      var packMul=1;
+      if(e.type==="letter"){ /* options swarm: pack speed synergy */
+        var mates=0;
+        G.enemies.forEach(function(o){ if(o!==e&&o.type==="letter"&&dist(e,o)<130) mates++; });
+        if(mates>=2) packMul=1.32;
+      }
+      vx=Math.cos(a)*e.spd*packMul; vy=Math.sin(a)*e.spd*packMul;
+    }
+    var moveMul=(e.stunT>0?0:1)*(e.slowT>0?0.5:1)*enemyZoneFactor(e);
+    vx*=moveMul; vy*=moveMul;
     /* separation */
     G.enemies.forEach(function(o){
       if(o===e) return;
@@ -1560,7 +2077,10 @@ function update(dt){
         for(var i=0;i<12;i++){ var pa=rand(0,Math.PI*2);
           G.parts.push({x:pr.tx,y:pr.ty,vx:Math.cos(pa)*rand(60,240),vy:Math.sin(pa)*rand(60,240),t:0.4,r:4,color:pr.color}); }
         G.enemies.slice().forEach(function(e){
-          if(Math.hypot(e.x-pr.tx,e.y-pr.ty)<pr.aoe+e.r) dmgEnemy(e,pr.dmg,(e.x-pr.tx)*2.2,(e.y-pr.ty)*2.2);
+          var dd2=Math.hypot(e.x-pr.tx,e.y-pr.ty);
+          if(dd2<pr.aoe+e.r)
+            dmgEnemy(e,pr.dmg,(e.x-pr.tx)*2.2,(e.y-pr.ty)*2.2,
+              {pierceArmor:!!pr.pierceArmor,crit:G.char.id==="parabola"&&dd2<pr.aoe*0.38});
         });
         SFX.boom(); G.shake=Math.max(G.shake,3);
         return false;
@@ -1576,8 +2096,8 @@ function update(dt){
       pr.x+=pr.vx*dt; pr.y+=pr.vy*dt;
     }
     if(pr.bounce!==undefined){
-      if(pr.x<pr.r||pr.x>W-pr.r){ pr.vx*=-1; pr.x=clamp(pr.x,pr.r,W-pr.r); pr.bounce--; }
-      if(pr.y<pr.r||pr.y>H-pr.r){ pr.vy*=-1; pr.y=clamp(pr.y,pr.r,H-pr.r); pr.bounce--; }
+      if(pr.x<pr.r||pr.x>W-pr.r){ pr.vx*=-1; pr.x=clamp(pr.x,pr.r,W-pr.r); pr.bounce--; pr.dmg*=1.25; }
+      if(pr.y<pr.r||pr.y>H-pr.r){ pr.vy*=-1; pr.y=clamp(pr.y,pr.r,H-pr.r); pr.bounce--; pr.dmg*=1.25; }
       if(pr.bounce<0) return false;
     }else if(pr.x<-30||pr.x>W+30||pr.y<-30||pr.y>H+30) return false;
     var dead=false;
@@ -1585,8 +2105,8 @@ function update(dt){
       if(dead||e.hp<=0) return;
       if(Math.hypot(e.x-pr.x,e.y-pr.y)<e.r+pr.r){
         var ka=Math.atan2(pr.vy,pr.vx), knock=pr.knock||110;
-        dmgEnemy(e,pr.dmg,Math.cos(ka)*knock,Math.sin(ka)*knock);
-        if(pr.bounce!==undefined){ pr.vx*=-0.9; pr.vy*=-0.9; pr.bounce--; if(pr.bounce<0)dead=true; }
+        dmgEnemy(e,pr.dmg,Math.cos(ka)*knock,Math.sin(ka)*knock,{pierceArmor:!!pr.pierceArmor});
+        if(pr.bounce!==undefined){ pr.vx*=-0.9; pr.vy*=-0.9; pr.bounce--; pr.dmg*=1.25; if(pr.bounce<0)dead=true; }
         else if(!pr.pierce) dead=true;
         else { if(!pr._hit)pr._hit={}; if(pr._hit[e._id])return; pr._hit[e._id]=1; }
       }
@@ -1626,7 +2146,12 @@ function update(dt){
 var _eid=1;
 function bossAI(e,dt,aToPlayer){
   var p=G.player;
-  e.stateT-=dt;
+  if(!e.enraged&&e.hp<e.maxHp*0.3){
+    e.enraged=true; e.spd*=1.35;
+    banner("⚠ "+L(CHAPTERS[G.chapter].boss),LANG==="zh"?"残血狂暴：招式加速":"Enraged: patterns speed up");
+    SFX.boss();
+  }
+  e.stateT-=dt*(e.enraged?1.5:1);
   if(e.state==="chase"){
     e.x+=Math.cos(aToPlayer)*e.spd*dt; e.y+=Math.sin(aToPlayer)*e.spd*dt;
     if(e.stateT<=0){
@@ -1722,7 +2247,7 @@ function drawShapeGlyph(id,x,y,r,color,face,t){
 function drawAimGuide(pal){
   if(G.phase!=="fight"&&G.phase!=="boss") return;
   var p=G.player,c=G.char,raw=rawAim(),a=aimAngle(),ap=aimPoint(),tgt=lockedTarget(raw);
-  var strong=skillAim.active||aimStick.active||mouse.down||keys["j"];
+  var strong=skillAim.active||manualAimActive()||keys["j"]||(SETTINGS.autoFire&&!!tgt);
   ctx.save();
   ctx.strokeStyle=skillAim.active?pal.red:c.color;
   ctx.fillStyle=skillAim.active?pal.red:c.color;
@@ -1816,6 +2341,10 @@ function drawAimGuide(pal){
     ctx.globalAlpha=1; ctx.fillStyle=pal.red;
     ctx.font="900 15px 'Noto Sans SC',sans-serif"; ctx.textAlign="center";
     ctx.fillText(L(c.skill),p.x,p.y-p.r-18);
+  }else if(SETTINGS.autoFire&&tgt&&!manualAimActive()){
+    ctx.globalAlpha=0.95; ctx.fillStyle=pal.red;
+    ctx.font="900 12px 'Noto Sans SC',sans-serif"; ctx.textAlign="center";
+    ctx.fillText("AUTO",p.x,p.y-p.r-14);
   }
   ctx.restore();
   /* desktop crosshair at the mouse */
@@ -1839,6 +2368,33 @@ function draw(){
   drawPaper(pal);
   if(!G){ ctx.restore(); return; }
   var p=G.player,c=G.char;
+  /* arena zones: buff patches vs debuff traps, labelled on the paper */
+  (G.zones||[]).forEach(function(z){
+    var buff=z.kind==="draft"||z.kind==="eraser"||z.kind==="redline";
+    var col=z.kind==="eraser"?"#e5989b":z.kind==="draft"?pal.gold:z.kind==="redline"?pal.red
+      :z.kind==="correction"?"#8a8f98":pal.red;
+    ctx.save();
+    ctx.globalAlpha=z.kind==="redpen"&&z.strikeT<0.8?0.34+0.2*Math.sin(G.time*18):0.16;
+    ctx.fillStyle=col; ctx.beginPath(); ctx.arc(z.x,z.y,z.r,0,Math.PI*2); ctx.fill();
+    ctx.globalAlpha=0.85; ctx.strokeStyle=col; ctx.lineWidth=2.4;
+    ctx.setLineDash(buff?[8,6]:[3,6]);
+    ctx.beginPath(); ctx.arc(z.x,z.y,z.r,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle=col; ctx.font="900 13px 'Noto Sans SC',sans-serif";
+    ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText((buff?"▲ ":"▼ ")+L(ZONE_LABEL[z.kind]),z.x,z.y-z.r+16);
+    if(z.kind==="redpen"){
+      ctx.font="900 26px 'Noto Sans SC',sans-serif"; ctx.globalAlpha=0.55;
+      ctx.fillText("✗",z.x,z.y+6);
+    }
+    ctx.restore();
+  });
+  (G.pendingBooms||[]).forEach(function(b){
+    ctx.save(); ctx.strokeStyle=pal.red; ctx.lineWidth=2.6; ctx.setLineDash([6,5]);
+    ctx.globalAlpha=0.5+0.5*Math.abs(Math.sin(G.time*14));
+    ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle=pal.red; ctx.font="900 22px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText("✗",b.x,b.y); ctx.restore();
+  });
 
   G.orbs.forEach(function(o){
     ctx.fillStyle=pal.gold; ctx.beginPath(); ctx.arc(o.x,o.y,5.5,0,Math.PI*2); ctx.fill();
@@ -1863,7 +2419,7 @@ function draw(){
   G.enemies.forEach(function(e){
     ctx.save(); ctx.translate(e.x,e.y);
     var alpha=1;
-    if(e.type==="aux") alpha=0.3+0.7*Math.abs(Math.sin(e.t*2.2));
+    if(e.type==="aux"&&!e.revealed) alpha=0.22+0.5*Math.abs(Math.sin(e.t*2.2));
     ctx.globalAlpha=alpha;
     if(e.type==="boss"&&e.state==="telegraph"){
       ctx.save(); ctx.rotate(e.chargeA); ctx.globalAlpha=0.3; ctx.fillStyle=pal.red;
@@ -1873,6 +2429,26 @@ function draw(){
       ctx.strokeStyle=pal.red; ctx.globalAlpha=alpha*0.55; ctx.lineWidth=2; ctx.setLineDash([5,5]);
       ctx.beginPath(); ctx.arc(0,0,e.r+8,e.t*2,e.t*2+Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
       ctx.globalAlpha=alpha;
+    }
+    if(e.elite){
+      ctx.strokeStyle=pal.gold; ctx.lineWidth=3; ctx.globalAlpha=alpha;
+      ctx.beginPath(); ctx.arc(0,0,e.r+7,G.time*2.4,G.time*2.4+Math.PI*1.6); ctx.stroke();
+      ctx.fillStyle=pal.gold; ctx.font="900 10px 'Noto Sans SC',sans-serif";
+      ctx.textAlign="center"; ctx.fillText(t("eliteWord"),0,-e.r-16);
+    }
+    if(e.type==="number"&&e.armorBroken<=0){
+      ctx.strokeStyle=pal.ink; ctx.lineWidth=4; ctx.globalAlpha=alpha*0.75;
+      ctx.beginPath(); ctx.arc(0,0,e.r+5,-0.7,0.7); ctx.stroke(); ctx.globalAlpha=alpha;
+    }
+    if(e.vulnT>0){
+      ctx.fillStyle=pal.gold; ctx.font="900 13px 'Noto Sans SC',sans-serif";
+      ctx.textAlign="center"; ctx.fillText("破绽",0,-e.r-14);
+    }
+    if(e.type==="blank"&&e.state==="windup"){
+      ctx.save(); ctx.globalAlpha=0.4+0.3*Math.sin(G.time*20); ctx.fillStyle=pal.red;
+      var dir=e.dashDir||1;
+      ctx.fillRect(dir>0?0:-Math.max(W,H),-e.r*0.7,Math.max(W,H),e.r*1.4);
+      ctx.restore(); ctx.globalAlpha=alpha;
     }
     var col=e.hitFlash>0?"#ffffff":pal.red;
     ctx.strokeStyle=col; ctx.fillStyle=col; ctx.lineWidth=e.type==="boss"?4.5:3;
@@ -1920,6 +2496,15 @@ function draw(){
   });
 
   drawAimGuide(pal);
+  if(c.id==="sin"&&(p.rhythmT%5)<1.2){
+    ctx.strokeStyle=c.color; ctx.globalAlpha=0.7; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r+16+Math.sin(G.time*10)*3,0,Math.PI*2); ctx.stroke();
+    ctx.globalAlpha=1;
+  }
+  if(p.nextCrit){
+    ctx.fillStyle=pal.gold; ctx.font="900 15px sans-serif"; ctx.textAlign="center";
+    ctx.fillText("✦",p.x+p.r+8,p.y-p.r-4);
+  }
   var blink=p.iframe>0 && Math.floor(G.time*18)%2===0;
   if(!blink){
     if(p.shield>0){
@@ -1930,7 +2515,8 @@ function draw(){
     drawShapeGlyph(c.id,p.x,p.y,p.r,p.hitFlash>0?"#ffffff":c.color,aimAngle(),G.time);
   }
   if(c.id==="circeq"){
-    var count=p.orbBoost>0?6:3, radius=(p.orbBoost>0?96:56)*p.sizeMul;
+    var count=p.ultT>0?16:(p.orbBoost>0?6:3);
+    var radius=p.ultT>0?Math.min(W,H)*0.42:(p.orbBoost>0?96:56)*p.sizeMul;
     ctx.strokeStyle=c.color; ctx.globalAlpha=0.3; ctx.lineWidth=1.6; ctx.setLineDash([4,6]);
     ctx.beginPath(); ctx.arc(p.x,p.y,radius,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
     for(var oi=0;oi<count;oi++){
@@ -1947,7 +2533,7 @@ function draw(){
   ctx.globalAlpha=1;
   G.texts.forEach(function(tx){
     ctx.globalAlpha=clamp(tx.t*1.8,0,1); ctx.fillStyle=tx.color;
-    ctx.font="900 15px 'Noto Sans SC',sans-serif"; ctx.textAlign="center";
+    ctx.font="900 "+(tx.big?20:15)+"px 'Noto Sans SC',sans-serif"; ctx.textAlign="center";
     ctx.fillText(tx.str,tx.x,tx.y);
   });
   ctx.globalAlpha=1;
@@ -1970,10 +2556,15 @@ function updateHUDLight(){
   $("hp-fill").style.width=clamp(p.hp/p.maxHp*100,0,100)+"%";
   $("hp-num").textContent=Math.ceil(p.hp)+"/"+p.maxHp;
   $("xp-fill").style.width=clamp(p.xp/p.xpNext*100,0,100)+"%";
-  var cdMax=G.char.skillCd*p.cdMul;
+  var cdMax=G.char.skillCd*p.cdMul*cultCdMul();
   $("skill-cd").style.height=clamp(p.skillCd/cdMax*100,0,100)+"%";
   $("skill-box").style.borderColor=p.skillCd<=0?"var(--red)":"var(--ink)";
   $("enemies-label").textContent=t("enemiesLeft",{n:G.enemies.length+G.spawnQueue.length});
+  $("energy-fill").style.width=clamp(p.energy,0,100)+"%";
+  $("energy-num").textContent=p.energy>=100?"MAX":Math.floor(p.energy)+"%";
+  $("combo-label").textContent=G.combo>=3?t("comboWord",{n:G.combo}):"";
+  $("status-label").textContent=(G.zoneBuff?G.zoneBuff.labels.join(" · "):"");
+  updateUltBtn();
 }
 
 /* ================= main loop ================= */
