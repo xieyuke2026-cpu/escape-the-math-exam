@@ -12,16 +12,16 @@
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   :root{
-    --paper:#efede6; --paper2:#fffef9; --ink:#22252b; --ink-soft:#5b6068;
-    --red:#c1272d; --red-soft:#e8b4b8; --blue-line:#d8d5cb; --margin:#c9a3a3;
-    --accent:#1d6fb8; --gold:#b97e08; --card:#fffef9; --card-border:#cfccc0;
-    --shadow:0 4px 18px rgba(40,40,40,.14);
+    --paper:#f2ead3; --paper2:#fdf7e1; --ink:#2a261c; --ink-soft:#6f6450;
+    --red:#c1272d; --red-soft:#e8b4b8; --blue-line:#ddd0ae; --margin:#c79a8f;
+    --accent:#1d6fb8; --gold:#b97e08; --card:#fdf7e1; --card-border:#d9cda9;
+    --shadow:0 4px 18px rgba(84,66,28,.16);
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --paper:#17211b; --paper2:#1d2a21; --ink:#eef3e4; --ink-soft:#b9c4ae;
-      --red:#ff8a7a; --red-soft:#7a443c; --blue-line:#33463a; --margin:#8a5a52;
-      --accent:#ffd166; --gold:#ffd166; --card:#1d2a21; --card-border:#3a4d3e;
+      --paper:#211c13; --paper2:#2b2519; --ink:#f3ecd8; --ink-soft:#c8bb9c;
+      --red:#ff8a7a; --red-soft:#7a443c; --blue-line:#4a4030; --margin:#8a5a52;
+      --accent:#ffd166; --gold:#ffd166; --card:#2b2519; --card-border:#4d4230;
       --shadow:0 4px 18px rgba(0,0,0,.45);
     }
   }
@@ -29,7 +29,7 @@
   body{
     margin:0; overflow:hidden; height:100dvh; color:var(--ink);
     font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
-    /* exam paper on a desk: white sheet, sealed line down the left edge */
+    /* exam paper on a desk: warm eye-protection sheet, sealed line down the left edge */
     background:
       linear-gradient(90deg, transparent 0 52px, var(--margin) 52px 53.5px, transparent 53.5px),
       linear-gradient(180deg, var(--paper2), var(--paper2));
@@ -805,13 +805,13 @@ function rand(a,b){ return a+Math.random()*(b-a); }
 function angDiff(a,b){ var d=a-b; while(d>Math.PI)d-=Math.PI*2; while(d<-Math.PI)d+=Math.PI*2; return d; }
 var darkMQ = window.matchMedia("(prefers-color-scheme: dark)");
 function palette(){
-  /* The arena is a real exam sheet: white paper and black print in both
-     modes (dimmed at night), sitting on a desk. */
+  /* The arena is a real exam sheet: slightly warm, eye-protection yellow
+     paper with black print in both modes (dimmed at night), on a desk. */
   return darkMQ.matches
-    ? { paper:"#e9e6da", desk:"#141a16", print:"#2a2c26", printSoft:"rgba(42,44,38,.62)",
-        line:"#b9b4a4", margin:"#b08a84", ink:"#20241f", soft:"rgba(32,36,31,.55)", red:"#b3232a", gold:"#9a6a06" }
-    : { paper:"#fffef9", desk:"#d9d6cc", print:"#23252a", printSoft:"rgba(35,37,42,.6)",
-        line:"#c9c6ba", margin:"#c9a3a3", ink:"#22252b", soft:"rgba(34,37,43,.5)", red:"#c1272d", gold:"#b97e08" };
+    ? { paper:"#ece1c6", desk:"#17130d", print:"#2c281e", printSoft:"rgba(44,40,30,.62)",
+        line:"#c0af8a", margin:"#b08a84", ink:"#2a251b", soft:"rgba(42,37,27,.55)", red:"#b3232a", gold:"#9a6a06" }
+    : { paper:"#fdf7e1", desk:"#ded2b2", print:"#2b271e", printSoft:"rgba(43,39,30,.6)",
+        line:"#d3c5a2", margin:"#c79a8f", ink:"#2a261c", soft:"rgba(42,38,28,.5)", red:"#c1272d", gold:"#b97e08" };
 }
 
 /* ================= audio (synthesized, no files) ================= */
@@ -2261,7 +2261,7 @@ function bossAI(e,dt,aToPlayer){
 
 /* ================= drawing ================= */
 /* ================= the arena IS a real exam sheet =================
-   White A-paper on a desk: seal line with name/class fields, printed title,
+   Warm eye-protection A-paper on a desk: seal line with name/class fields, printed title,
    score table, chapter heading, two columns of printed questions with
    options / blanks / answer lines / figures, page footer, and the red-pen
    marks of whoever graded it last. Cached to an offscreen canvas. */
@@ -2768,7 +2768,7 @@ function draw(){
       /* 一张垫在卷子上的草稿纸，带铅笔演算 */
       ctx.rotate(-0.05);
       ctx.fillStyle="rgba(0,0,0,.14)"; ctx.fillRect(-z.r*0.95+3,-z.r*0.72+4,z.r*1.9,z.r*1.44);
-      ctx.fillStyle="#fffdf2"; ctx.fillRect(-z.r*0.95,-z.r*0.72,z.r*1.9,z.r*1.44);
+      ctx.fillStyle="#fffdf0"; ctx.fillRect(-z.r*0.95,-z.r*0.72,z.r*1.9,z.r*1.44);
       ctx.strokeStyle=pal.line; ctx.lineWidth=1.2; ctx.strokeRect(-z.r*0.95,-z.r*0.72,z.r*1.9,z.r*1.44);
       ctx.strokeStyle="rgba(120,150,200,.5)"; ctx.lineWidth=1;
       for(var ly=-z.r*0.45;ly<z.r*0.7;ly+=17){
@@ -2827,7 +2827,7 @@ function draw(){
           (nxt[0]+blobPts[(bj+2)%12][0])/2,(nxt[1]+blobPts[(bj+2)%12][1])/2);
       }
       ctx.closePath();
-      ctx.fillStyle="rgba(255,255,255,.96)"; ctx.fill();
+      ctx.fillStyle="rgba(255,252,238,.96)"; ctx.fill();
       ctx.strokeStyle="rgba(160,165,175,.8)"; ctx.lineWidth=1.6; ctx.stroke();
       ctx.fillStyle="rgba(200,205,215,.7)";
       ctx.beginPath(); ctx.ellipse(-z.r*0.3,-z.r*0.22,z.r*0.34,z.r*0.16,-0.4,0,Math.PI*2); ctx.fill();
