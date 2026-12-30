@@ -39,7 +39,7 @@
     content:"密封线内不要答题　·　密封线内不要答题";
     position:fixed; left:16px; top:50%; transform:translateY(-50%); z-index:0;
     writing-mode:vertical-rl; letter-spacing:.55em; font-size:12px; color:var(--ink-soft);
-    font-family:"Songti SC","SimSun",serif; pointer-events:none; opacity:.75;
+    font-family:"Songti SC","SimSun",serif; pointer-events:none; opacity:.5;
   }
   @media (max-width:640px){
     body{ background:
@@ -136,6 +136,8 @@
   .char-card .cname{ font-weight:900; font-size:19px; margin-top:2px; }
   .char-card .cname small{ color:var(--ink-soft); font-weight:500; font-size:12px; margin-left:6px; }
   .char-card .cdesc{ color:var(--ink-soft); font-size:13px; line-height:1.55; margin-top:5px; min-height:40px; }
+  .role-tag{ display:inline-block; margin-top:6px; font-size:11.5px; font-weight:900; color:var(--red);
+    border:1.5px solid var(--red); border-radius:999px; padding:1px 9px; }
   .diff{ font-size:12px; color:var(--ink-soft); margin-top:7px; }
   .diff .dots{ color:var(--red); letter-spacing:2px; font-size:13px; }
   .stat-rows{ margin-top:9px; display:grid; gap:4px; }
@@ -239,7 +241,7 @@
   #cv{ position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; }
   #banner{
     position:absolute; left:50%; top:22%; transform:translate(-50%,-50%) rotate(-2deg);
-    font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif; font-size:clamp(26px,4.5vw,42px);
+    font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif; font-size:clamp(23px,3.8vw,34px);
     color:var(--red); text-shadow:2px 2px 0 var(--paper2),-1px -1px 0 var(--paper2),1px -1px 0 var(--paper2),-1px 1px 0 var(--paper2);
     pointer-events:none; opacity:0;
     transition:opacity .25s; text-align:center; white-space:nowrap; z-index:6;
@@ -515,11 +517,11 @@ var T = {
     intro:"考试铃响了。监考老师开始收卷——被收走，就意味着被<b>批改</b>、被<b>打分</b>、被<b>订正</b>。<br>你是一个被写在草稿纸上的小图形。从第一题一路打到压轴题，击败每一页的「标准答案」，<b>逃出这张卷子</b>！",
     howMove:"<b>移动</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 方向键",
     howAtk:"<b>自动瞄准</b> 按住普攻（<kbd>J</kbd>）就攻击，系统自动锁定射程内最合适的敌人并打提前量，你只管走位；拖动普攻键/按住鼠标才手动瞄准，<kbd>F</kbd> 可开全自动（不用按）",
-    howSkill:"<b>技能</b> <kbd>空格</kbd>/<kbd>K</kbd>（自动瞄准释放）· <b>大招</b> <kbd>E</kbd>（能量满）· 普攻攒连击，15 连击后技能变强化版",
+    howSkill:"<b>技能</b> <kbd>空格</kbd>/<kbd>K</kbd>（自动瞄准释放）· <b>大招</b> <kbd>E</kbd>（能量满）· 12 连击后技能变强化版 · 贴身躲开红叉弹（擦弹）攒大招能量",
     howTouch:"<b>触屏</b> 左摇杆移动；<b>普攻键按住=自动瞄准开火</b>，拖出方向=手动瞄准。技能键点按自动瞄准、拖动指定方向；想托管点 HUD 的「全自动瞄准」",
-    startBtn:"开始逃离 →", protoNote:"剧情模式 · 自动瞄准 · 真实考卷战场 · 连招大招 · 角色养成 · 存档码跨设备同步",
+    startBtn:"开始逃离 →", protoNote:"剧情模式 · 自动瞄准 · 13 位角色 · 章节专属规则 · 角色专属强化 · 存档码同步",
     back:"← 返回", selectTitle:"你是谁？",
-    selectSub:"越简单的图形/公式，操作越简单、强度越低；越复杂的，操作越难，但战斗逻辑完全不同。打怪掉「知识点」，攒够了升级变强。",
+    selectSub:"越简单的图形/公式，操作越简单、强度越低；越复杂的，操作越难，但战斗逻辑完全不同。升级三选一里有一张是这个角色的专属强化，越养越像它自己。",
     enterExam:"去卷面地图 →", picked:"已选：",
     tierNames:["简单档","中等档","复杂档"],
     tierSubs:["上手就能玩，强度低","需要一点预判","操作难，逻辑完全不同"],
@@ -540,7 +542,7 @@ var T = {
     chapterWord:"第{n}章", sec:"秒",
     touchAtk:"普攻", touchAtkSub:"按住自动瞄准<br>拖动手动瞄准", touchSkill:"技能", touchSkillSub:"点按自动瞄准",
     moveLabel:"移动", autoAimLabel:"自动瞄准", manualAimLabel:"手动瞄准",
-    healNote:"翻页时恢复 40% 生命。",
+    healNote:"翻页时恢复 50% 生命。",
     bannerWave:"第 {n} 波", bannerBoss:"⚠ {name}",
     mapBtn:"剧情地图", changeCharBtn:"← 换角色", backToMap:"回到卷面地图",
     mapTitle:"卷面地图", mapSub:"沿着卷子左边的红线逃：每打败一页的「标准答案」，就拿到一枚页角印记，解锁下一页。集齐五枚，卷子之外的出口就会打开。",
@@ -553,7 +555,7 @@ var T = {
     energyLabel:"大招", autoOn:"全自动瞄准 开", autoOff:"全自动瞄准 关",
     comboWord:"连击 ×{n}", ultReady:"大招就绪！按 E / 点大招键", ultName:"大招", passiveName:"被动",
     touchUlt:"大招", empowered:"连招强化！", critWord:"暴击", eliteWord:"精英", inkGot:"+{n} 墨水点",
-    zoneTip:"机关：草稿纸区攻击↑、橡皮擦区回血、红线带加速；涂改液区减速（敌我都慢），红笔区会周期落笔打人（也能引怪进去挨打）。",
+    zoneTip:"机关：草稿纸攻击↑、橡皮擦回血、红线加速；涂改液减速，红笔区周期落笔（敌我都吃）。",
     saveTitle:"存档码 · 跨设备同步", saveSub:"进度、养成和解锁都在存档码里。导出后复制到另一台设备粘贴导入，就能接着玩——这是静态页的同步方式，没有账号服务器。",
     savePh:"点「导出」生成存档码，或把另一台设备的存档码粘贴到这里再点「导入」",
     saveExport:"导出存档码", saveImport:"导入存档码", saveDownload:"下载存档文件",
@@ -565,17 +567,19 @@ var T = {
     cultBuy:"升级 · {cost} 墨水点", cultMax:"已满级", cultPoor:"墨水点不够",
     statusDraft:"草稿纸 攻击↑", statusEraser:"橡皮擦 回血", statusRedline:"红线 加速",
     statusCorrection:"涂改液 减速", statusRedpen:"红笔区 快躲开", statusRhythm:"正弦峰值 攻击↑", statusStationary:"站桩蓄势",
+    ruleWord:"本章规则", charUpWord:"专属强化", correctHit:"✓ 正确答案！回血+能量", dodged:"躲开了！破绽",
+    carryBoom:"进位爆炸！", proofShield:"∴ 护盾转移",
   },
   en: {
     school:"MATHEMATICS · FINAL EXAM", title:"Escape the Math Exam", scoreBox:"Score: ____ / 100",
     intro:"The bell rings. The proctor starts collecting papers — to be collected is to be <b>graded</b>, <b>scored</b>, and <b>corrected</b>.<br>You are a little shape scribbled on scratch paper. Fight from Question 1 to the final problem, defeat each page's \"Standard Answer\", and <b>escape this exam</b>!",
     howMove:"<b>Move</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows",
     howAtk:"<b>Auto-aim</b> hold ATK (<kbd>J</kbd>) to attack — the game locks onto the best target in range and leads moving enemies, you just move. Drag ATK / hold mouse for manual aim; <kbd>F</kbd> enables optional full-auto (hands-free)",
-    howSkill:"<b>Skill</b> <kbd>Space</kbd>/<kbd>K</kbd> (auto-aimed) · <b>Ult</b> <kbd>E</kbd> when energy is full · hits build combo; at 15 combo your skill is empowered",
+    howSkill:"<b>Skill</b> <kbd>Space</kbd>/<kbd>K</kbd> (auto-aimed) · <b>Ult</b> <kbd>E</kbd> when energy is full · at 12 combo your skill is empowered · graze red-cross bullets to charge your ult",
     howTouch:"<b>Touch</b> left stick moves; <b>hold ATK = auto-aim fire</b>, drag it = manual aim. Tap SKILL to auto-aim it, drag to aim manually; full-auto is an optional HUD toggle",
-    startBtn:"Start Escaping →", protoNote:"Story mode · auto-aim · a real exam-paper arena · combos & ults · character growth · save-code sync",
+    startBtn:"Start Escaping →", protoNote:"Story mode · auto-aim · 13 characters · chapter rules · signature upgrades · save-code sync",
     back:"← Back", selectTitle:"Who are you?",
-    selectSub:"Simpler shapes/formulas are easier to control but weaker. Complex ones are harder — but fight with completely different logic. Defeat enemies for Knowledge Points and level up.",
+    selectSub:"Simpler shapes/formulas are easier to control but weaker. Complex ones are harder — but fight with completely different logic. One of every level-up trio is your character's signature upgrade.",
     enterExam:"To the Map →", picked:"Selected: ",
     tierNames:["Simple","Intermediate","Complex"],
     tierSubs:["Pick up and play, low power","Needs some prediction","Hard to control, totally different logic"],
@@ -596,7 +600,7 @@ var T = {
     chapterWord:"Ch.{n}", sec:"s",
     touchAtk:"ATK", touchAtkSub:"hold: auto-aim<br>drag: manual", touchSkill:"SKILL", touchSkillSub:"tap: auto-aim",
     moveLabel:"Move", autoAimLabel:"AUTO-AIM", manualAimLabel:"MANUAL",
-    healNote:"Turning the page restores 40% HP.",
+    healNote:"Turning the page restores 50% HP.",
     bannerWave:"Wave {n}", bannerBoss:"⚠ {name}",
     mapBtn:"Story Map", changeCharBtn:"← Character", backToMap:"Back to the map",
     mapTitle:"Map of the Exam", mapSub:"Escape along the red margin line: defeat each page's Standard Answer to earn a corner stamp and unlock the next page. Collect all five and the exit beyond the paper opens.",
@@ -609,7 +613,7 @@ var T = {
     energyLabel:"ULT", autoOn:"Full Auto-Aim ON", autoOff:"Full Auto-Aim OFF",
     comboWord:"Combo ×{n}", ultReady:"ULT READY! Press E / tap ULT", ultName:"Ult", passiveName:"Passive",
     touchUlt:"ULT", empowered:"Combo-empowered!", critWord:"CRIT", eliteWord:"Elite", inkGot:"+{n} Ink",
-    zoneTip:"Arena traps: Draft zone boosts attack, Eraser heals, Red Line speeds you up; Correction Fluid slows everyone, and the Red-Pen zone strikes periodically (lure enemies in!).",
+    zoneTip:"Traps: Draft boosts attack, Eraser heals, Red Line speeds you up; Correction Fluid slows, Red-Pen strikes periodically (hits everyone).",
     saveTitle:"Save Code · Cross-device Sync", saveSub:"Progress, growth and unlocks live in this code. Export it, paste it on another device, import — and keep playing. This static page has no account server, so the code is the sync.",
     savePh:"Tap Export to make a code, or paste a code from another device and tap Import",
     saveExport:"Export code", saveImport:"Import code", saveDownload:"Download save file",
@@ -621,6 +625,8 @@ var T = {
     cultBuy:"Upgrade · {cost} Ink", cultMax:"Maxed", cultPoor:"Not enough Ink",
     statusDraft:"Draft ATK↑", statusEraser:"Eraser healing", statusRedline:"Red Line speed↑",
     statusCorrection:"Correction Fluid slow", statusRedpen:"Red-Pen zone — move!", statusRhythm:"Sine peak ATK↑", statusStationary:"Holding ground",
+    ruleWord:"Chapter rule", charUpWord:"Signature", correctHit:"✓ Correct! HP + energy", dodged:"Dodged! Exposed",
+    carryBoom:"Carry blast!", proofShield:"∴ Shield transferred",
   }
 };
 function t(key, vars){
@@ -647,6 +653,11 @@ var CHARS = [
     desc:{zh:"滚动、反弹。子弹能在墙上弹来弹去，防御扎实。",en:"Roll and bounce. Your shots ricochet off walls; solid defense."},
     skill:{zh:"滚！",en:"Roll!"}, skillDesc:{zh:"高速滚动冲刺，撞开敌人并获得护盾",en:"Dash-roll through enemies with a shield"},
     weak:{zh:"攻击距离短",en:"Short attack range"} },
+  { id:"parallel", tier:0, glyph:"∥", color:"#3a7ca5", hp:105, spd:235, dmg:7, rate:1.9, skillCd:6, diff:1, r:16,
+    name:{zh:"平行线",en:"Parallel Lines"}, sub:{zh:"a ∥ b",en:"a ∥ b"},
+    desc:{zh:"双线双弹。两条线永不相交，子弹也永远成双成对。",en:"Twin shots. The lines never meet — the bullets always come in pairs."},
+    skill:{zh:"平移",en:"Translation"}, skillDesc:{zh:"沿瞄准方向平移冲刺，穿过敌人",en:"Translate-dash through enemies toward your aim"},
+    weak:{zh:"单发伤害低，贴脸才打满",en:"Weak per shot; needs both lines to land"} },
   { id:"triangle", tier:1, glyph:"△", color:"#c1272d", hp:95, spd:252, dmg:14, rate:2.7, skillCd:4.5, diff:3, r:16,
     name:{zh:"三角形",en:"Triangle"}, sub:{zh:"Triangle",en:"最锋利的图形"},
     desc:{zh:"连续突刺。攻速快、子弹穿透，靠走位吃饭。",en:"Relentless thrusts. Fast piercing darts; lives by positioning."},
@@ -662,6 +673,11 @@ var CHARS = [
     desc:{zh:"斜向冲刺。攻击是一条直线光束，k 决定你的方向。",en:"Diagonal dashes. Your attack is a straight beam; k sets your line."},
     skill:{zh:"斜线冲刺",en:"Slope Dash"}, skillDesc:{zh:"沿瞄准方向高速冲刺，路径上敌人受伤",en:"Dash along your aim, hurting everything on the line"},
     weak:{zh:"方向需要预判",en:"Must predict your direction"} },
+  { id:"abs", tier:1, glyph:"|x|", color:"#d1495b", hp:122, spd:224, dmg:10, rate:1.8, skillCd:7, diff:3, r:17,
+    name:{zh:"绝对值",en:"Absolute Value"}, sub:{zh:"|x|",en:"|x|"},
+    desc:{zh:"V 形双弹。血越少越凶——负得越深，绝对值越大。",en:"V-shaped twin shots. The lower your HP, the harder you hit — the more negative, the bigger the absolute value."},
+    skill:{zh:"反号护盾",en:"Sign-Flip Shield"}, skillDesc:{zh:"获得护盾并向四周爆发击退",en:"Shield plus a knockback nova"},
+    weak:{zh:"双弹发散，远距离容易打空一半",en:"Spread shots whiff at long range"} },
   { id:"parabola", tier:2, glyph:"y=x²", color:"#b8860b", hp:86, spd:216, dmg:27, rate:0.95, skillCd:8, diff:4, r:16,
     name:{zh:"二次函数",en:"Quadratic"}, sub:{zh:"y = x²",en:"y = x²"},
     desc:{zh:"曲线弹道。炮弹沿抛物线飞，落点爆炸，伤害爆炸。",en:"Curved artillery. Shells arc and explode — huge damage."},
@@ -677,6 +693,16 @@ var CHARS = [
     desc:{zh:"环绕召唤。小圆环绕自身，碰到的敌人掉血，你负责走位。",en:"Orbiting summons. Small circles orbit you and shred what they touch."},
     skill:{zh:"半径扩大",en:"Expand Radius"}, skillDesc:{zh:"r 变大：环绕圆变多、半径变大，持续数秒",en:"r grows: more orbiters, wider radius, for a few seconds"},
     weak:{zh:"本体脆，依赖环绕圆",en:"Fragile body, relies on orbiters"} },
+  { id:"sqrt", tier:2, glyph:"√x", color:"#2e933c", hp:88, spd:240, dmg:14, rate:1.6, skillCd:6.5, diff:4, r:16,
+    name:{zh:"根号",en:"Square Root"}, sub:{zh:"√x",en:"√x"},
+    desc:{zh:"开方分裂。子弹命中后开方成碎片，追打旁边的敌人。",en:"Root-split shots. On hit, each bullet takes its own square root and shards chase nearby foes."},
+    skill:{zh:"化简冲刺",en:"Simplify Dash"}, skillDesc:{zh:"高速冲刺穿场，击杀还能缩短冷却",en:"Dash through the arena; kills shorten your cooldown"},
+    weak:{zh:"单挑 Boss 时碎片没处追",en:"Shards have nothing to chase in a 1v1 boss fight"} },
+  { id:"exp", tier:2, glyph:"y=2ˣ", color:"#7b2d8b", hp:80, spd:230, dmg:12, rate:1.35, skillCd:8, diff:5, r:16,
+    name:{zh:"指数函数",en:"Exponential"}, sub:{zh:"y = 2ˣ",en:"y = 2ˣ"},
+    desc:{zh:"指数成长。子弹越飞越快、越大、越疼；连击越高攻速越快。",en:"Exponential growth. Shots accelerate, swell and hit harder the longer they fly; combo feeds your fire rate."},
+    skill:{zh:"指数重炮",en:"Exponential Cannon"}, skillDesc:{zh:"一发穿透全场的巨型成长弹",en:"One huge piercing growth shell"},
+    weak:{zh:"起步慢，近距离子弹还没长大",en:"Slow start — point-blank shots haven't grown yet"} },
 ];
 
 var CHAPTERS = [
@@ -794,8 +820,64 @@ var CHAR_EXTRA={
   sin:{ passive:{zh:"每 5 秒进入正弦峰值，1.2 秒内攻击 +40%",en:"Every 5s a sine peak: +40% attack for 1.2s"},
           ult:{zh:"正弦共振",en:"Sine Resonance"}, ultDesc:{zh:"三圈波形弹幕并减速全场敌人",en:"Three wave rings; all enemies slowed"} },
   circeq:{ passive:{zh:"环绕圆命中额外充大招能量",en:"Orbiter hits charge your ult extra fast"},
-          ult:{zh:"r → ∞",en:"r → ∞"}, ultDesc:{zh:"环绕圆扩到全场，持续 6 秒",en:"Orbiters expand to cover the arena for 6s"} }
+          ult:{zh:"r → ∞",en:"r → ∞"}, ultDesc:{zh:"环绕圆扩到全场，持续 6 秒",en:"Orbiters expand to cover the arena for 6s"} },
+  parallel:{ passive:{zh:"移动中攻速 +20%（平行线停不下来）",en:"+20% attack speed while moving"},
+          ult:{zh:"平行线雨",en:"Parallel Rain"}, ultDesc:{zh:"全场横贯七道平行线打击",en:"Seven parallel lines strike across the arena"} },
+  abs:{ passive:{zh:"血量低于 50% 时攻击 +35%",en:"+35% attack below 50% HP"},
+          ult:{zh:"绝对值 V",en:"Absolute V"}, ultDesc:{zh:"两道斜线光束组成巨型 V 横扫",en:"Two diagonal beams form a giant V"} },
+  sqrt:{ passive:{zh:"击杀敌人使技能冷却 -0.5 秒",en:"Kills reduce skill cooldown by 0.5s"},
+          ult:{zh:"完全平方",en:"Perfect Square"}, ultDesc:{zh:"向四周射出分裂弹幕",en:"Ring of splitting shots"} },
+  exp:{ passive:{zh:"连击每 10 层攻速 +8%（最多 +40%）",en:"+8% attack speed per 10 combo (max +40%)"},
+          ult:{zh:"2ⁿ 分裂",en:"2ⁿ Split"}, ultDesc:{zh:"向四周射出成长弹幕",en:"Ring of growing exponential shots"} }
 };
+
+/* 角色定位：选人时一眼看清打法差异 */
+var CHAR_ROLE={
+  point:{zh:"刺客 · 瞬移暴击",en:"Assassin · blink crits"},
+  segment:{zh:"清场 · 范围横扫",en:"Crowd control · sweeps"},
+  circle:{zh:"弹射 · 越弹越疼",en:"Ricochet · bounce scaling"},
+  triangle:{zh:"连击 · 越打越快",en:"Combo · ramping speed"},
+  square:{zh:"坦克 · 站桩反击",en:"Tank · stand & counter"},
+  linear:{zh:"贯穿 · 直线光束",en:"Piercer · straight beams"},
+  parabola:{zh:"炮台 · 落点爆炸",en:"Artillery · splash shells"},
+  sin:{zh:"走位 · 波形弹幕",en:"Kiter · wave bullets"},
+  circeq:{zh:"召唤 · 环绕护体",en:"Summoner · orbiting guard"},
+  parallel:{zh:"双弹 · 移动输出",en:"Twin shots · run & gun"},
+  abs:{zh:"狂战 · 低血爆发",en:"Berserker · low-HP burst"},
+  sqrt:{zh:"分裂 · 碎片追打",en:"Splitter · shard chains"},
+  exp:{zh:"成长 · 后期爆炸",en:"Scaler · late-game boom"}
+};
+
+/* 角色专属强化：升级三选一里固定有一张（最多叠 3 层），把角色差异越养越大 */
+var CHAR_UPGRADES={
+  point:{glyph:"Δx→0",name:{zh:"极限闪烁",en:"Limit Blink"},desc:{zh:"闪烁冷却 -22%，无敌时间 +0.25 秒",en:"Blink cooldown -22%, +0.25s invincibility"}},
+  segment:{glyph:"2πr",name:{zh:"圆规加长",en:"Longer Compass"},desc:{zh:"横扫范围 +18%，角度更宽",en:"Sweep reach +18%, wider arc"}},
+  circle:{glyph:"○○",name:{zh:"双重弹射",en:"Double Bounce"},desc:{zh:"子弹弹射次数 +2",en:"+2 bullet bounces"}},
+  triangle:{glyph:"△△",name:{zh:"连刺加速",en:"Chain Thrust"},desc:{zh:"突刺伤害 +35%，连击攻速上限提高",en:"Thrust damage +35%, higher combo speed cap"}},
+  square:{glyph:"x²",name:{zh:"绝对站桩",en:"Absolute Stance"},desc:{zh:"站桩叠伤上限提高，护盾持续更久",en:"Higher stationary damage cap, longer shield"}},
+  linear:{glyph:"k↑",name:{zh:"斜率陡增",en:"Steeper Slope"},desc:{zh:"光束宽度 +45%",en:"Beam width +45%"}},
+  parabola:{glyph:"Δ",name:{zh:"判别式爆发",en:"Discriminant Burst"},desc:{zh:"炮弹爆炸范围 +22%",en:"Shell blast radius +22%"}},
+  sin:{glyph:"2π",name:{zh:"周期加倍",en:"Double Period"},desc:{zh:"波形弹 +2 发，伤害提高",en:"+2 wave bullets, more damage"}},
+  circeq:{glyph:"r+1",name:{zh:"半径扩张",en:"Radius Up"},desc:{zh:"环绕圆 +1 个",en:"+1 orbiter"}},
+  parallel:{glyph:"∥∥",name:{zh:"多线平行",en:"More Parallels"},desc:{zh:"平行弹 +1 发",en:"+1 parallel shot"}},
+  abs:{glyph:"||x||",name:{zh:"越负越强",en:"More Negative"},desc:{zh:"低血量攻击加成再 +15%",en:"Low-HP attack bonus +15% more"}},
+  sqrt:{glyph:"√√",name:{zh:"二次开方",en:"Root Again"},desc:{zh:"分裂碎片 +1",en:"+1 split shard"}},
+  exp:{glyph:"2²ˣ",name:{zh:"指数加速",en:"Faster Exponent"},desc:{zh:"子弹成长更快，伤害 +12%",en:"Shots grow faster, +12% damage"}}
+};
+
+/* 每章一条专属规则：关卡不只是换皮，逼你换打法 */
+var CHAPTER_RULES=[
+  {zh:"每波有一个金色「正确答案」选项，先打掉它回血 + 攒大招能量。",
+   en:"Each wave hides a golden Correct Answer option — pop it first for HP and ult energy."},
+  {zh:"贴身躲开下划线怪的冲刺，它会露出大破绽，你还能攒大招能量。",
+   en:"Sidestep a Blank's dash up close: it exposes a big weak point and charges your ult."},
+  {zh:"用技能破掉数字怪的装甲会引发「进位爆炸」，波及周围敌人。",
+   en:"Breaking a Number's armor with your skill triggers a Carry Blast that splashes nearby foes."},
+  {zh:"打掉 ∵∴ 加盾怪，它的护盾会转移到你身上。",
+   en:"Kill a ∵∴ shielder and its shield transfers to you."},
+  {zh:"每枚页角印记让你对「标准答案」的伤害 +5%。",
+   en:"Each corner stamp gives +5% damage against the Standard Answer."}
+];
 
 /* ================= helpers ================= */
 function $(id){ return document.getElementById(id); }
@@ -879,6 +961,7 @@ function renderCharList(){
       html += '<button type="button" class="char-card'+(c===selectedChar?" sel":"")+'" data-char="'+c.id+'">'
         + '<div class="glyph" style="color:'+c.color+'">'+c.glyph+'</div>'
         + '<div class="cname">'+L(c.name)+'<small>'+L(c.sub)+'</small></div>'
+        + '<div><span class="role-tag">'+L(CHAR_ROLE[c.id])+'</span></div>'
         + '<div class="cdesc">'+L(c.desc)+'</div>'
         + '<div class="stat-rows">'
         +   '<div class="stat-row"><span>'+t("hpLabel")+'</span><span class="stat-bar"><i style="width:'+statPct(c.hp,180)+'%"></i></span></div>'
@@ -1044,7 +1127,8 @@ function snapshotBuild(){
   CAMPAIGN.build={ charId:G.char.id, level:p.level, xp:p.xp, xpNext:p.xpNext, maxHp:p.maxHp,
     cultHpLv:metaChar(G.char.id).hp, cultMastery:metaChar(G.char.id).mastery,
     dmgMul:p.dmgMul, spdMul:p.spdMul, rateMul:p.rateMul, cdMul:p.cdMul, sizeMul:p.sizeMul,
-    crit:p.crit, energyMul:p.energyMul, comboBonusMul:p.comboBonusMul, comboWindow:p.comboWindow, energy:p.energy };
+    crit:p.crit, energyMul:p.energyMul, comboBonusMul:p.comboBonusMul, comboWindow:p.comboWindow, energy:p.energy,
+    charUp:p.charUp||0 };
 }
 function goMap(){
   snapshotBuild();
@@ -1121,7 +1205,7 @@ function newGame(){
     prevPhase:null, time:0, kills:0, shake:0,
     player:{ x:W/2,y:H/2,vx:0,vy:0,r:c.r,hp:Math.round(c.hp*cultHpMul(c.id)),maxHp:Math.round(c.hp*cultHpMul(c.id)),level:1,xp:0,xpNext:6,
       dmgMul:1,spdMul:1,rateMul:1,cdMul:1,sizeMul:1,
-      crit:0.05,energyMul:1,comboBonusMul:1,comboWindow:2.5,energy:35,
+      crit:0.05,energyMul:1,comboBonusMul:1,comboWindow:2.5,energy:35,charUp:0,
       atkCd:0,skillCd:0,iframe:0,shield:0,dashT:0,dashVx:0,dashVy:0,dashDmg:0,dashHit:{},
       face:0,orbAngle:0,orbBoost:0,hitFlash:0,
       nextCrit:false,triStacks:0,triT:0,stillT:0,linBoost:0,rhythmT:0,ultT:0 },
@@ -1142,7 +1226,7 @@ function startChapter(idx){
     p.maxHp+=Math.round(G.char.hp*(0.06*(mNow.hp-(b.cultHpLv||0))+0.02*(mNow.mastery-(b.cultMastery||0))));
     p.dmgMul=b.dmgMul; p.spdMul=b.spdMul; p.rateMul=b.rateMul; p.cdMul=b.cdMul; p.sizeMul=b.sizeMul;
     p.crit=b.crit||0.05; p.energyMul=b.energyMul||1; p.comboBonusMul=b.comboBonusMul||1;
-    p.comboWindow=b.comboWindow||2.5; p.energy=clamp(b.energy||35,0,100);
+    p.comboWindow=b.comboWindow||2.5; p.energy=clamp(b.energy||35,0,100); p.charUp=b.charUp||0;
   }
   p.hp=p.maxHp;
   showScreen("game-screen"); resizeCanvas();
@@ -1169,7 +1253,7 @@ function showChapterIntro(){
   $("ch-kicker").textContent=t("chapterKicker",{n:G.chapter+1});
   $("ch-title").textContent=L(ch.name);
   $("ch-story").innerHTML=renderDlg(STORY[G.chapter].pre);
-  $("ch-tip").textContent=L(ch.tip)+" "+t("zoneTip")+(G.chapter>0?" "+t("healNote"):"");
+  $("ch-tip").textContent=L(ch.tip)+" "+t("ruleWord")+"："+L(CHAPTER_RULES[G.chapter])+" "+t("zoneTip")+(G.chapter>0?" "+t("healNote"):"");
   hideOverlays(); $("chapter-overlay").classList.add("on");
   updateHUD();
 }
@@ -1179,7 +1263,7 @@ $("ch-start").addEventListener("click", function(){
 $("next-chapter").addEventListener("click", function(){
   hideOverlays();
   G.chapter++;
-  var p=G.player; p.hp=Math.min(p.maxHp, p.hp+p.maxHp*0.4);
+  var p=G.player; p.hp=Math.min(p.maxHp, p.hp+p.maxHp*0.5);
   p.x=W/2; p.y=H/2;
   showChapterIntro();
 });
@@ -1196,7 +1280,7 @@ function startWave(){
   setupZones();
   if(G.wave>=ch.waves.length){ spawnBoss(); return; }
   G.spawnQueue=ch.waves[G.wave].slice();
-  G.spawnT=0.4;
+  G.spawnT=0.4; G._correctMarked=false;
   banner(t("bannerWave",{n:G.wave+1}), L(ch.name));
   updateHUD();
 }
@@ -1217,7 +1301,7 @@ function setupZones(){
   if(G.wave%2===1) kinds=[kinds[1],kinds[2],kinds[0]];
   G.zones=kinds.map(function(kind,i){
     var sp=spots[(rot+i*2)%spots.length];
-    return {kind:kind,x:sp.x*W,y:sp.y*H,r:clamp(Math.min(W,H)*0.135,58,94),t:rand(0,6),strikeT:3.4};
+    return {kind:kind,x:sp.x*W,y:sp.y*H,r:clamp(Math.min(W,H)*0.105,44,72),t:rand(0,6),strikeT:3.4};
   });
 }
 function inZone(kind,x,y){
@@ -1239,7 +1323,7 @@ function updateZones(dt){
       p.hp=Math.min(p.maxHp,p.hp+p.maxHp*0.035*dt); zb.labels.push(t("statusEraser"));
     }
     if(z.kind==="redline"&&inside){ zb.spd*=1.35; zb.labels.push(t("statusRedline")); }
-    if(z.kind==="correction"&&inside){ zb.spd*=0.55; zb.rate*=0.8; zb.labels.push(t("statusCorrection")); }
+    if(z.kind==="correction"&&inside){ zb.spd*=0.68; zb.rate*=0.88; zb.labels.push(t("statusCorrection")); }
     if(z.kind==="redpen"){
       z.strikeT-=dt;
       if(inside) zb.labels.push(t("statusRedpen"));
@@ -1247,7 +1331,7 @@ function updateZones(dt){
         z.strikeT=3.4;
         G.effects.push({kind:"ring",x:z.x,y:z.y,r:z.r,t:0.35,max:0.35,color:palette().red});
         G.texts.push({x:z.x,y:z.y,vy:-20,t:0.8,str:"✗",color:palette().red,big:true});
-        if(inside) hurtPlayer(12);
+        if(inside) hurtPlayer(10);
         G.enemies.slice().forEach(function(e){
           if(Math.hypot(e.x-z.x,e.y-z.y)<z.r+e.r)
             dmgEnemy(e,55,0,0,{noCombo:true,noCrit:true,pierceArmor:true});
@@ -1278,8 +1362,8 @@ function spawnPos(){
 }
 function spawnEnemy(type,x,y){
   var base=ETYPES[type], pos=(x!==undefined)?{x:x,y:y}:spawnPos();
-  var scale=1+G.chapter*0.22;
-  var elite=Math.random()<(G.chapter===0?0.05:0.10+G.chapter*0.02);
+  var scale=1+G.chapter*0.19;
+  var elite=Math.random()<(G.chapter===0?0.04:0.08+G.chapter*0.015);
   var affix=elite?["swift","tough","burst"][Math.floor(rand(0,3))]:null;
   var e={ _id:_eid++, type:type,x:pos.x,y:pos.y,vx:0,vy:0,r:base.r*(elite?1.25:1),
     hp:base.hp*scale*(elite?2.3:1),maxHp:base.hp*scale*(elite?2.3:1),
@@ -1290,11 +1374,14 @@ function spawnEnemy(type,x,y){
          : type==="number" ? String(Math.floor(rand(2,10)))
          : type==="proof" ? (Math.random()<0.5?"∵":"∴")
          : type==="blank" ? "___" : "╱" };
+  if(G.chapter===0&&type==="letter"&&G.phase==="fight"&&!G._correctMarked&&!elite){
+    e.correct=true; G._correctMarked=true; /* 本波的金色正确答案 */
+  }
   G.enemies.push(e); return e;
 }
 function spawnBoss(){
   var ch=CHAPTERS[G.chapter];
-  var hp=520+G.chapter*330;
+  var hp=470+G.chapter*295;
   var b={ _id:_eid++, type:"boss",x:W/2,y:Math.max(185,H*0.3),vx:0,vy:0,r:42+G.chapter*3,hp:hp,maxHp:hp,
     spd:66+G.chapter*6,dmg:20,xp:12,t:0,state:"chase",stateT:2.6,pattern:0,hitFlash:0,orbCd:0,shielded:false,mvx:0,mvy:0,
     elite:false,affix:null,armorBroken:0,vulnT:0,slowT:0,stunT:0,revealed:true,healT:0,enraged:false,
@@ -1458,7 +1545,11 @@ var AIM_PROFILE={
   linear:  {range:350,speed:0,  skillRange:323,scale:true},
   parabola:{range:440,speed:0,  skillRange:450,lob:true},
   sin:     {range:480,speed:470,skillRange:224},
-  circeq:  {range:460,speed:520,skillRange:96}
+  circeq:  {range:460,speed:520,skillRange:96},
+  parallel:{range:470,speed:560,skillRange:260},
+  abs:     {range:440,speed:540,skillRange:155},
+  sqrt:    {range:470,speed:580,skillRange:280},
+  exp:     {range:520,speed:420,skillRange:420}
 };
 function aimProfile(){ return AIM_PROFILE[G.char.id]; }
 function atkRange(){ var pr=aimProfile(); return pr.range*(pr.scale?G.player.sizeMul:1); }
@@ -1496,6 +1587,7 @@ function autoTarget(forSkill){
     if(e.hp<=0) return;
     var d=dist(p,e), score=d/range;
     if(e.hp<=baseDmg()) score-=0.16;                    /* 能一发收割的优先 */
+    if(e.correct) score-=0.09;                          /* 金色正确答案优先 */
     if(e.type==="proof") score-=0.13;                   /* 先拆加盾的 */
     if(e.elite) score-=0.07;
     if(e.type==="boss") score-=0.05;
@@ -1603,8 +1695,9 @@ function addProj(o){ G.projs.push(o); }
 function comboMul(){ return 1+Math.min(G.combo,60)*0.008*G.player.comboBonusMul; }
 function baseDmg(){
   var p=G.player,mul=G.char.dmg*p.dmgMul*cultAtkMul()*comboMul()*(G.zoneBuff?G.zoneBuff.dmg:1);
-  if(G.char.id==="square") mul*=1+Math.min(p.stillT,3)*0.10;
+  if(G.char.id==="square") mul*=1+Math.min(p.stillT,3+(p.charUp||0))*0.10;
   if(G.char.id==="sin" && (p.rhythmT%5)<1.2) mul*=1.4;
+  if(G.char.id==="abs" && p.hp<p.maxHp*0.5) mul*=1.35+0.15*(p.charUp||0); /* 越负越强 */
   return mul;
 }
 function gainEnergy(n){
@@ -1617,8 +1710,8 @@ function gainEnergy(n){
 function registerHit(){
   var p=G.player;
   G.combo++; G.comboT=p.comboWindow;
-  gainEnergy(G._src==="ult"?0.35:0.9);
-  if(G.char.id==="triangle"){ p.triStacks=Math.min(10,p.triStacks+1); p.triT=2; }
+  gainEnergy(G._src==="ult"?0.35:1.05);
+  if(G.char.id==="triangle"){ p.triStacks=Math.min(10+5*(p.charUp||0),p.triStacks+1); p.triT=2; }
   if(G._src==="skill") G._skillHits=(G._skillHits||0)+1;
 }
 function dmgEnemy(e,amount,kx,ky,opts){
@@ -1629,12 +1722,24 @@ function dmgEnemy(e,amount,kx,ky,opts){
   if(e.type==="number"&&e.armorBroken<=0&&!opts.pierceArmor&&G._src!=="skill"&&G._src!=="ult")
     amt*=0.62;                                                /* number armor: skills/ults break it */
   if(e.vulnT>0) amt*=1.5;                                     /* blank/aux exposed window */
+  if(e.type==="boss"&&G.chapter===4) amt*=1+stampCount()*0.05; /* 印记对标准答案加伤 */
+  var breakingArmor=e.type==="number"&&e.armorBroken<=0&&(G._src==="skill"||G._src==="ult"||opts.pierceArmor);
   var crit=!!opts.crit;
   if(p.nextCrit&&!opts.noCrit){ crit=true; p.nextCrit=false; }
   else if(!crit&&!opts.noCrit&&Math.random()<p.crit) crit=true;
   if(crit) amt*=1.8;
   if(e.type==="number"&&(G._src==="skill"||G._src==="ult"||opts.pierceArmor)) e.armorBroken=4;
   e.hp-=amt; e.hitFlash=0.12;
+  if(breakingArmor&&G.chapter===2&&!G._chainBoom){ /* 计算题规则：破甲进位爆炸 */
+    G._chainBoom=true;
+    G.effects.push({kind:"ring",x:e.x,y:e.y,r:112,t:0.35,max:0.35,color:palette().gold});
+    G.texts.push({x:e.x,y:e.y-e.r-16,vy:-36,t:0.9,str:t("carryBoom"),color:palette().gold,big:true});
+    G.enemies.slice().forEach(function(o){
+      if(o!==e&&o.hp>0&&dist(e,o)<112+o.r)
+        dmgEnemy(o,baseDmg()*0.95,0,0,{noCombo:true,noCrit:true,pierceArmor:true});
+    });
+    G._chainBoom=false; SFX.boom();
+  }
   if(kx){ e.vx+=kx; e.vy+=ky; }
   if(!opts.noCombo) registerHit();
   G.texts.push({x:e.x+rand(-8,8),y:e.y-e.r-4,vy:-46,t:0.7,
@@ -1645,7 +1750,18 @@ function dmgEnemy(e,amount,kx,ky,opts){
 }
 function killEnemy(e){
   G.kills++;
-  gainEnergy(4);
+  gainEnergy(5);
+  var p=G.player;
+  if(e.correct){ /* 选择题规则：正确答案回血+能量 */
+    p.hp=Math.min(p.maxHp,p.hp+p.maxHp*0.08); gainEnergy(10);
+    G.texts.push({x:e.x,y:e.y-e.r-20,vy:-38,t:1.1,str:t("correctHit"),color:palette().gold,big:true});
+    updateHUD();
+  }
+  if(e.type==="proof"&&G.chapter===3){ /* 证明题规则：护盾转移 */
+    p.shield=Math.max(p.shield,1.5);
+    G.texts.push({x:p.x,y:p.y-p.r-20,vy:-34,t:1,str:t("proofShield"),color:G.char.color,big:true});
+  }
+  if(G.char.id==="sqrt") p.skillCd=Math.max(0,p.skillCd-0.5); /* 化简：击杀缩冷却 */
   if(e.elite) gainInk(1,e.x,e.y-e.r-18);
   if(e.affix==="burst"){
     if(!G.pendingBooms) G.pendingBooms=[];
@@ -1683,7 +1799,7 @@ function onBossDown(){
 function hurtPlayer(amount){
   var p=G.player;
   if(p.iframe>0||p.shield>0||G.phase==="over"||G.phase==="win") return;
-  p.hp-=amount; p.iframe=0.7; p.hitFlash=0.25; G.shake=Math.max(G.shake,6);
+  p.hp-=amount; p.iframe=0.85; p.hitFlash=0.25; G.shake=Math.max(G.shake,6);
   SFX.hurt(); updateHUD();
   if(p.hp<=0){ p.hp=0; endRun(false); }
 }
@@ -1707,27 +1823,27 @@ function endRun(won){
 }
 
 function doAttack(){
-  var p=G.player,c=G.char,a=aimAngle(),dmg=baseDmg(),sz=p.sizeMul;
+  var p=G.player,c=G.char,a=aimAngle(),dmg=baseDmg(),sz=p.sizeMul,cu=p.charUp||0;
   p.face=a;
   switch(c.id){
     case "point":
       addProj({x:p.x,y:p.y,vx:Math.cos(a)*640,vy:Math.sin(a)*640,r:5*sz,dmg:dmg,life:0.8,pierce:p.nextCrit,color:c.color}); break;
     case "segment": {
-      var reach=102*sz;
+      var reach=102*sz*(1+0.18*cu), segA=1.15+0.12*cu;
       G.effects.push({kind:"arc",x:p.x,y:p.y,a:a,r:reach,t:0.18,max:0.18,color:c.color});
       G.enemies.slice().forEach(function(e){
-        if(dist(p,e)<reach+e.r && Math.abs(angDiff(Math.atan2(e.y-p.y,e.x-p.x),a))<1.15)
+        if(dist(p,e)<reach+e.r && Math.abs(angDiff(Math.atan2(e.y-p.y,e.x-p.x),a))<segA)
           dmgEnemy(e,dmg,Math.cos(a)*260,Math.sin(a)*260);
       }); break; }
     case "circle":
-      addProj({x:p.x,y:p.y,vx:Math.cos(a)*450,vy:Math.sin(a)*450,r:12*sz,dmg:dmg,life:2.2,bounce:3,color:c.color}); break;
+      addProj({x:p.x,y:p.y,vx:Math.cos(a)*450,vy:Math.sin(a)*450,r:12*sz,dmg:dmg,life:2.2,bounce:3+2*cu,color:c.color}); break;
     case "triangle":
       addProj({x:p.x,y:p.y,vx:Math.cos(a)*720,vy:Math.sin(a)*720,r:6*sz,dmg:dmg,life:0.9,pierce:true,color:c.color}); break;
     case "square":
       addProj({x:p.x,y:p.y,vx:Math.cos(a)*350,vy:Math.sin(a)*350,r:15*sz,dmg:dmg,life:1.4,knock:340,color:c.color}); break;
     case "linear": {
       var len=350*sz, ex=p.x+Math.cos(a)*len, ey=p.y+Math.sin(a)*len;
-      var boosted=p.linBoost>0, beamW=(boosted?30:15)*sz, beamDmg=dmg*(boosted?1.45:1);
+      var boosted=p.linBoost>0, beamW=(boosted?30:15)*sz*(1+0.45*cu), beamDmg=dmg*(boosted?1.45:1);
       G.effects.push({kind:"beam",x:p.x,y:p.y,x2:ex,y2:ey,t:0.16,max:0.16,color:c.color});
       G.enemies.slice().forEach(function(e){
         var tproj=clamp(((e.x-p.x)*Math.cos(a)+(e.y-p.y)*Math.sin(a)),0,len);
@@ -1737,13 +1853,28 @@ function doAttack(){
     case "parabola": {
       var tp=aimPoint(), dd=Math.min(440,Math.hypot(tp.x-p.x,tp.y-p.y));
       var tx=p.x+Math.cos(a)*dd, ty=p.y+Math.sin(a)*dd;
-      addProj({kind:"lob",x:p.x,y:p.y,sx:p.x,sy:p.y,tx:tx,ty:ty,t:0,dur:0.45+dd/900,r:9,dmg:dmg*(0.85+dd/440*0.6),aoe:88*sz,life:2,color:c.color}); break; }
-    case "sin":
-      [-0.16,0,0.16].forEach(function(off){
-        addProj({kind:"wave",x:p.x,y:p.y,vx:Math.cos(a+off)*470,vy:Math.sin(a+off)*470,r:7*sz,dmg:dmg*0.75,life:1.5,phase:rand(0,6),baseA:a+off,color:c.color});
-      }); break;
+      addProj({kind:"lob",x:p.x,y:p.y,sx:p.x,sy:p.y,tx:tx,ty:ty,t:0,dur:0.45+dd/900,r:9,dmg:dmg*(0.85+dd/440*0.6),aoe:88*sz*(1+0.22*cu),life:2,color:c.color}); break; }
+    case "sin": {
+      var offs=cu>=1?[-0.32,-0.16,0,0.16,0.32]:[-0.16,0,0.16];
+      offs.forEach(function(off){
+        addProj({kind:"wave",x:p.x,y:p.y,vx:Math.cos(a+off)*470,vy:Math.sin(a+off)*470,r:7*sz,dmg:dmg*(0.75+0.07*cu),life:1.5,phase:rand(0,6),baseA:a+off,color:c.color});
+      }); break; }
     case "circeq":
       addProj({x:p.x,y:p.y,vx:Math.cos(a)*520,vy:Math.sin(a)*520,r:7*sz,dmg:dmg,life:1.1,color:c.color}); break;
+    case "parallel": {
+      var nShots=2+cu, pxv=-Math.sin(a), pyv=Math.cos(a);
+      for(var pi=0;pi<nShots;pi++){
+        var off=(pi-(nShots-1)/2)*13;
+        addProj({x:p.x+pxv*off,y:p.y+pyv*off,vx:Math.cos(a)*560,vy:Math.sin(a)*560,r:6*sz,dmg:dmg*(nShots>2?0.85:1),life:0.9,color:c.color});
+      } break; }
+    case "abs":
+      [-0.2,0.2].forEach(function(off){
+        addProj({x:p.x,y:p.y,vx:Math.cos(a+off)*540,vy:Math.sin(a+off)*540,r:7*sz,dmg:dmg,life:0.95,color:c.color});
+      }); break;
+    case "sqrt":
+      addProj({x:p.x,y:p.y,vx:Math.cos(a)*580,vy:Math.sin(a)*580,r:7*sz,dmg:dmg,life:1.05,split:2+cu,color:c.color}); break;
+    case "exp":
+      addProj({kind:"exp",x:p.x,y:p.y,vx:Math.cos(a)*420,vy:Math.sin(a)*420,r:8*sz,dmg:dmg*(1+0.12*cu),life:1.45,grow:1.5+0.35*cu,color:c.color}); break;
   }
   SFX.shoot();
 }
@@ -1753,12 +1884,12 @@ function startDash(vx,vy,dur,dmg){
   p.dashT=dur; p.dashVx=vx; p.dashVy=vy; p.dashDmg=dmg; p.dashHit={};
 }
 function useSkill(){
-  var p=G.player,c=G.char;
+  var p=G.player,c=G.char,cu=p.charUp||0;
   if(p.skillCd>0) return;
   var a=aimAngle(true), dmg=baseDmg(), sz=p.sizeMul;
-  /* 连招：15 连击消耗强化技能 */
-  if(G.combo>=15){
-    G.combo-=15; dmg*=1.6; sz*=1.15;
+  /* 连招：12 连击消耗强化技能 */
+  if(G.combo>=12){
+    G.combo-=12; dmg*=1.6; sz*=1.15;
     G.texts.push({x:p.x,y:p.y-p.r-24,vy:-36,t:1,str:t("empowered"),color:palette().gold,big:true});
   }
   p.skillCd=c.skillCd*p.cdMul*cultCdMul(); p.face=a;
@@ -1768,7 +1899,7 @@ function useSkill(){
     case "point": {
       G.effects.push({kind:"ring",x:p.x,y:p.y,r:26,t:0.3,max:0.3,color:c.color});
       p.x=clamp(p.x+Math.cos(a)*185,26,W-26); p.y=clamp(p.y+Math.sin(a)*185,26,H-26);
-      p.iframe=Math.max(p.iframe,0.55); p.nextCrit=true;
+      p.iframe=Math.max(p.iframe,0.55+0.25*cu); p.nextCrit=true;
       G.effects.push({kind:"ring",x:p.x,y:p.y,r:26,t:0.3,max:0.3,color:c.color}); break; }
     case "segment": {
       var reach=140*sz;
@@ -1784,9 +1915,9 @@ function useSkill(){
       startDash(Math.cos(a)*640,Math.sin(a)*640,0.42,dmg*1.7); break;
     case "triangle":
       p.iframe=Math.max(p.iframe,0.4);
-      startDash(Math.cos(a)*880,Math.sin(a)*880,0.3,dmg*1.9); break;
+      startDash(Math.cos(a)*880,Math.sin(a)*880,0.3,dmg*1.9*(1+0.35*cu)); break;
     case "square": {
-      p.shield=Math.max(p.shield,2.6);
+      p.shield=Math.max(p.shield,2.6+0.5*cu);
       var reach2=165*sz;
       G.effects.push({kind:"ring",x:p.x,y:p.y,r:reach2,t:0.35,max:0.35,color:c.color});
       G.enemies.slice().forEach(function(e){
@@ -1813,7 +1944,26 @@ function useSkill(){
       } break; }
     case "circeq":
       p.orbBoost=6; break;
+    case "parallel":
+      p.iframe=Math.max(p.iframe,0.35);
+      startDash(Math.cos(a)*780,Math.sin(a)*780,0.3,dmg*1.6); break;
+    case "abs": {
+      p.shield=Math.max(p.shield,2.2);
+      var novaR=155*sz;
+      G.effects.push({kind:"ring",x:p.x,y:p.y,r:novaR,t:0.35,max:0.35,color:c.color});
+      G.enemies.slice().forEach(function(e){
+        if(dist(p,e)<novaR+e.r){
+          var ea=Math.atan2(e.y-p.y,e.x-p.x);
+          dmgEnemy(e,dmg*2.1,Math.cos(ea)*430,Math.sin(ea)*430);
+        }
+      }); break; }
+    case "sqrt":
+      p.iframe=Math.max(p.iframe,0.4);
+      startDash(Math.cos(a)*840,Math.sin(a)*840,0.32,dmg*1.9); break;
+    case "exp":
+      addProj({kind:"exp",x:p.x,y:p.y,vx:Math.cos(a)*460,vy:Math.sin(a)*460,r:14*sz,dmg:dmg*2.7,life:1.6,grow:1.9,pierce:true,pierceArmor:true,color:c.color}); break;
   }
+  if(c.id==="point") p.skillCd*=Math.pow(0.78,cu);
   if(c.id==="segment"&&(G._skillHits||0)>=3){
     p.skillCd*=0.45; p.shield=Math.max(p.shield,1.2);
   }
@@ -1901,6 +2051,32 @@ function useUlt(){
       p.orbBoost=6; p.ultT=6;
       G.effects.push({kind:"ring",x:p.x,y:p.y,r:Math.min(W,H)*0.42,t:0.5,max:0.5,color:c.color});
       break;
+    case "parallel":
+      for(var ri=0;ri<7;ri++){
+        var ry=H*(ri+0.5)/7;
+        G.effects.push({kind:"beam",x:0,y:ry,x2:W,y2:ry,t:0.45,max:0.45,color:c.color});
+        G.enemies.slice().forEach(function(e){
+          if(Math.abs(e.y-ry)<44+e.r) dmgEnemy(e,dmg*3,0,e.y<ry?-320:320,{pierceArmor:true});
+        });
+      } break;
+    case "abs":
+      [a-0.62,a+0.62].forEach(function(ba){
+        var ex2=p.x+Math.cos(ba)*1100, ey2=p.y+Math.sin(ba)*1100;
+        G.effects.push({kind:"beam",x:p.x,y:p.y,x2:ex2,y2:ey2,t:0.45,max:0.45,color:c.color});
+        G.enemies.slice().forEach(function(e){
+          var tp=clamp((e.x-p.x)*Math.cos(ba)+(e.y-p.y)*Math.sin(ba),0,1100);
+          var qx=p.x+Math.cos(ba)*tp, qy=p.y+Math.sin(ba)*tp;
+          if(Math.hypot(e.x-qx,e.y-qy)<56+e.r) dmgEnemy(e,dmg*3.6,Math.cos(ba)*300,Math.sin(ba)*300,{pierceArmor:true});
+        });
+      }); break;
+    case "sqrt":
+      for(var si2=0;si2<14;si2++){ var sa=si2/14*Math.PI*2;
+        addProj({x:p.x,y:p.y,vx:Math.cos(sa)*540,vy:Math.sin(sa)*540,r:8*sz,dmg:dmg*1.15,life:1.15,split:2,pierceArmor:true,color:c.color}); }
+      break;
+    case "exp":
+      for(var ei=0;ei<12;ei++){ var ea2=ei/12*Math.PI*2;
+        addProj({kind:"exp",x:p.x,y:p.y,vx:Math.cos(ea2)*430,vy:Math.sin(ea2)*430,r:9*sz,dmg:dmg*1.3,life:1.55,grow:1.7,pierceArmor:true,color:c.color}); }
+      break;
   }
   G._src=null;
   updateHUD();
@@ -1909,7 +2085,7 @@ function useUlt(){
 /* ================= leveling ================= */
 function gainXp(n){
   var p=G.player; p.xp+=n;
-  while(p.xp>=p.xpNext){ p.xp-=p.xpNext; p.level++; p.xpNext=6+p.level*4; G.pendingLevels++; }
+  while(p.xp>=p.xpNext){ p.xp-=p.xpNext; p.level++; p.xpNext=5+p.level*3; G.pendingLevels++; }
   if(G.pendingLevels>0 && (G.phase==="fight"||G.phase==="boss")) openLevelUp();
   updateHUD();
 }
@@ -1917,8 +2093,12 @@ function openLevelUp(){
   G.prevPhase=G.phase; G.phase="levelup";
   $("levelup-title").textContent=t("levelUpTitle",{n:G.player.level});
   var pool=UPGRADES.slice(), picks=[];
-  while(picks.length<3){ picks.push(pool.splice(Math.floor(rand(0,pool.length)),1)[0]); }
-  $("upgrade-grid").innerHTML=picks.map(function(u){
+  var sig=(G.player.charUp||0)<3?CHAR_UPGRADES[G.char.id]:null;
+  while(picks.length<(sig?2:3)){ picks.push(pool.splice(Math.floor(rand(0,pool.length)),1)[0]); }
+  var sigHtml=sig?'<button type="button" class="upgrade-card" data-up="charup" style="border-color:var(--red)">'
+    +'<div class="u-glyph">'+sig.glyph+'</div><div class="u-name">'+t("charUpWord")+' · '+L(sig.name)+'</div>'
+    +'<div class="u-desc">'+L(sig.desc)+'</div></button>':"";
+  $("upgrade-grid").innerHTML=sigHtml+picks.map(function(u){
     return '<button type="button" class="upgrade-card" data-up="'+u.id+'">'
       +'<div class="u-glyph">'+u.glyph+'</div><div class="u-name">'+L(u.name)+'</div>'
       +'<div class="u-desc">'+L(u.desc)+'</div></button>';
@@ -1940,6 +2120,7 @@ function applyUpgrade(id){
   else if(id==="crit") p.crit+=0.14;
   else if(id==="energy") p.energyMul*=1.35;
   else if(id==="combo"){ p.comboWindow+=1.2; p.comboBonusMul*=2; }
+  else if(id==="charup") p.charUp=(p.charUp||0)+1;
   gainInk(1,p.x,p.y-p.r-34);
   G.pendingLevels--;
   if(G.pendingLevels>0){ openLevelUp(); }
@@ -1951,6 +2132,10 @@ function applyUpgrade(id){
   updateHUD();
 }
 
+function orbiterCount(){
+  var p=G.player;
+  return p.ultT>0?16:(p.orbBoost>0?6:3)+(p.charUp||0);
+}
 /* ================= update ================= */
 function update(dt){
   if(!G) return;
@@ -1999,6 +2184,7 @@ function update(dt){
     var spd=c.spd*p.spdMul*G.zoneBuff.spd;
     p.x+=mx*spd*dt; p.y+=my*spd*dt;
     if(ml>0.1 && !currentLock() && !manualAimActive()) p.face=Math.atan2(my,mx);
+    p.moving=ml>0.12;
     if(ml<0.12) p.stillT+=dt; else p.stillT=Math.max(0,p.stillT-dt*2.2);
     if(Math.abs(mx)>0.32&&Math.abs(my)>0.32) p.linBoost=1.6;
   }
@@ -2019,13 +2205,15 @@ function update(dt){
     if(canFire){
       doAttack();
       var effRate=c.rate*p.rateMul*G.zoneBuff.rate*(1+p.triStacks*0.02);
+      if(c.id==="parallel"&&p.moving) effRate*=1.2;
+      if(c.id==="exp") effRate*=1+Math.min(G.combo,50)*0.008;
       p.atkCd=1/effRate;
     }
   }
 
   /* --- circeq orbiters --- */
   if(c.id==="circeq"){
-    var count=p.ultT>0?16:(p.orbBoost>0?6:3);
+    var count=orbiterCount();
     var radius=p.ultT>0?Math.min(W,H)*0.42:(p.orbBoost>0?96:56)*p.sizeMul;
     for(var oi=0;oi<count;oi++){
       var oa=p.orbAngle+oi/count*Math.PI*2;
@@ -2043,7 +2231,7 @@ function update(dt){
   /* --- spawning --- */
   if(G.spawnQueue.length){
     G.spawnT-=dt;
-    if(G.spawnT<=0){ spawnEnemy(G.spawnQueue.shift()); G.spawnT=0.55; updateHUD(); }
+    if(G.spawnT<=0){ spawnEnemy(G.spawnQueue.shift()); G.spawnT=0.62; updateHUD(); }
   }
 
   /* --- proof shield auras --- */
@@ -2079,7 +2267,15 @@ function update(dt){
         if(e.stateT<=0){ e.state="dash"; e.stateT=0.55; }
       }else{
         vx=e.dashDir*430; vy=0;
-        if(e.stateT<=0){ e.state="chase"; e.stateT=rand(1.4,2.4); e.vulnT=1.2; /* exposed after dashing */ }
+        if(Math.abs(p.y-e.y)<e.r+p.r+6&&Math.abs(p.x-e.x)<e.r+p.r+6) e._dashHit=true;
+        if(e.stateT<=0){
+          e.state="chase"; e.stateT=rand(1.4,2.4); e.vulnT=1.2; /* exposed after dashing */
+          if(G.chapter===1&&!e._dashHit&&dist(e,p)<280){ /* 贴身躲开冲刺 */
+            e.vulnT=1.8; gainEnergy(6);
+            G.texts.push({x:e.x,y:e.y-e.r-14,vy:-34,t:0.9,str:t("dodged"),color:palette().gold,big:true});
+          }
+          e._dashHit=false;
+        }
       }
     }
     else if(e.type==="aux"){
@@ -2144,6 +2340,10 @@ function update(dt){
       }
       return true;
     }
+    if(pr.kind==="exp"){ /* 指数成长：越飞越快越大越疼 */
+      var gf=1+dt*(pr.grow||1.5);
+      pr.vx*=gf; pr.vy*=gf; pr.dmg*=1+dt*1.05; pr.r=Math.min(17,pr.r+dt*7);
+    }
     if(pr.kind==="wave"){
       pr.phase+=dt*11;
       var px=-Math.sin(pr.baseA), py=Math.cos(pr.baseA);
@@ -2163,20 +2363,38 @@ function update(dt){
       if(Math.hypot(e.x-pr.x,e.y-pr.y)<e.r+pr.r){
         var ka=Math.atan2(pr.vy,pr.vx), knock=pr.knock||110;
         dmgEnemy(e,pr.dmg,Math.cos(ka)*knock,Math.sin(ka)*knock,{pierceArmor:!!pr.pierceArmor});
-        if(pr.bounce!==undefined){ pr.vx*=-0.9; pr.vy*=-0.9; pr.bounce--; pr.dmg*=1.25; if(pr.bounce<0)dead=true; }
+        if(pr.split>0){ /* 根号分裂：碎片追打最近的敌人 */
+          if(!G._pendingProjs) G._pendingProjs=[];
+          var others=G.enemies.filter(function(o){ return o!==e&&o.hp>0; })
+            .sort(function(x,y){ return dist(e,x)-dist(e,y); });
+          for(var spi=0;spi<pr.split;spi++){
+            var tgt=others[spi], sa2=tgt?Math.atan2(tgt.y-e.y,tgt.x-e.x):ka+(spi-(pr.split-1)/2)*0.8;
+            G._pendingProjs.push({x:e.x,y:e.y,vx:Math.cos(sa2)*520,vy:Math.sin(sa2)*520,
+              r:5,dmg:pr.dmg*0.55,life:0.6,color:pr.color});
+          }
+          dead=true;
+        }
+        else if(pr.bounce!==undefined){ pr.vx*=-0.9; pr.vy*=-0.9; pr.bounce--; pr.dmg*=1.25; if(pr.bounce<0)dead=true; }
         else if(!pr.pierce) dead=true;
         else { if(!pr._hit)pr._hit={}; if(pr._hit[e._id])return; pr._hit[e._id]=1; }
       }
     });
     return !dead;
   });
+  if(G._pendingProjs){ G.projs=G.projs.concat(G._pendingProjs); G._pendingProjs=null; }
   G.enemies=G.enemies.filter(function(e){ return e.hp>0; });
 
   /* --- enemy projectiles --- */
   G.eprojs=G.eprojs.filter(function(pr){
     pr.life-=dt; pr.x+=pr.vx*dt; pr.y+=pr.vy*dt;
     if(pr.life<=0||pr.x<-30||pr.x>W+30||pr.y<-30||pr.y>H+30) return false;
-    if(Math.hypot(p.x-pr.x,p.y-pr.y)<p.r+pr.r){ hurtPlayer(pr.dmg); return false; }
+    var pd=Math.hypot(p.x-pr.x,p.y-pr.y);
+    if(pd<p.r+pr.r){ hurtPlayer(pr.dmg); return false; }
+    if(!pr.grazed&&pd<p.r+32){ /* 擦弹：贴身躲开攒大招能量 */
+      pr.grazed=true; gainEnergy(2.2);
+      G.comboT=Math.max(G.comboT,1.2);
+      G.parts.push({x:pr.x,y:pr.y,vx:rand(-40,40),vy:rand(-60,-10),t:0.35,r:3,color:palette().gold});
+    }
     return true;
   });
 
@@ -2184,7 +2402,7 @@ function update(dt){
   G.orbs=G.orbs.filter(function(o){
     o.t+=dt;
     var d=dist(o,p);
-    if(d<130){ var a=Math.atan2(p.y-o.y,p.x-o.x), s=560*(1-d/160)+160;
+    if(d<165){ var a=Math.atan2(p.y-o.y,p.x-o.x), s=560*(1-d/195)+160;
       o.vx=Math.cos(a)*s; o.vy=Math.sin(a)*s; }
     else { o.vx*=0.94; o.vy*=0.94; }
     o.x+=o.vx*dt; o.y+=o.vy*dt;
@@ -2464,6 +2682,7 @@ function drawExamSheet(g,pal,ch){
   g.font="12px "+SERIF; g.fillStyle=pal.printSoft;
   g.fillText(LANG==="zh"?"（考试时间：90 分钟　满分：100 分）":"(Time: 90 minutes · Full marks: 100)",cx,py+73);
   if(wide){
+    g.save(); g.globalAlpha=0.72;
     /* 注意事项 (left) + score table (right), like the real thing */
     g.textAlign="left"; g.font="10.5px "+SERIF;
     g.fillText(LANG==="zh"?"注意事项：1. 答题前填写姓名、班级、考号。":"Notes: 1. Fill in name, class and number first.",x0,py+26);
@@ -2485,6 +2704,7 @@ function drawExamSheet(g,pal,ch){
     g.fillText(LANG==="zh"?"得分":"Score",tx+colW[0]/2,ty+34);
     g.fillStyle=pal.red; g.font="bold 12px "+SERIF;
     g.fillText("✓",hlx+colW[ch+1]/2,ty+34);
+    g.restore();
   }
   /* header rule + chapter heading */
   g.strokeStyle=pal.printSoft; g.lineWidth=1.3;
@@ -2525,6 +2745,7 @@ function drawExamSheet(g,pal,ch){
     if(!colCounts[c]) return 0;
     return clamp((bottom-top-colTotals[c])/colCounts[c],0,52);
   });
+  g.save(); g.globalAlpha=0.4; /* 题目保留，但退成背景，不抢视线 */
   exam.blocks.forEach(function(block,bi){
     var col=bi<split?0:1, idx=col===0?bi:bi-split;
     var bx=x0+col*(colW+gap);
@@ -2535,10 +2756,11 @@ function drawExamSheet(g,pal,ch){
     if(by+meas.h>bottom+16) return; /* ran off the page: print stops, like paper */
     drawBlock(g,pal,block,bi+1,bx,by,colW,meas);
   });
+  g.restore();
   /* red-pen marks from the last grading */
   exam.marks.forEach(function(mk){
     var mx=x0+mk.fx*(x1-x0), my=top+mk.fy*(bottom-top);
-    g.save(); g.strokeStyle=pal.red; g.fillStyle=pal.red; g.globalAlpha=0.85;
+    g.save(); g.strokeStyle=pal.red; g.fillStyle=pal.red; g.globalAlpha=0.42;
     g.lineWidth=2.4; g.lineCap="round"; g.lineJoin="round";
     if(mk.type==="check"){
       g.beginPath(); g.moveTo(mx-13,my); g.lineTo(mx-4,my+10); g.lineTo(mx+16,my-15); g.stroke();
@@ -2613,9 +2835,14 @@ function drawShapeGlyph(id,x,y,r,color,face,t){
   else if(id==="triangle"){ ctx.rotate(face+Math.PI/2); ctx.beginPath();
     ctx.moveTo(0,-r*1.2); ctx.lineTo(r*1.05,r*0.85); ctx.lineTo(-r*1.05,r*0.85); ctx.closePath(); ctx.stroke(); }
   else if(id==="square"){ ctx.rotate(Math.sin(t*1.4)*0.07); ctx.strokeRect(-r*0.92,-r*0.92,r*1.84,r*1.84); }
+  else if(id==="parallel"){ ctx.rotate(face);
+    [-r*0.48,r*0.48].forEach(function(oy){
+      ctx.beginPath(); ctx.moveTo(-r*1.25,oy); ctx.lineTo(r*1.25,oy); ctx.stroke();
+      ctx.beginPath(); ctx.arc(-r*1.25,oy,3,0,Math.PI*2); ctx.arc(r*1.25,oy,3,0,Math.PI*2); ctx.fill();
+    }); }
   else{
     ctx.font="700 "+Math.round(r*1.15)+"px Caveat, cursive"; ctx.textAlign="center"; ctx.textBaseline="middle";
-    var label={linear:"y=kx",parabola:"y=x²",sin:"y=sinx",circeq:"x²+y²=r²"}[id];
+    var label={linear:"y=kx",parabola:"y=x²",sin:"y=sinx",circeq:"x²+y²=r²",abs:"|x|",sqrt:"√x",exp:"y=2ˣ"}[id];
     ctx.fillText(label,0,1);
     ctx.globalAlpha=0.35; ctx.beginPath(); ctx.arc(0,0,r*1.25,0,Math.PI*2); ctx.stroke(); ctx.globalAlpha=1;
   }
@@ -2630,8 +2857,8 @@ function drawAimGuide(pal){
   ctx.save();
   ctx.strokeStyle=skillAim.active?pal.red:c.color;
   ctx.fillStyle=skillAim.active?pal.red:c.color;
-  ctx.globalAlpha=strong?0.9:0.42;
-  ctx.lineWidth=skillAim.active?3:2.2; ctx.lineCap="round";
+  ctx.globalAlpha=strong?0.72:0.26;
+  ctx.lineWidth=skillAim.active?3:1.8; ctx.lineCap="round";
   var sz=p.sizeMul;
   /* 不画射程大圈——锁定谁就框谁，一眼看清自动瞄准在打谁。 */
   function reticle(x,y,r){
@@ -2642,12 +2869,12 @@ function drawAimGuide(pal){
     ctx.stroke();
   }
   if(c.id==="segment"){
-    var reach=skillAim.active?skillRange():atkRange();
+    var reach=skillAim.active?skillRange():atkRange(), segA2=1.15+0.12*(p.charUp||0);
     ctx.setLineDash([6,6]);
-    ctx.beginPath(); ctx.arc(p.x,p.y,reach,a-1.15,a+1.15); ctx.stroke();
+    ctx.beginPath(); ctx.arc(p.x,p.y,reach,a-segA2,a+segA2); ctx.stroke();
     ctx.beginPath();
-    ctx.moveTo(p.x,p.y); ctx.lineTo(p.x+Math.cos(a-1.15)*reach,p.y+Math.sin(a-1.15)*reach);
-    ctx.moveTo(p.x,p.y); ctx.lineTo(p.x+Math.cos(a+1.15)*reach,p.y+Math.sin(a+1.15)*reach);
+    ctx.moveTo(p.x,p.y); ctx.lineTo(p.x+Math.cos(a-segA2)*reach,p.y+Math.sin(a-segA2)*reach);
+    ctx.moveTo(p.x,p.y); ctx.lineTo(p.x+Math.cos(a+segA2)*reach,p.y+Math.sin(a+segA2)*reach);
     ctx.stroke(); ctx.setLineDash([]);
     reticle(p.x+Math.cos(a)*reach,p.y+Math.sin(a)*reach,9);
   }else if(c.id==="linear"){
@@ -2770,11 +2997,11 @@ function draw(){
       ctx.fillStyle="rgba(0,0,0,.14)"; ctx.fillRect(-z.r*0.95+3,-z.r*0.72+4,z.r*1.9,z.r*1.44);
       ctx.fillStyle="#fffdf0"; ctx.fillRect(-z.r*0.95,-z.r*0.72,z.r*1.9,z.r*1.44);
       ctx.strokeStyle=pal.line; ctx.lineWidth=1.2; ctx.strokeRect(-z.r*0.95,-z.r*0.72,z.r*1.9,z.r*1.44);
-      ctx.strokeStyle="rgba(120,150,200,.5)"; ctx.lineWidth=1;
+      ctx.strokeStyle="rgba(120,150,200,.32)"; ctx.lineWidth=1;
       for(var ly=-z.r*0.45;ly<z.r*0.7;ly+=17){
         ctx.beginPath(); ctx.moveTo(-z.r*0.88,ly); ctx.lineTo(z.r*0.88,ly); ctx.stroke();
       }
-      ctx.fillStyle="rgba(70,70,80,.75)"; ctx.font="15px Caveat,cursive"; ctx.textAlign="left"; ctx.textBaseline="middle";
+      ctx.fillStyle="rgba(70,70,80,.45)"; ctx.font="14px Caveat,cursive"; ctx.textAlign="left"; ctx.textBaseline="middle";
       ctx.fillText("x²-4x+3=0",-z.r*0.8,-z.r*0.32);
       ctx.fillText("(x-1)(x-3)=0",-z.r*0.72,-z.r*0.02);
       ctx.fillText("x₁=1, x₂=3 ✓",-z.r*0.8,z.r*0.3);
@@ -2856,16 +3083,16 @@ function draw(){
     }
     /* 标签牌 */
     var label=(buff?"▲ ":"▼ ")+L(ZONE_LABEL[z.kind]);
-    ctx.font="900 12px 'Noto Sans SC',sans-serif";
-    var lw=ctx.measureText(label).width+18;
-    ctx.fillStyle="rgba(255,254,249,.92)";
+    ctx.font="900 11px 'Noto Sans SC',sans-serif";
+    var lw=ctx.measureText(label).width+14;
+    ctx.fillStyle="rgba(255,254,249,.85)";
     ctx.strokeStyle=col; ctx.lineWidth=1.6;
-    var lx=-lw/2,ly=-z.r-24;
+    var lx=-lw/2,ly=-z.r-21;
     ctx.beginPath();
-    if(ctx.roundRect) ctx.roundRect(lx,ly,lw,20,9); else ctx.rect(lx,ly,lw,20);
+    if(ctx.roundRect) ctx.roundRect(lx,ly,lw,17,8); else ctx.rect(lx,ly,lw,17);
     ctx.fill(); ctx.stroke();
     ctx.fillStyle=col; ctx.textAlign="center"; ctx.textBaseline="middle";
-    ctx.fillText(label,0,ly+10.5);
+    ctx.fillText(label,0,ly+9);
     ctx.restore();
   });
   (G.pendingBooms||[]).forEach(function(b){
@@ -2909,6 +3136,12 @@ function draw(){
       ctx.strokeStyle=pal.red; ctx.globalAlpha=alpha*0.55; ctx.lineWidth=2; ctx.setLineDash([5,5]);
       ctx.beginPath(); ctx.arc(0,0,e.r+8,e.t*2,e.t*2+Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
       ctx.globalAlpha=alpha;
+    }
+    if(e.correct){
+      ctx.strokeStyle=pal.gold; ctx.lineWidth=3.4; ctx.globalAlpha=alpha;
+      ctx.beginPath(); ctx.arc(0,0,e.r+6,0,Math.PI*2); ctx.stroke();
+      ctx.fillStyle=pal.gold; ctx.font="900 15px 'Noto Sans SC',sans-serif";
+      ctx.textAlign="center"; ctx.fillText("✓",0,-e.r-13);
     }
     if(e.elite){
       ctx.strokeStyle=pal.gold; ctx.lineWidth=3; ctx.globalAlpha=alpha;
@@ -2998,12 +3231,12 @@ function draw(){
       ctx.beginPath(); ctx.arc(p.x,p.y,p.r+13,G.time*3,G.time*3+Math.PI*2); ctx.stroke();
       ctx.setLineDash([]); ctx.globalAlpha=1;
     }
-    ctx.save(); ctx.globalAlpha=0.85; ctx.fillStyle=pal.paper;
-    ctx.beginPath(); ctx.arc(p.x,p.y,p.r+7,0,Math.PI*2); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.globalAlpha=0.72; ctx.fillStyle=pal.paper;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r+6,0,Math.PI*2); ctx.fill(); ctx.restore();
     drawShapeGlyph(c.id,p.x,p.y,p.r,p.hitFlash>0?"#ffffff":c.color,aimAngle(),G.time);
   }
   if(c.id==="circeq"){
-    var count=p.ultT>0?16:(p.orbBoost>0?6:3);
+    var count=orbiterCount();
     var radius=p.ultT>0?Math.min(W,H)*0.42:(p.orbBoost>0?96:56)*p.sizeMul;
     ctx.strokeStyle=c.color; ctx.globalAlpha=0.3; ctx.lineWidth=1.6; ctx.setLineDash([4,6]);
     ctx.beginPath(); ctx.arc(p.x,p.y,radius,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
@@ -3021,7 +3254,7 @@ function draw(){
   ctx.globalAlpha=1;
   G.texts.forEach(function(tx){
     ctx.globalAlpha=clamp(tx.t*1.8,0,1); ctx.fillStyle=tx.color;
-    ctx.font="900 "+(tx.big?20:15)+"px 'Noto Sans SC',sans-serif"; ctx.textAlign="center";
+    ctx.font="900 "+(tx.big?18:14)+"px 'Noto Sans SC',sans-serif"; ctx.textAlign="center";
     ctx.fillText(tx.str,tx.x,tx.y);
   });
   ctx.globalAlpha=1;
