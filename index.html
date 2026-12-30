@@ -12,10 +12,10 @@
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   :root{
-    --paper:#f8f4e7; --paper2:#fffdf4; --ink:#1d3557; --ink-soft:#4a5a75;
-    --red:#c1272d; --red-soft:#e8b4b8; --blue-line:#b9cbe4; --margin:#e5989b;
-    --accent:#1d6fb8; --gold:#d9930d; --card:#fffdf4; --card-border:#d8cfb4;
-    --shadow:0 4px 18px rgba(60,50,20,.14);
+    --paper:#efede6; --paper2:#fffef9; --ink:#22252b; --ink-soft:#5b6068;
+    --red:#c1272d; --red-soft:#e8b4b8; --blue-line:#d8d5cb; --margin:#c9a3a3;
+    --accent:#1d6fb8; --gold:#b97e08; --card:#fffef9; --card-border:#cfccc0;
+    --shadow:0 4px 18px rgba(40,40,40,.14);
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -29,20 +29,26 @@
   body{
     margin:0; overflow:hidden; height:100dvh; color:var(--ink);
     font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    /* exam paper on a desk: white sheet, sealed line down the left edge */
     background:
-      linear-gradient(90deg, transparent 0 52px, var(--margin) 52px 54px, transparent 54px),
-      repeating-linear-gradient(180deg, transparent 0 35px, var(--blue-line) 35px 36px),
-      var(--paper);
+      linear-gradient(90deg, transparent 0 52px, var(--margin) 52px 53.5px, transparent 53.5px),
+      linear-gradient(180deg, var(--paper2), var(--paper2));
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  body::before{
+    content:"密封线内不要答题　·　密封线内不要答题";
+    position:fixed; left:16px; top:50%; transform:translateY(-50%); z-index:0;
+    writing-mode:vertical-rl; letter-spacing:.55em; font-size:12px; color:var(--ink-soft);
+    font-family:"Songti SC","SimSun",serif; pointer-events:none; opacity:.75;
   }
   @media (max-width:640px){
     body{ background:
-      linear-gradient(90deg, transparent 0 26px, var(--margin) 26px 28px, transparent 28px),
-      repeating-linear-gradient(180deg, transparent 0 35px, var(--blue-line) 35px 36px),
-      var(--paper); }
+      linear-gradient(90deg, transparent 0 26px, var(--margin) 26px 27.5px, transparent 27.5px),
+      linear-gradient(180deg, var(--paper2), var(--paper2)); }
+    body::before{ left:5px; font-size:10px; }
   }
   button{ font:inherit; cursor:pointer; min-height:2.4rem; }
-  .screen{ position:absolute; inset:0; display:none; }
+  .screen{ position:absolute; inset:0; display:none; z-index:1; }
   .screen.on{ display:flex; flex-direction:column; }
   .scroll{ overflow-y:auto; -webkit-overflow-scrolling:touch; flex:1; padding:20px 20px 40px 76px; }
   @media (max-width:640px){ .scroll{ padding:10px 14px calc(48px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))) 42px; } }
@@ -155,13 +161,20 @@
   .map-prologue b{ color:var(--red); }
   .map-progress{ text-align:center; font-weight:900; margin-top:14px; font-size:15px; }
   .map-progress .stamp-count{ color:var(--red); }
-  #map-board{ position:relative; max-width:760px; margin:10px auto 0; height:952px; }
+  #map-board{
+    position:relative; max-width:760px; margin:14px auto 0; height:952px;
+    background:
+      repeating-linear-gradient(180deg, var(--margin) 0 9px, transparent 9px 18px) 30px 0 / 2px 100% no-repeat,
+      var(--paper2);
+    border:1.5px solid var(--card-border); box-shadow:var(--shadow);
+  }
   #map-path{ position:absolute; inset:0; width:100%; height:100%; }
   .map-node{
-    position:absolute; width:min(320px,57%); text-align:left; background:var(--card);
-    border:2.5px solid var(--card-border); border-radius:16px; padding:12px 16px 11px 58px;
-    color:var(--ink); box-shadow:var(--shadow); transition:transform .1s,border-color .1s;
+    position:absolute; width:min(320px,54%); text-align:left; background:var(--card);
+    border:2px solid var(--card-border); border-radius:4px; padding:12px 16px 11px 58px;
+    color:var(--ink); box-shadow:2px 3px 0 rgba(40,40,40,.12); transition:transform .1s,border-color .1s;
   }
+  .map-node .node-name{ font-family:"Songti SC","SimSun","Noto Sans SC",serif; }
   .map-node:hover{ transform:translateY(-2px) rotate(-.4deg); }
   .map-node .node-dot{
     position:absolute; left:12px; top:50%; transform:translateY(-50%);
@@ -226,8 +239,9 @@
   #cv{ position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; }
   #banner{
     position:absolute; left:50%; top:22%; transform:translate(-50%,-50%) rotate(-2deg);
-    font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif; font-size:clamp(34px,7vw,62px);
-    color:var(--red); text-shadow:2px 2px 0 var(--paper2); pointer-events:none; opacity:0;
+    font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif; font-size:clamp(26px,4.5vw,42px);
+    color:var(--red); text-shadow:2px 2px 0 var(--paper2),-1px -1px 0 var(--paper2),1px -1px 0 var(--paper2),-1px 1px 0 var(--paper2);
+    pointer-events:none; opacity:0;
     transition:opacity .25s; text-align:center; white-space:nowrap; z-index:6;
   }
   #banner small{ display:block; font-size:.42em; color:var(--ink); font-family:"Noto Sans SC",sans-serif; font-weight:700; margin-top:4px; }
@@ -239,17 +253,22 @@
   #joy-knob{ position:absolute; left:50%; top:50%; width:54px; height:54px; margin:-27px 0 0 -27px; border-radius:50%; background:var(--ink); opacity:.75; }
   .stick-label{ position:absolute; left:0; right:0; bottom:-22px; text-align:center; font-size:12px; font-weight:900; color:var(--ink-soft); pointer-events:none; }
   .touch-right{ position:absolute; right:22px; bottom:calc(26px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); pointer-events:none; }
-  #aim-stick{ position:relative; width:124px; height:124px; border:2.5px dashed var(--red); border-radius:50%; pointer-events:auto; touch-action:none; background:color-mix(in srgb, var(--paper2) 45%, transparent); }
-  #aim-knob{ position:absolute; left:50%; top:50%; width:54px; height:54px; margin:-27px 0 0 -27px; border-radius:50%; background:var(--red); opacity:.8; }
-  #aim-stick.firing{ background:color-mix(in srgb, var(--red-soft) 55%, transparent); }
+  /* 普攻键：按住 = 自动瞄准开火（硬锁定），拖出方向 = 手动瞄准。没有右摇杆。 */
+  #btn-atk{
+    position:relative; width:112px; height:112px; font-size:21px; border-color:var(--red); color:var(--red);
+    pointer-events:auto; background:color-mix(in srgb, var(--paper2) 72%, transparent);
+  }
+  #btn-atk small{ display:block; font-size:10.5px; font-weight:700; line-height:1.35; margin-top:2px; opacity:.9; }
+  #btn-atk.firing{ background:var(--red); color:#fff; }
+  #btn-atk.manual{ background:var(--ink); border-color:var(--ink); color:var(--paper2); }
   .tbtn{
     border-radius:50%; border:3px solid var(--ink); font-weight:900; color:var(--ink);
     background:color-mix(in srgb, var(--paper2) 78%, transparent); touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
   }
-  #btn-skill{ position:absolute; right:132px; bottom:6px; width:74px; height:74px; font-size:14px; border-color:var(--red); color:var(--red); pointer-events:auto; }
-  #btn-skill.aiming{ background:var(--red); color:#fff; }
+  #btn-skill{ position:absolute; right:124px; bottom:2px; width:74px; height:74px; font-size:14px; border-color:var(--accent); color:var(--accent); pointer-events:auto; }
+  #btn-skill.aiming{ background:var(--accent); color:#fff; }
   #btn-skill small{ display:block; font-size:10px; font-weight:700; opacity:.85; }
-  #btn-ult{ position:absolute; right:140px; bottom:92px; width:68px; height:68px; font-size:13px; border-color:var(--gold); color:var(--gold); pointer-events:auto; }
+  #btn-ult{ position:absolute; right:132px; bottom:88px; width:68px; height:68px; font-size:13px; border-color:var(--gold); color:var(--gold); pointer-events:auto; }
   #btn-ult small{ display:block; font-size:10px; font-weight:700; }
   #btn-ult.ready{ background:var(--gold); color:#fff; animation:nodePulse 1s ease-in-out infinite; }
   #energy-fill{ background:#8e44ad; }
@@ -427,7 +446,7 @@
       <div class="touch-right">
         <button class="tbtn" id="btn-ult" type="button"></button>
         <button class="tbtn" id="btn-skill" type="button"></button>
-        <div id="aim-stick"><div id="aim-knob"></div><div class="stick-label" data-i18n="aimLabel">拖动瞄准 · 攻击</div></div>
+        <button class="tbtn" id="btn-atk" type="button"></button>
       </div>
     </div>
 
@@ -495,10 +514,10 @@ var T = {
     school:"数 学 · 期 末 考 试 卷", title:"逃离数学卷", scoreBox:"得分：____ / 100",
     intro:"考试铃响了。监考老师开始收卷——被收走，就意味着被<b>批改</b>、被<b>打分</b>、被<b>订正</b>。<br>你是一个被写在草稿纸上的小图形。从第一题一路打到压轴题，击败每一页的「标准答案」，<b>逃出这张卷子</b>！",
     howMove:"<b>移动</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 方向键",
-    howAtk:"<b>自动开火（默认开）</b> 射程内有敌人就自动打，不用瞄；按住左键/推到底右摇杆才手动瞄准，<kbd>F</kbd> 开关自动",
-    howSkill:"<b>技能</b> <kbd>空格</kbd>/<kbd>K</kbd> · <b>大招</b> <kbd>E</kbd>（能量满）· 普攻攒连击，15 连击后技能变强化版",
-    howTouch:"<b>触屏</b> 左摇杆移动就会自动开火；右摇杆轻推=自动锁定辅助，推到底=手动瞄准；技能键按住拖方向松手释放，大招键能量满点按",
-    startBtn:"开始逃离 →", protoNote:"剧情模式 · 敌人机制/关卡机关 · 连招大招 · 角色养成 · 存档码跨设备同步",
+    howAtk:"<b>自动瞄准</b> 按住普攻（<kbd>J</kbd>）就攻击，系统自动锁定射程内最合适的敌人并打提前量，你只管走位；拖动普攻键/按住鼠标才手动瞄准，<kbd>F</kbd> 可开全自动（不用按）",
+    howSkill:"<b>技能</b> <kbd>空格</kbd>/<kbd>K</kbd>（自动瞄准释放）· <b>大招</b> <kbd>E</kbd>（能量满）· 普攻攒连击，15 连击后技能变强化版",
+    howTouch:"<b>触屏</b> 左摇杆移动；<b>普攻键按住=自动瞄准开火</b>，拖出方向=手动瞄准。技能键点按自动瞄准、拖动指定方向；想托管点 HUD 的「全自动瞄准」",
+    startBtn:"开始逃离 →", protoNote:"剧情模式 · 自动瞄准 · 真实考卷战场 · 连招大招 · 角色养成 · 存档码跨设备同步",
     back:"← 返回", selectTitle:"你是谁？",
     selectSub:"越简单的图形/公式，操作越简单、强度越低；越复杂的，操作越难，但战斗逻辑完全不同。打怪掉「知识点」，攒够了升级变强。",
     enterExam:"去卷面地图 →", picked:"已选：",
@@ -519,8 +538,8 @@ var T = {
     victoryStory:"交卷铃响，老师收走了所有卷子——唯独没收走你。分数栏里空着，那一栏写着：自由。",
     statKills:"击败", statLevel:"等级", statChapter:"到达", statTime:"用时",
     chapterWord:"第{n}章", sec:"秒",
-    touchAtk:"攻击", touchSkill:"技能", touchSkillSub:"按住拖方向",
-    moveLabel:"移动 · 自动开火", aimLabel:"轻推自动锁定 · 推到底手动瞄准",
+    touchAtk:"普攻", touchAtkSub:"按住自动瞄准<br>拖动手动瞄准", touchSkill:"技能", touchSkillSub:"点按自动瞄准",
+    moveLabel:"移动", autoAimLabel:"自动瞄准", manualAimLabel:"手动瞄准",
     healNote:"翻页时恢复 40% 生命。",
     bannerWave:"第 {n} 波", bannerBoss:"⚠ {name}",
     mapBtn:"剧情地图", changeCharBtn:"← 换角色", backToMap:"回到卷面地图",
@@ -531,7 +550,7 @@ var T = {
     bossWord:"守卫", lockedHint:"这一页还没解锁——先打败上一页的守卫，拿到页角印记。",
     exitLocked:"出口（集齐 5 枚印记）", exitOpen:"出口已打开 · 自由！",
     stampGot:"拿到页角印记！下一页已解锁。", retryChapter:"重打本页（等级保留）",
-    energyLabel:"大招", autoOn:"自动开火 开", autoOff:"自动开火 关",
+    energyLabel:"大招", autoOn:"全自动瞄准 开", autoOff:"全自动瞄准 关",
     comboWord:"连击 ×{n}", ultReady:"大招就绪！按 E / 点大招键", ultName:"大招", passiveName:"被动",
     touchUlt:"大招", empowered:"连招强化！", critWord:"暴击", eliteWord:"精英", inkGot:"+{n} 墨水点",
     zoneTip:"机关：草稿纸区攻击↑、橡皮擦区回血、红线带加速；涂改液区减速（敌我都慢），红笔区会周期落笔打人（也能引怪进去挨打）。",
@@ -551,10 +570,10 @@ var T = {
     school:"MATHEMATICS · FINAL EXAM", title:"Escape the Math Exam", scoreBox:"Score: ____ / 100",
     intro:"The bell rings. The proctor starts collecting papers — to be collected is to be <b>graded</b>, <b>scored</b>, and <b>corrected</b>.<br>You are a little shape scribbled on scratch paper. Fight from Question 1 to the final problem, defeat each page's \"Standard Answer\", and <b>escape this exam</b>!",
     howMove:"<b>Move</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows",
-    howAtk:"<b>Auto-fire (on by default)</b> shoots enemies in range for you; hold click / push the right stick fully for manual aim, <kbd>F</kbd> toggles auto",
-    howSkill:"<b>Skill</b> <kbd>Space</kbd>/<kbd>K</kbd> · <b>Ult</b> <kbd>E</kbd> when energy is full · hits build combo; at 15 combo your skill is empowered",
-    howTouch:"<b>Touch</b> just move with the left stick and auto-fire does the rest; light right-stick push = auto-lock assist, full push = manual aim; hold skill & drag to aim it, tap ULT when full",
-    startBtn:"Start Escaping →", protoNote:"Story mode · enemy mechanics & arena traps · combos & ults · character growth · save-code sync",
+    howAtk:"<b>Auto-aim</b> hold ATK (<kbd>J</kbd>) to attack — the game locks onto the best target in range and leads moving enemies, you just move. Drag ATK / hold mouse for manual aim; <kbd>F</kbd> enables optional full-auto (hands-free)",
+    howSkill:"<b>Skill</b> <kbd>Space</kbd>/<kbd>K</kbd> (auto-aimed) · <b>Ult</b> <kbd>E</kbd> when energy is full · hits build combo; at 15 combo your skill is empowered",
+    howTouch:"<b>Touch</b> left stick moves; <b>hold ATK = auto-aim fire</b>, drag it = manual aim. Tap SKILL to auto-aim it, drag to aim manually; full-auto is an optional HUD toggle",
+    startBtn:"Start Escaping →", protoNote:"Story mode · auto-aim · a real exam-paper arena · combos & ults · character growth · save-code sync",
     back:"← Back", selectTitle:"Who are you?",
     selectSub:"Simpler shapes/formulas are easier to control but weaker. Complex ones are harder — but fight with completely different logic. Defeat enemies for Knowledge Points and level up.",
     enterExam:"To the Map →", picked:"Selected: ",
@@ -575,8 +594,8 @@ var T = {
     victoryStory:"The final bell rings. The teacher collects every paper — except you. The score box stays empty. It reads: freedom.",
     statKills:"Defeated", statLevel:"Level", statChapter:"Reached", statTime:"Time",
     chapterWord:"Ch.{n}", sec:"s",
-    touchAtk:"ATK", touchSkill:"SKILL", touchSkillSub:"hold & drag",
-    moveLabel:"Move · auto-fire", aimLabel:"Light push: auto-lock · Full push: manual",
+    touchAtk:"ATK", touchAtkSub:"hold: auto-aim<br>drag: manual", touchSkill:"SKILL", touchSkillSub:"tap: auto-aim",
+    moveLabel:"Move", autoAimLabel:"AUTO-AIM", manualAimLabel:"MANUAL",
     healNote:"Turning the page restores 40% HP.",
     bannerWave:"Wave {n}", bannerBoss:"⚠ {name}",
     mapBtn:"Story Map", changeCharBtn:"← Character", backToMap:"Back to the map",
@@ -587,7 +606,7 @@ var T = {
     bossWord:"Guardian", lockedHint:"This page is still locked — defeat the previous guardian to earn its corner stamp.",
     exitLocked:"Exit (collect 5 stamps)", exitOpen:"Exit open · Freedom!",
     stampGot:"Corner stamp earned! The next page is unlocked.", retryChapter:"Retry this page (level kept)",
-    energyLabel:"ULT", autoOn:"Auto-fire ON", autoOff:"Auto-fire OFF",
+    energyLabel:"ULT", autoOn:"Full Auto-Aim ON", autoOff:"Full Auto-Aim OFF",
     comboWord:"Combo ×{n}", ultReady:"ULT READY! Press E / tap ULT", ultName:"Ult", passiveName:"Passive",
     touchUlt:"ULT", empowered:"Combo-empowered!", critWord:"CRIT", eliteWord:"Elite", inkGot:"+{n} Ink",
     zoneTip:"Arena traps: Draft zone boosts attack, Eraser heals, Red Line speeds you up; Correction Fluid slows everyone, and the Red-Pen zone strikes periodically (lure enemies in!).",
@@ -786,9 +805,13 @@ function rand(a,b){ return a+Math.random()*(b-a); }
 function angDiff(a,b){ var d=a-b; while(d>Math.PI)d-=Math.PI*2; while(d<-Math.PI)d+=Math.PI*2; return d; }
 var darkMQ = window.matchMedia("(prefers-color-scheme: dark)");
 function palette(){
+  /* The arena is a real exam sheet: white paper and black print in both
+     modes (dimmed at night), sitting on a desk. */
   return darkMQ.matches
-    ? { paper:"#17211b", line:"#2c3f33", margin:"#8a5a52", ink:"#eef3e4", soft:"rgba(238,243,228,.55)", red:"#ff8a7a", gold:"#ffd166" }
-    : { paper:"#f8f4e7", line:"#c3d2e8", margin:"#e5989b", ink:"#1d3557", soft:"rgba(29,53,87,.5)", red:"#c1272d", gold:"#d9930d" };
+    ? { paper:"#e9e6da", desk:"#141a16", print:"#2a2c26", printSoft:"rgba(42,44,38,.62)",
+        line:"#b9b4a4", margin:"#b08a84", ink:"#20241f", soft:"rgba(32,36,31,.55)", red:"#b3232a", gold:"#9a6a06" }
+    : { paper:"#fffef9", desk:"#d9d6cc", print:"#23252a", printSoft:"rgba(35,37,42,.6)",
+        line:"#c9c6ba", margin:"#c9a3a3", ink:"#22252b", soft:"rgba(34,37,43,.5)", red:"#c1272d", gold:"#b97e08" };
 }
 
 /* ================= audio (synthesized, no files) ================= */
@@ -830,6 +853,7 @@ function applyI18n(){
   document.querySelectorAll("[data-i18n-html]").forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i18n-html")); });
   ["lang-btn-menu","lang-btn-select","lang-btn-map","lang-btn-game"].forEach(function(id){ $(id).textContent = LANG==="zh" ? "EN" : "中文"; });
   $("btn-skill").innerHTML = t("touchSkill")+"<small>"+t("touchSkillSub")+"</small>";
+  $("btn-atk").innerHTML = t("touchAtk")+"<small>"+t("touchAtkSub")+"</small>";
   $("save-code").placeholder = t("savePh");
   renderCult(); updateAutoBtn(); updateUltBtn(true);
   renderCharList();
@@ -948,7 +972,7 @@ function importSave(code){
   CAMPAIGN.build=data.campaign.build||null;
   META.ink=Math.max(0,data.meta.ink|0);
   META.chars=data.meta.chars||{};
-  SETTINGS.autoFire=data.autoFire!==false;
+  SETTINGS.autoFire=data.autoFire===true;
   var found=CHARS.filter(function(c){return c.id===data.char;})[0];
   if(found) selectedChar=found;
   if(data.lang==="en"||data.lang==="zh") LANG=data.lang;
@@ -976,7 +1000,7 @@ $("save-download").addEventListener("click",function(){
   setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
   $("save-msg").textContent=t("saveExported");
 });
-/* ---------- auto-fire toggle + ult button ---------- */
+/* ---------- full auto-aim toggle + ult button ---------- */
 function updateAutoBtn(){
   var b=$("auto-btn"); if(!b) return;
   b.textContent=t(SETTINGS.autoFire?"autoOn":"autoOff");
@@ -1012,7 +1036,7 @@ function cultAtkMul(){ var m=metaChar(G.char.id); return (1+m.atk*0.04)*(1+m.mas
 function cultHpMul(id){ var m=metaChar(id||G.char.id); return (1+m.hp*0.06)*(1+m.mastery*0.02); }
 function cultCdMul(){ return 1-metaChar(G.char.id).skill*0.04; }
 function cultEnergyMul(){ return 1+metaChar(G.char.id).skill*0.08; }
-var SETTINGS = { autoFire:true }; /* 默认自动开火；手动瞄准只在推到底/按住左键时接管 */
+var SETTINGS = { autoFire:false }; /* 默认：按住普攻才攻击，系统自动瞄准。全自动（不用按）是可选开关，默认关 */
 function stampCount(){ return Object.keys(CAMPAIGN.cleared).length; }
 function snapshotBuild(){
   if(!G) return;
@@ -1028,13 +1052,13 @@ function goMap(){
   renderMap();
   showScreen("map-screen");
 }
-var NODE_POS=[ /* x% , y px on the board — winding path down the page */
-  {x:2,y:6},{x:41,y:186},{x:2,y:366},{x:41,y:546},{x:2,y:726}
+var NODE_POS=[ /* x% , y px on the board — winding path down the page, clear of the seal line */
+  {x:8,y:6},{x:43,y:186},{x:8,y:366},{x:43,y:546},{x:8,y:726}
 ];
 function renderMap(){
   var board=$("map-board"); if(!board) return;
   $("map-progress").innerHTML=t("mapProgress",{n:stampCount(),char:L(selectedChar.name)+" "+selectedChar.glyph});
-  var pts=NODE_POS.map(function(n){ return (n.x+16)+","+(n.y+44); }).join(" ");
+  var pts=NODE_POS.map(function(n){ return (n.x+14)+","+(n.y+44); }).join(" ");
   var html='<svg id="map-path" viewBox="0 0 100 952" preserveAspectRatio="none" aria-hidden="true">'
     +'<polyline points="'+pts+' 50,904" fill="none" stroke="var(--margin)" stroke-width="0.7" stroke-dasharray="2.2 1.6" stroke-linecap="round"/></svg>';
   CHAPTERS.forEach(function(ch,i){
@@ -1074,8 +1098,10 @@ var W=800,H=500,DPR=1;
 var G=null; /* game object */
 var keys={}, mouse={x:400,y:250,down:false,seen:false};
 var joyVec={x:0,y:0,active:false};
-var aimStick={x:0,y:0,mag:0,active:false};      /* right stick: drag to aim, hold to fire */
-var skillAim={active:false,set:false,angle:0,mag:0}; /* hold skill, drag direction, release to cast */
+/* 普攻键：按住 = 自动瞄准开火；拖出方向 = 手动瞄准（松回中心恢复自动）。
+   自动攻击就是自动瞄准——没有右摇杆，不再有"轻推/推到底"的误判。 */
+var atkBtn={held:false,manual:false,angle:0,mag:0};
+var skillAim={active:false,set:false,angle:0,mag:0}; /* tap skill = auto-aim cast; drag = manual direction, release to cast */
 
 function resizeCanvas(){
   var stage=$("stage"); if(!stage) return;
@@ -1183,7 +1209,7 @@ var ZONE_LABEL={
 };
 function setupZones(){
   if(!G) return;
-  var spots=[{x:0.2,y:0.3},{x:0.8,y:0.27},{x:0.24,y:0.76},{x:0.78,y:0.74},{x:0.5,y:0.2},{x:0.5,y:0.82}];
+  var spots=[{x:0.3,y:0.42},{x:0.74,y:0.38},{x:0.3,y:0.8},{x:0.74,y:0.78},{x:0.52,y:0.6},{x:0.52,y:0.3}];
   var rot=(G.chapter*2+G.wave)%spots.length;
   var kinds=[["draft","correction","eraser"],["redline","redpen","draft"],
              ["eraser","correction","redline"],["draft","redpen","correction"],
@@ -1191,7 +1217,7 @@ function setupZones(){
   if(G.wave%2===1) kinds=[kinds[1],kinds[2],kinds[0]];
   G.zones=kinds.map(function(kind,i){
     var sp=spots[(rot+i*2)%spots.length];
-    return {kind:kind,x:sp.x*W,y:sp.y*H,r:clamp(Math.min(W,H)*0.17,72,118),t:rand(0,6),strikeT:3.4};
+    return {kind:kind,x:sp.x*W,y:sp.y*H,r:clamp(Math.min(W,H)*0.135,58,94),t:rand(0,6),strikeT:3.4};
   });
 }
 function inZone(kind,x,y){
@@ -1269,7 +1295,7 @@ function spawnEnemy(type,x,y){
 function spawnBoss(){
   var ch=CHAPTERS[G.chapter];
   var hp=520+G.chapter*330;
-  var b={ _id:_eid++, type:"boss",x:W/2,y:90,vx:0,vy:0,r:42+G.chapter*3,hp:hp,maxHp:hp,
+  var b={ _id:_eid++, type:"boss",x:W/2,y:Math.max(185,H*0.3),vx:0,vy:0,r:42+G.chapter*3,hp:hp,maxHp:hp,
     spd:66+G.chapter*6,dmg:20,xp:12,t:0,state:"chase",stateT:2.6,pattern:0,hitFlash:0,orbCd:0,shielded:false,mvx:0,mvy:0,
     elite:false,affix:null,armorBroken:0,vulnT:0,slowT:0,stunT:0,revealed:true,healT:0,enraged:false,
     label:ch.bossGlyph };
@@ -1304,7 +1330,7 @@ cv.addEventListener("pointerdown",function(e){
 window.addEventListener("pointerup",function(){ mouse.down=false; });
 cv.addEventListener("contextmenu",function(e){ e.preventDefault(); });
 
-/* touch twin sticks: left moves, right aims+fires, skill = hold-drag-release */
+/* touch: left stick moves, ATK button auto-aims (drag = manual), skill tap = auto-aim cast */
 (function(){
   function bindStick(el,knob,onVec){
     var id=null;
@@ -1330,12 +1356,34 @@ cv.addEventListener("contextmenu",function(e){ e.preventDefault(); });
   bindStick($("joy"),$("joy-knob"),function(x,y,mag){
     joyVec.x=x; joyVec.y=y; joyVec.active=mag>0.14;
   });
-  bindStick($("aim-stick"),$("aim-knob"),function(x,y,mag){
-    aimStick.x=x; aimStick.y=y; aimStick.mag=mag; aimStick.active=mag>0.22;
-    /* Only a deep push counts as manual aiming — a resting/light thumb must
-       not hijack auto-fire （一直判断成瞄准的问题就在这里）. */
-    $("aim-stick").classList.toggle("firing",mag>0.62);
+  /* ATK button: hold = auto-aim fire. Dragging away from the button centre
+     switches to manual aim in that direction; sliding back re-engages auto. */
+  var atk=$("btn-atk"), atkId=null, atkCx=0, atkCy=0;
+  function atkMove(e){
+    var dx=e.clientX-atkCx, dy=e.clientY-atkCy, d=Math.sqrt(dx*dx+dy*dy);
+    if(d>38){
+      atkBtn.manual=true; atkBtn.angle=Math.atan2(dy,dx); atkBtn.mag=clamp(d/120,0,1);
+    }else{
+      atkBtn.manual=false; atkBtn.mag=0;
+    }
+    atk.classList.toggle("manual",atkBtn.manual);
+    atk.classList.toggle("firing",!atkBtn.manual);
+  }
+  atk.addEventListener("pointerdown",function(e){
+    e.preventDefault(); document.body.classList.add("touch"); audio();
+    atkId=e.pointerId; try{atk.setPointerCapture(atkId);}catch(err){}
+    var r=atk.getBoundingClientRect(); atkCx=r.left+r.width/2; atkCy=r.top+r.height/2;
+    atkBtn.held=true; atkBtn.manual=false;
+    atk.classList.add("firing"); atk.classList.remove("manual");
   });
+  atk.addEventListener("pointermove",function(e){ if(e.pointerId===atkId&&atkBtn.held) atkMove(e); });
+  function atkEnd(e){
+    if(e.pointerId!==atkId) return;
+    atkId=null; atkBtn.held=false; atkBtn.manual=false; atkBtn.mag=0;
+    atk.classList.remove("firing"); atk.classList.remove("manual");
+  }
+  atk.addEventListener("pointerup",atkEnd);
+  atk.addEventListener("pointercancel",atkEnd);
   /* skill button: press to start aiming, drag for direction, release to cast.
      A plain tap casts toward the current aim / nearest enemy. */
   var skl=$("btn-skill"), sklId=null, sklCx=0, sklCy=0;
@@ -1395,19 +1443,12 @@ $("skill-box").addEventListener("click",function(){ if(G&&(G.phase==="fight"||G.
 $("resume-btn").addEventListener("click",togglePause);
 
 /* ================= combat ================= */
-/* Aim sources, in priority order: skill drag > right stick > J auto-aim > mouse >
-   nearest enemy in range. Auto-aim judgment (判定范围):
-   - Lock-on only reaches as far as the character can actually hit (per-character
-     range, scaled by size upgrades where the attack itself scales), instead of
-     one fixed radius for everyone.
-   - Stick/skill soft lock uses a corridor around the aim ray (roughly constant
-     width) instead of a fixed angle cone: forgiving up close, and it no longer
-     grabs enemies far off-axis at long range. A light stick push widens the
-     corridor (more auto), a full push narrows it (more manual).
-   - Scoring prefers enemies near the ray and near the player; the current lock
-     gets a discount, wider exit bounds and a short hold time, so the aim does
-     not flicker between two enemies.
-   - Projectile characters lead moving targets by their tracked velocity. */
+/* 自动攻击 = 自动瞄准。瞄准来源优先级：技能拖动 > 普攻键拖动（手动）>
+   按住鼠标（手动）> 自动瞄准（全自动开 / 按住普攻键 / 按住 J / 技能点按）。
+   - 自动瞄准是硬锁定：按角色实际射程选目标，距离为主，残血收割、拆盾、
+     精英、成群目标加权；锁定有粘性，不在两个怪之间跳。
+   - 弹道角色打提前量，并按敌人招式预判（下划线冲刺、Boss 冲锋）。
+   - 技能拖动保留走廊软锁定，方便指定方向时吸附。 */
 var AIM_PROFILE={
   point:   {range:460,speed:640,skillRange:185},
   segment: {range:102,speed:0,  skillRange:140,scale:true},
@@ -1440,48 +1481,55 @@ function finalizeLock(cands){
   });
   if(!best){ G.lockId=null; return null; }
   if(cur && best.e!==cur && curCand && (curCand.entry||curCand.exit)
-     && G.time-G.lockSince<0.16 && best.score>curCand.score*0.45)
+     && G.time-G.lockSince<0.22 && best.score>curCand.score*0.55)
     return cur;
   if(!cur || best.e!==cur){ G.lockId=best.e._id; G.lockSince=G.time; }
   return best.e;
 }
-/* Full auto-aim (J key / skill tap): nearest enemy inside attack range.
-   forSkill searches wider — a dash/blink only needs the direction. */
+/* 自动瞄准选目标：不是无脑打最近的。距离为主，收割残血、精英/Boss、
+   给队友加盾的 ∵∴、成群目标（范围攻击）都有加权；当前锁定目标有粘性，
+   不会在两个怪之间来回跳。forSkill 搜索更远——位移技能只需要方向。 */
 function autoTarget(forSkill){
   var p=G.player, range=forSkill?640:atkRange(), cands=[];
+  var aoeChar=(G.char.id==="parabola"||G.char.id==="segment"||G.char.id==="linear"||G.char.id==="sin");
   G.enemies.forEach(function(e){
     if(e.hp<=0) return;
     var d=dist(p,e), score=d/range;
-    if(G.lockId===e._id) score*=0.78;
+    if(e.hp<=baseDmg()) score-=0.16;                    /* 能一发收割的优先 */
+    if(e.type==="proof") score-=0.13;                   /* 先拆加盾的 */
+    if(e.elite) score-=0.07;
+    if(e.type==="boss") score-=0.05;
+    if(e.type==="aux"&&e.revealed&&d<240) score-=0.10;  /* 贴脸偷袭的先打 */
+    if(e.shielded) score+=0.06;                         /* 被盾罩着的靠后 */
+    if(aoeChar){                                        /* 范围攻击爱打成群的 */
+      var mates=0;
+      G.enemies.forEach(function(o){ if(o!==e&&o.hp>0&&dist(e,o)<95) mates++; });
+      score-=Math.min(mates,4)*0.045;
+    }
+    if(G.lockId===e._id) score*=0.72;                   /* 锁定粘性 */
     cands.push({e:e,score:score,entry:d<=range+e.r,exit:d<=range*1.1+e.r});
   });
   return finalizeLock(cands);
 }
 function manualAimActive(){
-  /* 手动瞄准的判定：鼠标按住，或右摇杆推到底。轻推/搭着手指不算瞄准，
-     否则自动开火永远被误判成手动（玩家反馈的问题）。 */
-  return mouse.down || aimStick.mag>0.62;
+  /* 手动瞄准只有两种：拖出普攻键方向，或按住鼠标。其它情况一律自动瞄准。 */
+  return mouse.down || (atkBtn.held&&atkBtn.manual);
+}
+function autoAimEngaged(forSkill){
+  return SETTINGS.autoFire || atkBtn.held || keys["j"] || !!forSkill;
 }
 function rawAim(forSkill){
   var p=G.player;
   if(skillAim.active && skillAim.set) return {angle:skillAim.angle,mag:skillAim.mag,assist:true,skill:true};
-  if(aimStick.mag>0.62)
-    return {angle:Math.atan2(aimStick.y,aimStick.x),mag:aimStick.mag,assist:true,manual:true};
+  if(atkBtn.held&&atkBtn.manual)
+    return {angle:atkBtn.angle,mag:atkBtn.mag,assist:false,manual:true};
   if(mouse.down && mouse.seen)
     return {angle:Math.atan2(mouse.y-p.y,mouse.x-p.x),mag:1,assist:false,mouse:true,manual:true};
-  if(SETTINGS.autoFire || keys["j"]){
-    /* light right-stick push only biases which enemy auto-lock prefers */
-    if(aimStick.active){
-      var biased=lockedTarget({angle:Math.atan2(aimStick.y,aimStick.x),mag:aimStick.mag,assist:true,skill:!!forSkill});
-      if(biased) return {angle:Math.atan2(biased.y-p.y,biased.x-p.x),mag:1,assist:false,target:biased,auto:true};
-    }
+  if(autoAimEngaged(forSkill)){
     var at=autoTarget(forSkill);
     if(at) return {angle:Math.atan2(at.y-p.y,at.x-p.x),mag:1,assist:false,target:at,auto:true};
-    if(mouse.seen && !document.body.classList.contains("touch") && !mouse.down)
-      return {angle:Math.atan2(mouse.y-p.y,mouse.x-p.x),mag:1,assist:false,mouse:true,auto:true};
     return {angle:p.face,mag:1,assist:false,auto:true};
   }
-  if(aimStick.active) return {angle:Math.atan2(aimStick.y,aimStick.x),mag:aimStick.mag,assist:true,manual:true};
   if(mouse.seen && !document.body.classList.contains("touch"))
     return {angle:Math.atan2(mouse.y-p.y,mouse.x-p.x),mag:1,assist:false,mouse:true};
   var best=autoTarget(forSkill);
@@ -1513,11 +1561,20 @@ function lockedTarget(raw){
 /* Where to actually shoot at a locked enemy: lead moving targets so shots
    land where the enemy will be, not where it was. */
 function targetAimPoint(e){
-  var p=G.player, pr=aimProfile(), d=dist(p,e), leadT=0, cap=110;
-  if(pr.speed>0) leadT=d/pr.speed*0.85;
-  else if(pr.lob){ leadT=(0.45+clamp(d,0,440)/900)*0.8; cap=120; }
+  var p=G.player, pr=aimProfile(), d=dist(p,e), leadT=0, cap=130;
+  if(pr.speed>0) leadT=d/pr.speed*0.92;
+  else if(pr.lob){ leadT=(0.45+clamp(d,0,440)/900)*0.9; cap=150; }
   if(!leadT) return {x:e.x,y:e.y};
-  var lx=(e.mvx||0)*leadT, ly=(e.mvy||0)*leadT, lm=Math.hypot(lx,ly);
+  var vx=e.mvx||0, vy=e.mvy||0;
+  /* 按敌人当前招式预判，而不是只看瞬时速度：
+     下划线蓄力时不动、冲刺时沿横线预判；Boss 冲锋沿冲锋方向预判。 */
+  if(e.type==="blank"){
+    if(e.state==="windup"){ vx=0; vy=0; }
+    else if(e.state==="dash"){ vx=(e.dashDir||1)*430; vy=0; }
+  }else if(e.type==="boss"&&e.state==="charge"){
+    vx=Math.cos(e.chargeA)*520; vy=Math.sin(e.chargeA)*520;
+  }else if(e.type==="aux"&&!e.revealed){ vx*=0.4; vy*=0.4; }
+  var lx=vx*leadT, ly=vy*leadT, lm=Math.hypot(lx,ly);
   if(lm>cap){ lx*=cap/lm; ly*=cap/lm; }
   return {x:clamp(e.x+lx,20,W-20),y:clamp(e.y+ly,20,H-20)};
 }
@@ -1941,7 +1998,7 @@ function update(dt){
   }else{
     var spd=c.spd*p.spdMul*G.zoneBuff.spd;
     p.x+=mx*spd*dt; p.y+=my*spd*dt;
-    if(ml>0.1 && !mouse.seen && !SETTINGS.autoFire) p.face=Math.atan2(my,mx);
+    if(ml>0.1 && !currentLock() && !manualAimActive()) p.face=Math.atan2(my,mx);
     if(ml<0.12) p.stillT+=dt; else p.stillT=Math.max(0,p.stillT-dt*2.2);
     if(Math.abs(mx)>0.32&&Math.abs(my)>0.32) p.linBoost=1.6;
   }
@@ -1949,11 +2006,11 @@ function update(dt){
   p.atkCd-=dt; p.skillCd-=dt; p.iframe-=dt; p.shield-=dt; p.hitFlash-=dt; p.orbBoost-=dt;
   p.orbAngle+=dt*(p.orbBoost>0?4.4:3.1);
 
-  /* --- attack: AUTO-FIRE by default. Manual aim (mouse held / right stick
-         pushed fully) overrides; a light stick push only biases auto-lock.
-         Auto-fire never wastes shots when nothing is in range. --- */
+  /* --- 普攻 = 自动瞄准：全自动开着、按住普攻键、或按住 J 时，
+         自动锁定射程内目标开火；拖出普攻键/按住鼠标才手动瞄准。
+         射程内没目标就不开火，不浪费。 --- */
   var manualFire=manualAimActive();
-  if(p.atkCd<=0 && (manualFire||SETTINGS.autoFire||keys["j"])){
+  if(p.atkCd<=0 && (manualFire||SETTINGS.autoFire||atkBtn.held||keys["j"])){
     var canFire=manualFire;
     if(!canFire){
       var at=autoTarget();
@@ -2203,25 +2260,347 @@ function bossAI(e,dt,aToPlayer){
 }
 
 /* ================= drawing ================= */
-var DOODLES=["y=kx+b","a²+b²=c²","sin²x+cos²x=1","△ABC ≅ △DEF","√2 ≈ 1.414","π ≈ 3.14","x = (-b±√Δ)/2a","∠A+∠B=180°"];
+/* ================= the arena IS a real exam sheet =================
+   White A-paper on a desk: seal line with name/class fields, printed title,
+   score table, chapter heading, two columns of printed questions with
+   options / blanks / answer lines / figures, page footer, and the red-pen
+   marks of whoever graded it last. Cached to an offscreen canvas. */
+var SERIF='"Songti SC","STSong","SimSun","Noto Serif SC",serif';
+var EXAM_PRINT=[
+ { head:{zh:"一、选择题（本大题共 8 小题，每小题 5 分，共 40 分）",en:"I. Multiple Choice (8 questions, 5 pts each, 40 pts)"},
+   note:{zh:"在每小题给出的四个选项中，只有一项是符合题目要求的。",en:"In each question, only one of the four options is correct."},
+   blocks:[
+    {stem:{zh:"下列各数中，是无理数的是（　　）",en:"Which of the following is irrational?"},
+     opts:{zh:["A. 0","B. -1/3","C. √2","D. 3.14"],en:["A. 0","B. -1/3","C. √2","D. 3.14"]}},
+    {stem:{zh:"已知 a＜b，下列不等式成立的是（　　）",en:"Given a < b, which inequality holds?"},
+     opts:{zh:["A. a+2＞b+2","B. -a＜-b","C. 2a＜2b","D. a/2＞b/2"],en:["A. a+2>b+2","B. -a<-b","C. 2a<2b","D. a/2>b/2"]}},
+    {stem:{zh:"函数 y=√(x-2) 中，自变量 x 的取值范围是（　　）",en:"For y=√(x-2), the domain of x is"},
+     opts:{zh:["A. x＞2","B. x≥2","C. x＜2","D. x≤2"],en:["A. x>2","B. x≥2","C. x<2","D. x≤2"]}},
+    {stem:{zh:"如图，直线 a∥b，∠1=50°，则 ∠2 的度数是（　　）",en:"In the figure, a∥b and ∠1=50°. Then ∠2 is"},fig:"parallel",
+     opts:{zh:["A. 40°","B. 50°","C. 130°","D. 140°"],en:["A. 40°","B. 50°","C. 130°","D. 140°"]}},
+    {stem:{zh:"一元二次方程 x²-4x+3=0 的解是（　　）",en:"The solutions of x²-4x+3=0 are"},
+     opts:{zh:["A. x₁=1，x₂=3","B. x₁=-1，x₂=-3","C. x₁=1，x₂=-3","D. x₁=-1，x₂=3"],
+           en:["A. x₁=1, x₂=3","B. x₁=-1, x₂=-3","C. x₁=1, x₂=-3","D. x₁=-1, x₂=3"]}},
+    {stem:{zh:"抛物线 y=(x-1)²+2 的顶点坐标是（　　）",en:"The vertex of y=(x-1)²+2 is"},
+     opts:{zh:["A. (1，2)","B. (-1，2)","C. (1，-2)","D. (-1，-2)"],en:["A. (1,2)","B. (-1,2)","C. (1,-2)","D. (-1,-2)"]}},
+    {stem:{zh:"在 Rt△ABC 中，∠C=90°，AC=3，BC=4，则 AB 的长是（　　）",en:"In Rt△ABC, ∠C=90°, AC=3, BC=4. AB is"},fig:"triangle",
+     opts:{zh:["A. 5","B. 6","C. 7","D. 8"],en:["A. 5","B. 6","C. 7","D. 8"]}},
+    {stem:{zh:"一组数据 2，3，3，5，7 的中位数是（　　）",en:"The median of 2, 3, 3, 5, 7 is"},
+     opts:{zh:["A. 3","B. 3.5","C. 4","D. 5"],en:["A. 3","B. 3.5","C. 4","D. 5"]}}
+   ],
+   marks:[{fx:.30,fy:.16,type:"check"},{fx:.78,fy:.44,type:"circle"},{fx:.55,fy:.82,type:"comment",text:{zh:"审题！",en:"Read it!"}}]},
+ { head:{zh:"二、填空题（本大题共 8 小题，每小题 5 分，共 40 分）",en:"II. Fill in the Blank (8 questions, 5 pts each, 40 pts)"},
+   note:{zh:"把答案填在题中横线上。",en:"Write each answer on the blank."},
+   blocks:[
+    {stem:{zh:"-5 的绝对值是 ________。",en:"The absolute value of -5 is ________."}},
+    {stem:{zh:"分解因式：x²-9=________。",en:"Factor: x²-9=________."}},
+    {stem:{zh:"若分式 (x-1)/(x+2) 的值为 0，则 x=________。",en:"If (x-1)/(x+2)=0, then x=________."}},
+    {stem:{zh:"正六边形的内角和是 ________°。",en:"The interior angle sum of a regular hexagon is ________°."}},
+    {stem:{zh:"点 P(2，-3) 关于 x 轴对称的点的坐标是 ________。",en:"The reflection of P(2,-3) across the x-axis is ________."}},
+    {stem:{zh:"圆锥的底面半径为 3，母线长为 5，它的侧面积是 ________（结果保留 π）。",en:"A cone has base radius 3 and slant height 5. Its lateral area is ________."}},
+    {stem:{zh:"如图，⊙O 中弦 AB=8，圆心 O 到弦 AB 的距离为 3，则 ⊙O 的半径是 ________。",en:"In ⊙O, chord AB=8 and the distance from O to AB is 3. The radius is ________."},fig:"circle"},
+    {stem:{zh:"观察下列数：1，4，9，16，________，36，…，按此规律，第 n 个数是 ________。",en:"1, 4, 9, 16, ________, 36, … The n-th number is ________."}}
+   ],
+   marks:[{fx:.24,fy:.30,type:"cross"},{fx:.82,fy:.20,type:"check"},{fx:.60,fy:.74,type:"comment",text:{zh:"单位呢？",en:"Units?"}}]},
+ { head:{zh:"三、计算题（本大题共 6 小题，每小题 10 分，共 60 分）",en:"III. Calculation (6 questions, 10 pts each, 60 pts)"},
+   note:{zh:"解答应写出文字说明、演算步骤。",en:"Show your working step by step."},
+   blocks:[
+    {stem:{zh:"计算：(-2)³+√16-|-3|×2。",en:"Compute: (-2)³+√16-|-3|×2."},lines:2},
+    {stem:{zh:"解方程：2(x-1)=3x+1。",en:"Solve: 2(x-1)=3x+1."},lines:2},
+    {stem:{zh:"化简：(a+2)(a-2)-(a-1)²。",en:"Simplify: (a+2)(a-2)-(a-1)²."},lines:2},
+    {stem:{zh:"解不等式组 {2x-1＞x，x+3≤5}，并把解集表示在数轴上。",en:"Solve {2x-1>x, x+3≤5} and graph the solution on a number line."},fig:"numberline",lines:2},
+    {stem:{zh:"先化简，再求值：(x²-1)/(x-1)-x，其中 x=3。",en:"Simplify (x²-1)/(x-1)-x, then evaluate at x=3."},lines:2},
+    {stem:{zh:"计算：sin30°+cos²45°-√3·tan30°。",en:"Compute: sin30°+cos²45°-√3·tan30°."},lines:2}
+   ],
+   marks:[{fx:.36,fy:.22,type:"comment",text:{zh:"步骤呢？",en:"Steps?"}},
+          {fx:.80,fy:.58,type:"cross"},{fx:.20,fy:.86,type:"check"}]},
+ { head:{zh:"四、证明题（本大题共 5 小题，每小题 12 分，共 60 分）",en:"IV. Proof (5 questions, 12 pts each, 60 pts)"},
+   note:{zh:"证明过程要步步有据，写出推理依据。",en:"Every step of the proof must be justified."},
+   blocks:[
+    {stem:{zh:"已知：如图，在 △ABC 中，AB=AC，D 是 BC 的中点。求证：AD⊥BC。",en:"Given △ABC with AB=AC and D the midpoint of BC. Prove AD⊥BC."},fig:"triangle",lines:3},
+    {stem:{zh:"已知四边形 ABCD 是平行四边形。求证：∠A=∠C，∠B=∠D。",en:"ABCD is a parallelogram. Prove ∠A=∠C and ∠B=∠D."},lines:3},
+    {stem:{zh:"如图，AB 是 ⊙O 的直径，点 C 在 ⊙O 上。求证：∠ACB=90°。",en:"AB is a diameter of ⊙O and C lies on ⊙O. Prove ∠ACB=90°."},fig:"circle",lines:3},
+    {stem:{zh:"已知 a∥b，b∥c。求证：a∥c。（写出推理过程）",en:"Given a∥b and b∥c. Prove a∥c, with reasoning."},lines:2},
+    {stem:{zh:"在 △ABC 中，∠B=∠C。求证：AB=AC。",en:"In △ABC, ∠B=∠C. Prove AB=AC."},lines:3}
+   ],
+   marks:[{fx:.70,fy:.18,type:"comment",text:{zh:"∵ 呢？",en:"Where's ∵?"}},
+          {fx:.26,fy:.62,type:"check"},{fx:.84,fy:.84,type:"circle"}]},
+ { head:{zh:"五、压轴题（本题 14 分）",en:"V. Final Problem (14 pts)"},
+   note:{zh:"本题为选拔性试题，合理选做，量力而行。",en:"This is the hardest problem on the paper. Pace yourself."},
+   blocks:[
+    {stem:{zh:"已知抛物线 y=ax²+bx+c 经过 A(-1，0)，B(3，0)，C(0，-3) 三点。（1）求抛物线的解析式；（2）点 P 是抛物线上的动点，当 △PAB 的面积为 6 时，求点 P 的坐标；（3）是否存在点 Q，使 △ABQ 为等腰三角形？若存在，请求出点 Q 的坐标；若不存在，请说明理由。",
+           en:"The parabola y=ax²+bx+c passes through A(-1,0), B(3,0), C(0,-3). (1) Find its equation. (2) P moves on the parabola; find P when area of △PAB is 6. (3) Does a point Q exist making △ABQ isosceles? Justify."},
+     fig:"axes",lines:5},
+    {stem:{zh:"如图，正方形 ABCD 的边长为 4，点 E，F 分别在边 BC，CD 上，且 BE=CF。连接 AE，BF 交于点 G。（1）求证：AE=BF；（2）求 ∠AGB 的度数。",
+           en:"Square ABCD has side 4. E, F lie on BC, CD with BE=CF; AE and BF meet at G. (1) Prove AE=BF. (2) Find ∠AGB."},
+     fig:"square",lines:4},
+    {stem:{zh:"（附加题）已知函数 y=kx 与 y=x² 的图象交于点 A，B。写出你的发现，并证明它。",
+           en:"(Bonus) The graphs of y=kx and y=x² meet at A and B. State a discovery and prove it."},lines:3}
+   ],
+   marks:[{fx:.86,fy:.14,type:"comment",text:{zh:"压轴题",en:"Final boss"}},
+          {fx:.18,fy:.78,type:"circle"}]}
+];
+var _paperCache={key:"",cv:null};
 function drawPaper(pal){
-  ctx.fillStyle=pal.paper; ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle=pal.line; ctx.lineWidth=1; ctx.beginPath();
-  for(var y=36;y<H;y+=36){ ctx.moveTo(0,y); ctx.lineTo(W,y); }
-  ctx.stroke();
-  ctx.strokeStyle=pal.margin; ctx.lineWidth=2; ctx.beginPath();
-  ctx.moveTo(54,0); ctx.lineTo(54,H); ctx.stroke();
-  ctx.fillStyle=pal.soft; ctx.globalAlpha=0.35;
-  ctx.font="600 17px Caveat, cursive"; ctx.textAlign="left";
-  DOODLES.forEach(function(d,i){
-    var x=70+((i*263)%Math.max(200,W-260)), y=70+((i*149)%Math.max(160,H-140));
-    ctx.save(); ctx.translate(x,y); ctx.rotate((i%3-1)*0.05); ctx.fillText(d,0,0); ctx.restore();
-  });
-  ctx.globalAlpha=1;
-  if(G){
-    ctx.fillStyle=pal.soft; ctx.font="700 15px 'Noto Sans SC',sans-serif"; ctx.textAlign="left";
-    ctx.fillText(L(CHAPTERS[G.chapter].head),68,26);
+  var ch=G?G.chapter:0;
+  var key=[W,H,DPR,ch,LANG,darkMQ.matches?1:0].join("|");
+  if(_paperCache.key!==key){
+    var c=document.createElement("canvas");
+    c.width=Math.max(2,Math.round(W*DPR)); c.height=Math.max(2,Math.round(H*DPR));
+    var g=c.getContext("2d"); g.setTransform(DPR,0,0,DPR,0,0);
+    drawExamSheet(g,pal,ch);
+    _paperCache={key:key,cv:c};
   }
+  ctx.drawImage(_paperCache.cv,0,0,W,H);
+}
+function wrapPrint(g,text,maxW){
+  var lines=[],cur="";
+  var units=LANG==="en"?text.split(" "):text.split("");
+  units.forEach(function(u){
+    var trial=cur?(LANG==="en"?cur+" "+u:cur+u):u;
+    if(g.measureText(trial).width>maxW&&cur){ lines.push(cur); cur=u; }
+    else cur=trial;
+  });
+  if(cur) lines.push(cur);
+  return lines.length?lines:[""];
+}
+function drawExamFigure(g,pal,kind,x,y,w,h){
+  g.save(); g.strokeStyle=pal.printSoft; g.fillStyle=pal.printSoft;
+  g.lineWidth=1.4; g.font="11px "+SERIF; g.textAlign="center"; g.textBaseline="middle";
+  function ln(x1,y1,x2,y2){ g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.stroke(); }
+  function dot(px,py,label,dx,dy){
+    g.beginPath(); g.arc(px,py,2,0,Math.PI*2); g.fill();
+    g.fillText(label,px+(dx||0),py+(dy||0));
+  }
+  if(kind==="triangle"){
+    var ax=x+w/2,ay=y+8,bx=x+10,by=y+h-12,cx=x+w-10,cy=y+h-12,dx=x+w/2,dy=by;
+    ln(ax,ay,bx,by); ln(bx,by,cx,cy); ln(cx,cy,ax,ay);
+    g.setLineDash([4,4]); ln(ax,ay,dx,dy); g.setLineDash([]);
+    dot(ax,ay,"A",0,-8); dot(bx,by,"B",-7,4); dot(cx,cy,"C",7,4); dot(dx,dy,"D",0,9);
+  }else if(kind==="parallel"){
+    ln(x+6,y+h*0.34,x+w-6,y+h*0.34); ln(x+6,y+h*0.72,x+w-6,y+h*0.72);
+    ln(x+w*0.34,y+h-4,x+w*0.66,y+4);
+    g.fillText("a",x+w-2,y+h*0.34-8); g.fillText("b",x+w-2,y+h*0.72-8);
+    g.fillText("1",x+w*0.58,y+h*0.34-9); g.fillText("2",x+w*0.46,y+h*0.72+10);
+  }else if(kind==="circle"){
+    var ox=x+w/2,oy=y+h/2,r=Math.min(w,h)/2-8;
+    g.beginPath(); g.arc(ox,oy,r,0,Math.PI*2); g.stroke();
+    ln(ox-r*0.8,oy+r*0.6,ox+r*0.8,oy+r*0.6);
+    g.setLineDash([4,4]); ln(ox,oy,ox,oy+r*0.6); g.setLineDash([]);
+    ln(ox,oy,ox+r*0.8,oy+r*0.6);
+    dot(ox,oy,"O",-8,-6); dot(ox-r*0.8,oy+r*0.6,"A",-8,4); dot(ox+r*0.8,oy+r*0.6,"B",8,4);
+  }else if(kind==="axes"){
+    var ox2=x+w*0.42,oy2=y+h-16;
+    ln(x+6,oy2,x+w-4,oy2); ln(ox2,y+4,ox2,y+h-4);
+    g.beginPath();
+    for(var i=0;i<=24;i++){
+      var t=-1.6+i/24*3.4, px=ox2+t*w*0.19, py=oy2-(t*t-2*t-3)*h*0.085;
+      if(i===0)g.moveTo(px,py); else g.lineTo(px,py);
+    }
+    g.stroke();
+    g.fillText("x",x+w-8,oy2+9); g.fillText("y",ox2+9,y+8);
+    dot(ox2-w*0.19,oy2,"A",0,10); dot(ox2+w*0.57,oy2,"B",0,10); dot(ox2,oy2+h*0.255,"C",-9,2);
+  }else if(kind==="numberline"){
+    var ny=y+h/2;
+    ln(x+6,ny,x+w-8,ny);
+    ln(x+w-8,ny,x+w-16,ny-4); ln(x+w-8,ny,x+w-16,ny+4);
+    for(var n=-2;n<=3;n++){
+      var tx=x+w/2+n*w*0.14;
+      ln(tx,ny-4,tx,ny+4); g.fillText(String(n),tx,ny+14);
+      if(n===1||n===2){ g.beginPath(); g.arc(tx,ny,3,0,Math.PI*2); g.fill(); }
+    }
+    g.lineWidth=2.4; ln(x+w/2+w*0.14,ny-7,x+w/2+w*0.28,ny-7); g.lineWidth=1.4;
+  }else if(kind==="square"){
+    var s=Math.min(w,h)-22,sx=x+(w-s)/2,sy=y+(h-s)/2;
+    g.strokeRect(sx,sy,s,s);
+    g.setLineDash([4,4]); ln(sx,sy+s,sx+s,sy); g.setLineDash([]);
+    ln(sx,sy,sx+s,sy+s*0.55); ln(sx+s*0.55,sy+s,sx+s,sy);
+    dot(sx,sy,"A",-8,-6); dot(sx+s,sy,"B",8,-6); dot(sx+s,sy+s,"C",8,6); dot(sx,sy+s,"D",-8,6);
+    dot(sx+s,sy+s*0.55,"E",9,0); dot(sx+s*0.55,sy+s,"F",0,10);
+  }
+  g.restore();
+}
+function drawExamSheet(g,pal,ch){
+  var exam=EXAM_PRINT[ch];
+  g.fillStyle=pal.desk; g.fillRect(0,0,W,H);
+  var m=W<640?6:14, px=m, py=m, pw=W-m*2, ph=H-m*2;
+  g.fillStyle="rgba(0,0,0,.20)"; g.fillRect(px+3,py+5,pw,ph);
+  g.fillStyle=pal.paper; g.fillRect(px,py,pw,ph);
+  g.strokeStyle=pal.line; g.lineWidth=1; g.strokeRect(px+0.5,py+0.5,pw-1,ph-1);
+  /* seal line strip */
+  var sealW=W<640?32:46, sx=px+sealW;
+  g.save();
+  g.strokeStyle=pal.margin; g.lineWidth=1.6; g.setLineDash([8,6]);
+  g.beginPath(); g.moveTo(sx,py+8); g.lineTo(sx,py+ph-8); g.stroke(); g.setLineDash([]);
+  g.fillStyle=pal.printSoft; g.textAlign="center"; g.textBaseline="middle";
+  if(LANG==="zh"){
+    /* 密封线文字是竖排正字：姓名/班级/考号 + 竖线空格 + 密封线内不要答题 */
+    g.font="12.5px "+SERIF;
+    var segs=[["姓","名"],["班","级"],["考","号"],["密","封","线","内","不","要","答","题"]];
+    var unit=Math.min(21,ph/27), totalH=0;
+    segs.forEach(function(s,i){ totalH+=s.length*unit+(i<3?unit*2.6:0)+unit*0.9; });
+    var sy=py+(ph-totalH)/2+unit/2;
+    segs.forEach(function(s,i){
+      s.forEach(function(chr){ g.fillText(chr,px+sealW/2,sy); sy+=unit; });
+      if(i<3){
+        g.strokeStyle=pal.printSoft; g.lineWidth=1;
+        g.beginPath(); g.moveTo(px+sealW/2,sy-unit*0.2); g.lineTo(px+sealW/2,sy+unit*2.2); g.stroke();
+        sy+=unit*2.6;
+      }
+      sy+=unit*0.9;
+    });
+  }else{
+    g.translate(px+sealW/2,py+ph/2); g.rotate(Math.PI/2);
+    g.font="11px "+SERIF;
+    g.fillText("Name: ____________    Class: ____________    No.: ____________    DO NOT WRITE BEYOND THE SEAL LINE",0,0);
+  }
+  g.restore();
+  var x0=sx+18, x1=px+pw-20, cx=(x0+x1)/2, wide=(x1-x0)>620;
+  g.fillStyle=pal.print; g.textAlign="center"; g.textBaseline="alphabetic";
+  g.font="12px "+SERIF; g.fillStyle=pal.printSoft;
+  g.fillText(LANG==="zh"?"2026 学 年 第 一 学 期 期 末 考 试":"FINAL EXAMINATION · FIRST SEMESTER",cx,py+24);
+  g.fillStyle=pal.print; g.font="bold 27px "+SERIF;
+  g.fillText(LANG==="zh"?"数 学 试 卷":"MATHEMATICS",cx,py+54);
+  g.font="12px "+SERIF; g.fillStyle=pal.printSoft;
+  g.fillText(LANG==="zh"?"（考试时间：90 分钟　满分：100 分）":"(Time: 90 minutes · Full marks: 100)",cx,py+73);
+  if(wide){
+    /* 注意事项 (left) + score table (right), like the real thing */
+    g.textAlign="left"; g.font="10.5px "+SERIF;
+    g.fillText(LANG==="zh"?"注意事项：1. 答题前填写姓名、班级、考号。":"Notes: 1. Fill in name, class and number first.",x0,py+26);
+    g.fillText(LANG==="zh"?"　　　　　2. 答案写在答题区域内，超出无效。":"2. Answers outside the answer area are void.",x0,py+42);
+    var tw=196,th=40,tx=x1-tw,ty=py+12,colW=[40,26,26,26,26,26,26];
+    var heads=LANG==="zh"?["题号","一","二","三","四","五","总分"]:["Q","I","II","III","IV","V","Total"];
+    g.strokeStyle=pal.printSoft; g.lineWidth=1;
+    g.strokeRect(tx,ty,tw,th);
+    g.beginPath(); g.moveTo(tx,ty+th/2); g.lineTo(tx+tw,ty+th/2);
+    var acc=tx;
+    colW.forEach(function(cw,i){ if(i>0){ g.moveTo(acc,ty); g.lineTo(acc,ty+th); } acc+=cw; });
+    g.stroke();
+    g.fillStyle="rgba(193,39,45,.10)";
+    var hlx=tx+colW.slice(0,ch+1).reduce(function(a,b){return a+b;},0);
+    g.fillRect(hlx,ty,colW[ch+1],th);
+    g.fillStyle=pal.print; g.font="11px "+SERIF; g.textAlign="center";
+    acc=tx;
+    heads.forEach(function(hd,i){ g.fillText(hd,acc+colW[i]/2,ty+14); acc+=colW[i]; });
+    g.fillText(LANG==="zh"?"得分":"Score",tx+colW[0]/2,ty+34);
+    g.fillStyle=pal.red; g.font="bold 12px "+SERIF;
+    g.fillText("✓",hlx+colW[ch+1]/2,ty+34);
+  }
+  /* header rule + chapter heading */
+  g.strokeStyle=pal.printSoft; g.lineWidth=1.3;
+  g.beginPath(); g.moveTo(x0,py+84); g.lineTo(x1,py+84); g.stroke();
+  g.lineWidth=0.7;
+  g.beginPath(); g.moveTo(x0,py+87.5); g.lineTo(x1,py+87.5); g.stroke();
+  g.fillStyle=pal.print; g.textAlign="left";
+  var headSize=16;
+  g.font="bold "+headSize+"px "+SERIF;
+  while(headSize>11&&g.measureText(L(exam.head)).width>x1-x0){
+    headSize-=0.5; g.font="bold "+headSize+"px "+SERIF;
+  }
+  g.fillText(L(exam.head),x0,py+112);
+  var noteSize=12;
+  g.font=noteSize+"px "+SERIF; g.fillStyle=pal.printSoft;
+  while(noteSize>9.5&&g.measureText(L(exam.note)).width>x1-x0){
+    noteSize-=0.5; g.font=noteSize+"px "+SERIF;
+  }
+  g.fillText(L(exam.note),x0,py+131);
+  var top=py+146, bottom=py+ph-32;
+  g.textAlign="center"; g.font="11px "+SERIF;
+  g.fillText(LANG==="zh"?("数学试卷　第 "+(ch+1)+" 页（共 5 页）"):("Mathematics · Page "+(ch+1)+" of 5"),cx,py+ph-13);
+  /* printed questions in two columns (one on narrow screens) */
+  var twoCol=(x1-x0)>720, gap=36;
+  var colW=twoCol?(x1-x0-gap)/2:(x1-x0);
+  if(twoCol){
+    g.strokeStyle=pal.line; g.lineWidth=1;
+    g.beginPath(); g.moveTo(cx,top-6); g.lineTo(cx,bottom); g.stroke();
+  }
+  var split=twoCol?Math.ceil(exam.blocks.length/2):exam.blocks.length;
+  /* 题目在整页上均匀分布，像真卷子一样铺满，而不是全挤在上半页 */
+  var colTotals=[0,0],colCounts=[0,0];
+  exam.blocks.forEach(function(block,bi){
+    var c=bi<split?0:1;
+    colTotals[c]+=measureBlock(g,block,colW).h; colCounts[c]++;
+  });
+  var gapAdd=[0,1].map(function(c){
+    if(!colCounts[c]) return 0;
+    return clamp((bottom-top-colTotals[c])/colCounts[c],0,52);
+  });
+  exam.blocks.forEach(function(block,bi){
+    var col=bi<split?0:1, idx=col===0?bi:bi-split;
+    var bx=x0+col*(colW+gap);
+    /* measure this column's earlier blocks to find y */
+    var by=top;
+    for(var j=(col===0?0:split);j<bi;j++) by+=measureBlock(g,exam.blocks[j],colW).h+gapAdd[col];
+    var meas=measureBlock(g,block,colW);
+    if(by+meas.h>bottom+16) return; /* ran off the page: print stops, like paper */
+    drawBlock(g,pal,block,bi+1,bx,by,colW,meas);
+  });
+  /* red-pen marks from the last grading */
+  exam.marks.forEach(function(mk){
+    var mx=x0+mk.fx*(x1-x0), my=top+mk.fy*(bottom-top);
+    g.save(); g.strokeStyle=pal.red; g.fillStyle=pal.red; g.globalAlpha=0.85;
+    g.lineWidth=2.4; g.lineCap="round"; g.lineJoin="round";
+    if(mk.type==="check"){
+      g.beginPath(); g.moveTo(mx-13,my); g.lineTo(mx-4,my+10); g.lineTo(mx+16,my-15); g.stroke();
+    }else if(mk.type==="cross"){
+      g.beginPath();
+      g.moveTo(mx-10,my-11); g.lineTo(mx+10,my+11);
+      g.moveTo(mx+10,my-11); g.lineTo(mx-10,my+11); g.stroke();
+      g.font="bold 14px "+SERIF; g.textAlign="left"; g.fillText("-5",mx+15,my+5);
+    }else if(mk.type==="circle"){
+      g.lineWidth=2;
+      g.beginPath(); g.ellipse(mx,my,44,19,-0.06,0,Math.PI*2); g.stroke();
+      g.globalAlpha=0.5;
+      g.beginPath(); g.ellipse(mx+2,my+1,47,21,-0.03,0.4,Math.PI*1.7); g.stroke();
+    }else if(mk.type==="comment"){
+      g.translate(mx,my); g.rotate(-0.07);
+      g.font='17px "ZCOOL KuaiLe","Noto Sans SC",sans-serif'; g.textAlign="center";
+      g.fillText(L(mk.text),0,0);
+      g.beginPath(); g.moveTo(-34,7); g.lineTo(34,5); g.stroke();
+    }
+    g.restore();
+  });
+}
+function measureBlock(g,block,colW){
+  var figW=block.fig?118:0;
+  var stemW=colW-24-(figW?figW+8:0);
+  g.font="13.5px "+SERIF;
+  var stemLines=wrapPrint(g,L(block.stem),stemW);
+  var optRows=0,optCols=2;
+  if(block.opts){
+    var opts=L(block.opts);
+    var maxOpt=Math.max.apply(null,opts.map(function(o){ return g.measureText(o).width; }));
+    optCols=(maxOpt<stemW/4-8)?4:2;
+    optRows=Math.ceil(opts.length/optCols);
+  }
+  var textH=stemLines.length*19+optRows*19+(block.lines?block.lines*25+4:0);
+  var h=Math.max(textH,block.fig?84:0)+15;
+  return {h:h,stemLines:stemLines,optRows:optRows,optCols:optCols,stemW:stemW,figW:figW};
+}
+function drawBlock(g,pal,block,num,bx,by,colW,meas){
+  g.save();
+  g.fillStyle=pal.print; g.textAlign="left"; g.textBaseline="alphabetic";
+  g.font="bold 13.5px "+SERIF;
+  g.fillText(num+".",bx,by+14);
+  g.font="13.5px "+SERIF;
+  meas.stemLines.forEach(function(line,i){ g.fillText(line,bx+24,by+14+i*19); });
+  var y=by+14+meas.stemLines.length*19;
+  if(block.opts){
+    var opts=L(block.opts), ow=meas.stemW/meas.optCols;
+    opts.forEach(function(o,i){
+      g.fillText(o,bx+24+(i%meas.optCols)*ow,y+Math.floor(i/meas.optCols)*19);
+    });
+    y+=meas.optRows*19;
+  }
+  if(block.lines){
+    g.strokeStyle=pal.line; g.lineWidth=1;
+    for(var i=0;i<block.lines;i++){
+      var ly=y+8+i*25;
+      g.beginPath(); g.moveTo(bx+24,ly); g.lineTo(bx+colW-8,ly); g.stroke();
+    }
+  }
+  if(block.fig) drawExamFigure(g,pal,block.fig,bx+colW-meas.figW,by,meas.figW,80);
+  g.restore();
 }
 function drawShapeGlyph(id,x,y,r,color,face,t){
   ctx.save(); ctx.translate(x,y);
@@ -2247,18 +2626,14 @@ function drawShapeGlyph(id,x,y,r,color,face,t){
 function drawAimGuide(pal){
   if(G.phase!=="fight"&&G.phase!=="boss") return;
   var p=G.player,c=G.char,raw=rawAim(),a=aimAngle(),ap=aimPoint(),tgt=lockedTarget(raw);
-  var strong=skillAim.active||manualAimActive()||keys["j"]||(SETTINGS.autoFire&&!!tgt);
+  var strong=skillAim.active||manualAimActive()||atkBtn.held||keys["j"]||(SETTINGS.autoFire&&!!tgt);
   ctx.save();
   ctx.strokeStyle=skillAim.active?pal.red:c.color;
   ctx.fillStyle=skillAim.active?pal.red:c.color;
   ctx.globalAlpha=strong?0.9:0.42;
   ctx.lineWidth=skillAim.active?3:2.2; ctx.lineCap="round";
   var sz=p.sizeMul;
-  if(raw.auto){ /* J auto-aim: show the actual judgment range */
-    ctx.save(); ctx.globalAlpha=0.16; ctx.setLineDash([5,9]); ctx.lineWidth=1.6;
-    ctx.beginPath(); ctx.arc(p.x,p.y,atkRange(),0,Math.PI*2); ctx.stroke();
-    ctx.restore();
-  }
+  /* 不画射程大圈——锁定谁就框谁，一眼看清自动瞄准在打谁。 */
   function reticle(x,y,r){
     ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.stroke();
     ctx.beginPath();
@@ -2323,12 +2698,16 @@ function drawAimGuide(pal){
     }
   }
   if(tgt){
-    ctx.globalAlpha=0.95; ctx.strokeStyle=pal.red; ctx.lineWidth=2.4;
-    var rr=tgt.r+9+Math.sin(G.time*7)*2;
-    ctx.beginPath(); ctx.arc(tgt.x,tgt.y,rr,0,Math.PI*2); ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(tgt.x,tgt.y-rr-7); ctx.lineTo(tgt.x-5,tgt.y-rr+1); ctx.lineTo(tgt.x+5,tgt.y-rr+1);
-    ctx.closePath(); ctx.fillStyle=pal.red; ctx.fill();
+    /* 红笔括号框住锁定目标 */
+    ctx.globalAlpha=0.95; ctx.strokeStyle=pal.red; ctx.lineWidth=2.6;
+    var rr=tgt.r+10+Math.sin(G.time*7)*1.6, arm=Math.min(13,rr*0.55);
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s){
+      ctx.beginPath();
+      ctx.moveTo(tgt.x+s[0]*rr,tgt.y+s[1]*rr-s[1]*arm);
+      ctx.lineTo(tgt.x+s[0]*rr,tgt.y+s[1]*rr);
+      ctx.lineTo(tgt.x+s[0]*rr-s[0]*arm,tgt.y+s[1]*rr);
+      ctx.stroke();
+    });
     var leadPt=targetAimPoint(tgt);
     if(Math.hypot(leadPt.x-tgt.x,leadPt.y-tgt.y)>14){ /* predicted hit point */
       ctx.lineWidth=2; ctx.beginPath();
@@ -2340,11 +2719,21 @@ function drawAimGuide(pal){
   if(skillAim.active){
     ctx.globalAlpha=1; ctx.fillStyle=pal.red;
     ctx.font="900 15px 'Noto Sans SC',sans-serif"; ctx.textAlign="center";
+    ctx.lineWidth=4; ctx.strokeStyle=pal.paper;
+    ctx.strokeText(L(c.skill),p.x,p.y-p.r-18);
     ctx.fillText(L(c.skill),p.x,p.y-p.r-18);
-  }else if(SETTINGS.autoFire&&tgt&&!manualAimActive()){
+  }else if(tgt&&!manualAimActive()&&(SETTINGS.autoFire||atkBtn.held||keys["j"])){
     ctx.globalAlpha=0.95; ctx.fillStyle=pal.red;
     ctx.font="900 12px 'Noto Sans SC',sans-serif"; ctx.textAlign="center";
-    ctx.fillText("AUTO",p.x,p.y-p.r-14);
+    ctx.lineWidth=4; ctx.strokeStyle=pal.paper;
+    ctx.strokeText(t("autoAimLabel"),p.x,p.y-p.r-14);
+    ctx.fillText(t("autoAimLabel"),p.x,p.y-p.r-14);
+  }else if(manualAimActive()){
+    ctx.globalAlpha=0.95; ctx.fillStyle=pal.ink;
+    ctx.font="900 12px 'Noto Sans SC',sans-serif"; ctx.textAlign="center";
+    ctx.lineWidth=4; ctx.strokeStyle=pal.paper;
+    ctx.strokeText(t("manualAimLabel"),p.x,p.y-p.r-14);
+    ctx.fillText(t("manualAimLabel"),p.x,p.y-p.r-14);
   }
   ctx.restore();
   /* desktop crosshair at the mouse */
@@ -2368,24 +2757,115 @@ function draw(){
   drawPaper(pal);
   if(!G){ ctx.restore(); return; }
   var p=G.player,c=G.char;
-  /* arena zones: buff patches vs debuff traps, labelled on the paper */
+  /* 机关是卷面上的实物，不是大圆圈：草稿纸片、橡皮擦痕、红线带、
+     涂改液块、红笔圈。判定半径不变，视觉贴合判定范围。 */
   (G.zones||[]).forEach(function(z){
     var buff=z.kind==="draft"||z.kind==="eraser"||z.kind==="redline";
-    var col=z.kind==="eraser"?"#e5989b":z.kind==="draft"?pal.gold:z.kind==="redline"?pal.red
-      :z.kind==="correction"?"#8a8f98":pal.red;
-    ctx.save();
-    ctx.globalAlpha=z.kind==="redpen"&&z.strikeT<0.8?0.34+0.2*Math.sin(G.time*18):0.16;
-    ctx.fillStyle=col; ctx.beginPath(); ctx.arc(z.x,z.y,z.r,0,Math.PI*2); ctx.fill();
-    ctx.globalAlpha=0.85; ctx.strokeStyle=col; ctx.lineWidth=2.4;
-    ctx.setLineDash(buff?[8,6]:[3,6]);
-    ctx.beginPath(); ctx.arc(z.x,z.y,z.r,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle=col; ctx.font="900 13px 'Noto Sans SC',sans-serif";
-    ctx.textAlign="center"; ctx.textBaseline="middle";
-    ctx.fillText((buff?"▲ ":"▼ ")+L(ZONE_LABEL[z.kind]),z.x,z.y-z.r+16);
-    if(z.kind==="redpen"){
-      ctx.font="900 26px 'Noto Sans SC',sans-serif"; ctx.globalAlpha=0.55;
-      ctx.fillText("✗",z.x,z.y+6);
+    var col=z.kind==="eraser"?"#c26d7d":z.kind==="draft"?pal.gold:z.kind==="redline"?pal.red
+      :z.kind==="correction"?"#6f757d":pal.red;
+    ctx.save(); ctx.translate(z.x,z.y);
+    if(z.kind==="draft"){
+      /* 一张垫在卷子上的草稿纸，带铅笔演算 */
+      ctx.rotate(-0.05);
+      ctx.fillStyle="rgba(0,0,0,.14)"; ctx.fillRect(-z.r*0.95+3,-z.r*0.72+4,z.r*1.9,z.r*1.44);
+      ctx.fillStyle="#fffdf2"; ctx.fillRect(-z.r*0.95,-z.r*0.72,z.r*1.9,z.r*1.44);
+      ctx.strokeStyle=pal.line; ctx.lineWidth=1.2; ctx.strokeRect(-z.r*0.95,-z.r*0.72,z.r*1.9,z.r*1.44);
+      ctx.strokeStyle="rgba(120,150,200,.5)"; ctx.lineWidth=1;
+      for(var ly=-z.r*0.45;ly<z.r*0.7;ly+=17){
+        ctx.beginPath(); ctx.moveTo(-z.r*0.88,ly); ctx.lineTo(z.r*0.88,ly); ctx.stroke();
+      }
+      ctx.fillStyle="rgba(70,70,80,.75)"; ctx.font="15px Caveat,cursive"; ctx.textAlign="left"; ctx.textBaseline="middle";
+      ctx.fillText("x²-4x+3=0",-z.r*0.8,-z.r*0.32);
+      ctx.fillText("(x-1)(x-3)=0",-z.r*0.72,-z.r*0.02);
+      ctx.fillText("x₁=1, x₂=3 ✓",-z.r*0.8,z.r*0.3);
+      ctx.fillText("验算…",z.r*0.25,z.r*0.55);
+      ctx.rotate(0.05);
+    }else if(z.kind==="eraser"){
+      /* 橡皮擦过的痕迹 + 橡皮屑 */
+      ctx.fillStyle="rgba(238,205,210,.55)";
+      ctx.beginPath(); ctx.ellipse(0,0,z.r*0.98,z.r*0.72,-0.08,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle="rgba(194,109,125,.55)"; ctx.lineWidth=2; ctx.setLineDash([7,6]);
+      ctx.beginPath(); ctx.ellipse(0,0,z.r*0.98,z.r*0.72,-0.08,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle="rgba(150,150,160,.4)"; ctx.lineWidth=5; ctx.lineCap="round";
+      for(var si=0;si<4;si++){
+        ctx.beginPath();
+        ctx.moveTo(-z.r*0.6,-z.r*0.36+si*z.r*0.24);
+        ctx.lineTo(z.r*0.55,-z.r*0.42+si*z.r*0.24); ctx.stroke();
+      }
+      ctx.fillStyle="rgba(120,120,130,.65)";
+      for(var ci=0;ci<16;ci++){
+        var ca=ci*2.399, cr=z.r*(0.25+((ci*37)%60)/100);
+        ctx.beginPath(); ctx.arc(Math.cos(ca)*cr,Math.sin(ca)*cr*0.7,1.8,0,Math.PI*2); ctx.fill();
+      }
+    }else if(z.kind==="redline"){
+      /* 红笔划出的重点带 */
+      ctx.fillStyle="rgba(193,39,45,.10)";
+      ctx.fillRect(-z.r*1.02,-z.r*0.62,z.r*2.04,z.r*1.24);
+      ctx.strokeStyle=pal.red; ctx.lineWidth=2.6; ctx.lineCap="round";
+      ctx.beginPath(); ctx.moveTo(-z.r*1.02,-z.r*0.62); ctx.lineTo(z.r*1.02,-z.r*0.58); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-z.r*1.02,z.r*0.6); ctx.lineTo(z.r*1.02,z.r*0.64); ctx.stroke();
+      ctx.lineWidth=1.6; ctx.globalAlpha=0.65;
+      ctx.beginPath(); ctx.moveTo(-z.r*1.02,0); ctx.lineTo(z.r*1.02,-3); ctx.stroke();
+      ctx.globalAlpha=1;
+      ctx.fillStyle=pal.red; ctx.font="900 15px 'Noto Sans SC',sans-serif";
+      ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText("» » »",0,-z.r*0.3);
+    }else if(z.kind==="correction"){
+      /* 一坨涂改液，盖住了下面的字 */
+      var blobPts=[];
+      for(var bi=0;bi<12;bi++){
+        var ba=bi/12*Math.PI*2;
+        var br=z.r*(0.9+0.09*Math.sin(bi*2.3+1.2));
+        blobPts.push([Math.cos(ba)*br,Math.sin(ba)*br*0.78]);
+      }
+      ctx.beginPath();
+      for(var bj=0;bj<12;bj++){
+        var cur=blobPts[bj], nxt=blobPts[(bj+1)%12];
+        var midx=(cur[0]+nxt[0])/2, midy=(cur[1]+nxt[1])/2;
+        if(bj===0) ctx.moveTo(midx,midy);
+        ctx.quadraticCurveTo(nxt[0],nxt[1],
+          (nxt[0]+blobPts[(bj+2)%12][0])/2,(nxt[1]+blobPts[(bj+2)%12][1])/2);
+      }
+      ctx.closePath();
+      ctx.fillStyle="rgba(255,255,255,.96)"; ctx.fill();
+      ctx.strokeStyle="rgba(160,165,175,.8)"; ctx.lineWidth=1.6; ctx.stroke();
+      ctx.fillStyle="rgba(200,205,215,.7)";
+      ctx.beginPath(); ctx.ellipse(-z.r*0.3,-z.r*0.22,z.r*0.34,z.r*0.16,-0.4,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle="rgba(110,115,125,.8)"; ctx.font="13px Caveat,cursive";
+      ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText("~~改~~",0,z.r*0.34);
+    }else if(z.kind==="redpen"){
+      /* 老师红笔圈出的错题区，落笔前圈会闪 */
+      var warn=z.strikeT<0.8;
+      ctx.fillStyle=warn?"rgba(193,39,45,"+(0.16+0.1*Math.sin(G.time*18))+")":"rgba(193,39,45,.06)";
+      ctx.beginPath(); ctx.ellipse(0,0,z.r*1.0,z.r*0.76,-0.05,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle=pal.red; ctx.lineWidth=warn?3.4:2.6; ctx.lineCap="round";
+      ctx.beginPath(); ctx.ellipse(0,0,z.r*1.0,z.r*0.76,-0.05,0,Math.PI*2); ctx.stroke();
+      ctx.globalAlpha=0.55; ctx.lineWidth=1.8;
+      ctx.beginPath(); ctx.ellipse(2,2,z.r*1.04,z.r*0.8,-0.02,0.5,Math.PI*1.75); ctx.stroke();
+      ctx.globalAlpha=1;
+      ctx.fillStyle=pal.red; ctx.font="900 30px 'Noto Sans SC',sans-serif";
+      ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText("✗",z.r*0.55,-z.r*0.42);
+      ctx.font="bold 15px "+SERIF; ctx.fillText("-5",z.r*0.82,-z.r*0.18);
+      /* 落笔倒计时弧 */
+      ctx.strokeStyle=pal.red; ctx.lineWidth=3;
+      ctx.beginPath();
+      ctx.arc(0,0,z.r*1.12,-Math.PI/2,-Math.PI/2+Math.PI*2*clamp(1-z.strikeT/3.4,0,1));
+      ctx.stroke();
     }
+    /* 标签牌 */
+    var label=(buff?"▲ ":"▼ ")+L(ZONE_LABEL[z.kind]);
+    ctx.font="900 12px 'Noto Sans SC',sans-serif";
+    var lw=ctx.measureText(label).width+18;
+    ctx.fillStyle="rgba(255,254,249,.92)";
+    ctx.strokeStyle=col; ctx.lineWidth=1.6;
+    var lx=-lw/2,ly=-z.r-24;
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(lx,ly,lw,20,9); else ctx.rect(lx,ly,lw,20);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle=col; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText(label,0,ly+10.5);
     ctx.restore();
   });
   (G.pendingBooms||[]).forEach(function(b){
@@ -2452,6 +2932,12 @@ function draw(){
     }
     var col=e.hitFlash>0?"#ffffff":pal.red;
     ctx.strokeStyle=col; ctx.fillStyle=col; ctx.lineWidth=e.type==="boss"?4.5:3;
+    /* 白底衬：压在印刷题目上也看得清，像被红笔圈出来的选项 */
+    ctx.save(); ctx.globalAlpha=alpha*0.88; ctx.fillStyle=pal.paper;
+    if(e.type==="boss") ctx.fillRect(-e.r,-e.r*0.82,e.r*2,e.r*1.64);
+    else { ctx.beginPath(); ctx.arc(0,0,e.r,0,Math.PI*2); ctx.fill(); }
+    ctx.restore(); ctx.globalAlpha=alpha;
+    ctx.strokeStyle=col; ctx.fillStyle=col;
     if(e.type==="letter"||e.type==="number"||e.type==="proof"){
       ctx.beginPath(); ctx.arc(0,0,e.r,0,Math.PI*2); ctx.stroke();
     }else if(e.type==="blank"){
@@ -2512,6 +2998,8 @@ function draw(){
       ctx.beginPath(); ctx.arc(p.x,p.y,p.r+13,G.time*3,G.time*3+Math.PI*2); ctx.stroke();
       ctx.setLineDash([]); ctx.globalAlpha=1;
     }
+    ctx.save(); ctx.globalAlpha=0.85; ctx.fillStyle=pal.paper;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r+7,0,Math.PI*2); ctx.fill(); ctx.restore();
     drawShapeGlyph(c.id,p.x,p.y,p.r,p.hitFlash>0?"#ffffff":c.color,aimAngle(),G.time);
   }
   if(c.id==="circeq"){
